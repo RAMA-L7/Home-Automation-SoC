@@ -1013,3 +1013,43 @@ ran continuously. No RTL was changed in this phase.
   `reports/TIMING_CLOSURE_2026-11-27.md` §10,
   `reports/TIMING_AND_CDC_QUALIFICATION.md`, `README.md`, `AGENTS.md`,
   `research/coordination/*`.
+
+## 2026-11-30 00:20 IST (2026-11-29T18:50Z) — complete — RUN-0030 ALU adder: 50 MHz setup met
+
+- Investigated three adders (ripple, hybrid CLA, Kogge-Stone) with identical
+  semantics before touching the core. `probe/tb_adder_probe.v` runs 12,017
+  directed + random checks per candidate: **0 errors**. It caught two real
+  bugs in the first Kogge-Stone drafts (sum index off-by-one, carry-in outside
+  the prefix range), which is why the bench exists.
+- Candidate choice was made on the **real SoC**, not on a standalone probe
+  (a probe measured port paths because Yosys folded the operand flops): each
+  candidate was installed in a throwaway core variant and mapped/timed with the
+  project's own template and SDC. ripple −1.0178 / −979.28 ns (44,601 cells),
+  hybrid CLA +1.3574 / 0.00 ns (44,850), **Kogge-Stone +1.8265 / 0.00 ns**
+  (44,766). The hybrid the brief asked for first does pass; KS wins on margin
+  (+0.4691 ns) and cells (−84).
+- Installed into `rtl/rtl_top/riscv_core.sv`: two `add32` instances replacing
+  `alu_a + alu_b` and `alu_a - alu_b` (SUB is `a + ~b + 1`), module appended in
+  the same file because `scripts/eda/run_regression.js` compiles that file alone
+  for the ISA test. ADD/SUB/SLT/SLTU/branches/PC-relative expressions otherwise
+  untouched; multiplier untouched; no constraint relaxed; no PC buffering.
+- Authoritative gate `node scripts/eda/run_sta.js`: **WNS setup +1.8265203 ns,
+  TNS 0.0, WNS hold +0.2543930 ns, 3,594 registers, RESULT=PASS**. `sys_clk`
+  group worst slack **+2.8241 ns** (arrival 16.9652, required 19.7892). The old
+  loop is still the worst clocked path, 55 cells instead of 57 with 23 `maj3`
+  replaced by prefix network; overall WNS is now the JTAG/CDC `max_delay` path.
+- Functional: regression **31/31 PASS, exit 0** (new `tb_alu_arith`, 52 checks);
+  `tb_isa` 47/47 before and after; the new bench fails **8/52** against a
+  carry-in-dropped mutant, so it discriminates rather than merely passing.
+- Caveats recorded, not fixed: no CTS/parasitics (synthesis-level result);
+  3,083 max-slew/max-cap violations vs 3,071 before, all pre-existing
+  `sram_macro_wrap` `addr*` pins, none of them setup.
+- Next isolated candidate if more margin is wanted: real buffering of the
+  86-load pc net (still 4.87 ns of the remaining 16.97 ns path). Nothing in
+  this phase changed when `pc` updates, so retirement semantics are untouched.
+- Files: `research/runs/RUN-0030-alu-adder-2026-11-27/` (`README.md`,
+  `manifest.json`, `commands.jsonl`, probe + variants + mutant, logs),
+  `rtl/rtl_top/riscv_core.sv`, `sim/sim_top/tb_alu_arith.v`,
+  `scripts/eda/run_regression.js`,
+  `reports/{TIMING_CLOSURE_2026-11-27,TIMING_AND_CDC_QUALIFICATION}.md`,
+  `README.md`, `AGENTS.md`, `research/coordination/*`.

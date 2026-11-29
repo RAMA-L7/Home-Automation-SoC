@@ -1,6 +1,6 @@
 # Agent handoff — Home-Automation-SoC
 
-**Last updated:** 2026-11-20 21:05 IST (2026-11-20T15:35Z)
+**Last updated:** 2026-11-30 00:50 IST (2026-11-29T19:20Z)
 **Handoff owner:** `Agent: Buffy (model: Nemotron 3.5 Lightning)` — session `S-2026-11-20-23`
 **Read this file first, then:** `research/coordination/WORK_LOG.md` (last entry),
 `research/coordination/REVIEW_LOG.md` (open items), `research/findings.csv`.
@@ -12,7 +12,24 @@ history; this file is the one document rewritten at session boundaries.
 ---
 
 ## STATUS (current)
-### Current override — 2026-11-28 (timing closure step 3: MUL attribution, negative)
+### Current override — 2026-11-29 (timing closure step 4: ALU adder, 50 MHz MET)
+
+**Trust these fields first.** Report: `reports/TIMING_CLOSURE_2026-11-27.md` §11;
+run: `research/runs/RUN-0030-alu-adder-2026-11-27/`.
+
+| Field | Value |
+|---|---|
+| Baseline (unchanged) | **`09e2eaa`** — not rewritten, not force-pushed. This phase's comparison baseline is the published `9ca9694`, whose RTL equals `83b7e01` |
+| Timing | **50 MHz SETUP PASSES.** WNS setup **+1.8265 ns**, TNS **0.00 ns**, 0 violating endpoints, WNS hold **+0.2544 ns** (unchanged), 3,594 registers. `sys_clk` group worst slack **+2.8241 ns** (arrival 16.9652 ns of 19.7892 ns required) |
+| The change | `rtl/rtl_top/riscv_core.sv` only: `alu_add`/`alu_sub` became `add32` instances (Kogge-Stone, 32-bit, 5 prefix stages); SUB = `a + ~b + 1`. `add32` is appended in the same file because `run_regression.js` elaborates `riscv_core.sv` alone for the ISA test |
+| Candidate evidence | All three adders checked by 12,017 simulation checks (0 errors) then measured **in the SoC** with the unchanged flow: ripple-module −1.0178 / −979.28 ns (44,601 cells), hybrid CLA **+1.3574 / 0.00** (44,850), Kogge-Stone **+1.8265 / 0.00** (44,766). Kogge-Stone selected on margin and area |
+| Functional | Regression **31/31 PASS, exit 0**; `tb_isa` 47/47 before and after; new permanent `tb_alu_arith` 52/52 before and after, and **8/52 fail** against a carry-in-dropped mutant, so the bench discriminates |
+| What is now Rank 1 | Nothing clocked. Overall WNS is a JTAG/CDC `max_delay` path (required 1.8893 ns, actual 0.0628 ns). Inside `sys_clk` the same loop is still worst at 16.9652 ns, of which **4.87 ns is still the 86-load pc net** — real PC buffering is the next isolated change if more margin is wanted |
+| Not claimed | No CTS, no SPEF; 3,083 pre-existing max-slew/max-cap violations (vs 3,071 before) remain, dominated by `sram_macro_wrap` `addr*`; nothing above 50 MHz measured |
+| Highest verified stage | RTL functionally verified in simulation; netlist mapped and **timed at 50 MHz with setup met**. Everything past netlist (memory macros, physical, signoff) remains **BLOCKED** |
+| Deadline | unchanged: **2026-11-28T12:17:36Z** — not restarted |
+
+### Superseded — 2026-11-28 (timing closure step 3: MUL attribution, negative)
 
 **Trust these fields first.** Report: `reports/TIMING_CLOSURE_2026-11-27.md` §10;
 runs: `research/runs/RUN-0027-timing-closure-2026-11-27/` (divider),

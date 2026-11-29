@@ -1,0 +1,13 @@
+=== RUN-0030 directed ALU arithmetic test ===
+[alu] FAIL sub: mem[0x004] = 0xfffffffe expected 0x00000000
+[alu] FAIL sub: mem[0x014] = 0x00000000 expected 0x00000002
+[alu] FAIL sub: mem[0x024] = 0xfffffffc expected 0xfffffffe
+[alu] FAIL sub: mem[0x034] = 0xfffffffe expected 0x00000000
+[alu] FAIL sub: mem[0x044] = 0x7ffffffc expected 0x7ffffffe
+[alu] FAIL sub: mem[0x054] = 0xfffffffe expected 0x00000000
+[alu] FAIL sub: mem[0x074] = 0x0000fffc expected 0x0000fffe
+[alu] FAIL sub: mem[0x084] = 0x0000000c expected 0x0000000e
+[alu] checks: 52, failures: 8
+[alu] RESULT: FAIL
+FATAL: research/runs/RUN-0030-alu-adder-2026-11-27/tb_alu_arith.v:291: [alu] 8 check(s) failed
+       Time: 240190000  Scope: tb_alu_arith

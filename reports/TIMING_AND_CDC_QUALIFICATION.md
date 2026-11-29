@@ -1,6 +1,6 @@
 # Timing and CDC qualification — constraints versus the implemented RTL
 
-> **Update 2026-11-27 (RUN-0027 → RUN-0028 → RUN-0029).** The `b5e0642`
+> **Update 2026-11-29 (RUN-0027 → RUN-0028 → RUN-0029 → RUN-0030).** The `b5e0642`
 > measurement below is kept as the historical record. The worst path was first
 > attributed to the combinational M-extension divider in `riscv_core.sv`;
 > moving DIV/REM to an iterative state took WNS to **−8.4509 ns** and TNS to
@@ -11,10 +11,19 @@
 > it is the single-cycle `pc → alu_a mux → ALU adder → mem_misaligned/exception
 > → pc_next` loop, **not** the multiplier (zeroing all three multipliers makes
 > WNS worse at −1.8206 ns, and MULHU alone needs ≈12.7 ns of a 19.79 ns
-> budget). RUN-0029 changed no RTL. 50 MHz still fails. Evidence:
+> budget). RUN-0029 changed no RTL. RUN-0030 then replaced the ALU's two
+> ripple adders with a 32-bit Kogge-Stone prefix adder (hybrid CLA measured as
+> well: +1.3574 ns), which **closes 50 MHz**: WNS setup **+1.8265 ns**, TNS
+> **0.00 ns**, 0 violating endpoints, hold +0.2544 ns unchanged, and the
+> `sys_clk` group that holds the core at **+2.8241 ns**; the overall WNS is now
+> a JTAG/CDC `max_delay` path. Arithmetic equivalence is guarded by a new
+> directed bench (52 checks, fails 8 against a carry-in-dropped mutant) and the
+> full regression passes **31/31**. Caveats: synthesis-level (no CTS, no SPEF)
+> and 3,083 pre-existing max-slew/max-cap violations remain. Evidence:
 > `research/runs/RUN-0027-timing-closure-2026-11-27/`,
 > `research/runs/RUN-0028-sram-bank-select-2026-11-27/`,
-> `research/runs/RUN-0029-mul-attribution-2026-11-27/`; analysis:
+> `research/runs/RUN-0029-mul-attribution-2026-11-27/`,
+> `research/runs/RUN-0030-alu-adder-2026-11-27/`; analysis:
 > `reports/TIMING_CLOSURE_2026-11-27.md`.
 
 **Tested commit:** `b5e0642`

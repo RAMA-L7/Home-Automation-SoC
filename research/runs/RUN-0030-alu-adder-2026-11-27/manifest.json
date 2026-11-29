@@ -1,0 +1,98 @@
+{
+  "run": "RUN-0030-alu-adder-2026-11-27",
+  "date_utc": "2026-11-27T23:45Z/2026-11-29T19:15Z",
+  "purpose": "Investigate adder architectures for the ALU carry chain, implement one, prove equivalence against the existing arithmetic, and re-measure setup timing at 20 ns (50 MHz).",
+  "verdict": "CLOSED. The 32-bit Kogge-Stone prefix adder removes the residual path. WNS setup -1.2141 -> +1.8265 ns, TNS -107.66 -> 0.00 ns, 0 violating endpoints, sys_clk group slack +2.8241 ns. Baseline preserved; only the two ALU adder expressions changed.",
+  "baseline_commit": "9ca9694",
+  "head_at_run": "9ca9694 + uncommitted RUN-0030 changes (riscv_core.sv sha256 f0dbeb14...; run_regression.js fca8b123...; tb_alu_arith.v 5e42a461...)",
+  "tools": {
+    "yosys": "0.69+154",
+    "opensta": "3.1.0",
+    "iverilog": "Icarus Verilog 14.0 (devel) s20260301-500-g2e81fcccb-dirty",
+    "node": "v26.7.0",
+    "riscv": "xpack riscv-none-elf-gcc 12.2.0",
+    "pdk": "sky130A volare 0fe599b2afb6708d281543108caf8310912f54af",
+    "lib": "sky130_fd_sc_hd__tt_025C_1v80",
+    "period_ns": 20.0
+  },
+  "inputs": {
+    "rtl/rtl_top/riscv_core.sv": "f0dbeb14050e603e7576ef240708abafbeef04ab84d231384c9381f0630dfc73",
+    "sim/sim_top/tb_alu_arith.v": "5e42a461c80adb44e1ce0a69d1b3767ef4c5cf44d6f2bb5a71a2e0c42d0850e6",
+    "scripts/eda/run_regression.js": "fca8b12349d6485a4ed33d86fa5a53972ebdceb3b337f4ea8a0b71d28a0c718f",
+    "constraints/timing_constraints/has_soc.sdc": "6abd7b41c262b9d3cb32e7c6beafdf28bd4cf11bec8961e6027c0fabce21c80c",
+    "scripts/sta/synth_has_soc.ys": "10f8bc100559c37bf822508bf1d48c1169571b30d805640def472d9541be2fdb",
+    "scripts/sta/abc.constr": "5f266bba57db3b2d3d9c05cb1b6714fca907eee2b49779250e57af29d4a1378c"
+  },
+  "constraints_unchanged": "SDC, liberty, corner, ABC options and mux2 techmap identical to RUN-0028/RUN-0029. No false path, no multicycle path, no period change.",
+  "candidates": [
+    {
+      "tag": "ripple",
+      "structure": "the '+' operator, expressed as an explicit add32 module",
+      "source": "research/runs/RUN-0030-alu-adder-2026-11-27/rtl/add32_ripple.sv",
+      "netlist": "build/sta/has_soc_gate_ripple.v",
+      "netlist_sha256": "5eeccd7c7963616ab54cd6dc1ed2a0b1cc49a5db97e7b0e11e0964f6904c4cc5",
+      "cells": 44601,
+      "wns_ns": -1.0178,
+      "tns_ns": -979.28
+    },
+    {
+      "tag": "cla",
+      "structure": "hybrid: eight 4-bit groups + two-level block carry lookahead",
+      "source": "research/runs/RUN-0030-alu-adder-2026-11-27/rtl/add32_cla.sv",
+      "netlist": "build/sta/has_soc_gate_cla.v",
+      "netlist_sha256": "62dd2eb0788375ddf3ae5c14f860ada634974e8ed8bc552f10446cfd3eaf5be5",
+      "cells": 44850,
+      "wns_ns": 1.3574,
+      "tns_ns": 0.0
+    },
+    {
+      "tag": "ks",
+      "structure": "32-bit Kogge-Stone, 5 prefix stages, cin folded into bit 0 generate",
+      "source": "research/runs/RUN-0030-alu-adder-2026-11-27/rtl/add32_ks.sv",
+      "netlist": "build/sta/has_soc_gate_ks.v",
+      "netlist_sha256": "0153b949735aa34fa97192a590b4e7a8aa87343551624858797892ef5abbd355",
+      "cells": 44766,
+      "wns_ns": 1.8265,
+      "tns_ns": 0.0,
+      "selected": true
+    }
+  ],
+  "cells_metric_note": "cells above are the Yosys 'N cells' line of each mapped SoC netlist. The published RUN-0028 figure (44,252) is an STA-side leaf-instance tally, so no area delta is claimed against it.",
+  "result": {
+    "wns_setup_ns": 1.8265203200240163,
+    "wns_hold_ns": 0.2543929583436538,
+    "tns_setup_ns": 0.0,
+    "tns_hold_ns": 0.0,
+    "sta_result": "PASS",
+    "register_count": 3594,
+    "violating_endpoints_setup": 0,
+    "worst_group": "path delay (JTAG/CDC max_delay; required 1.8893 ns, actual 0.0628 ns)",
+    "sys_clk_group_worst_slack_ns": 2.8241,
+    "sys_clk_group_worst_arrival_ns": 16.9652,
+    "sys_clk_group_required_ns": 19.7892,
+    "sys_clk_worst_path": "core.pc[2] -> alu_a mux -> alu_out[0] -> mem_misaligned/exception -> pc_next -> core.pc[31], 55 cells (was 57, 21.0033 ns)",
+    "baseline": {
+      "wns_setup_ns": -1.2141,
+      "tns_setup_ns": -107.66,
+      "violating_endpoints_setup": 574,
+      "sys_clk_worst_arrival_ns": 21.0033,
+      "cells": 44252,
+      "cells_source": "RUN-0028 manifest"
+    },
+    "design_rule_violations": {"after": 3083, "baseline": 3071, "note": "pre-existing max-slew/max-cap on SRAM macro addr pins; not setup, not caused by this change"}
+  },
+  "functional": {
+    "adder_probe": {"checks": 12017, "errors": 0, "log": "logs/adder_probe_sim.txt"},
+    "tb_alu_arith": {"checks": 52, "failures": 0, "logs": ["logs/alu_base.txt", "logs/alu_ks.txt", "logs/alu_post.txt"]},
+    "tb_isa": {"result": "PASS", "logs": ["logs/isa_base.txt", "logs/isa_ks.txt", "logs/isa_post.txt"]},
+    "negative_control": {"artifact": "artifacts/riscv_core_ks_mutant.sv", "mutation": "carry-in dropped", "failures": 8, "log": "logs/alu_mutant.txt"},
+    "regression": {"passed": 31, "total": 31, "exit": 0, "log": "logs/regression_postfix.log",
+      "note": "log records revision 9ca9694 because the RTL change is uncommitted; the binaries were compiled from the working tree (riscv_core.sv f0dbeb14...) in the same run"}
+  },
+  "reproduce": [
+    "python research/runs/RUN-0030-alu-adder-2026-11-27/make_variants.py",
+    "bash research/runs/RUN-0030-alu-adder-2026-11-27/run_synth_sta.sh research/runs/RUN-0030-alu-adder-2026-11-27/variant/riscv_core_ks.sv ks",
+    "node scripts/eda/run_regression.js",
+    "node scripts/eda/run_sta.js"
+  ]
+}

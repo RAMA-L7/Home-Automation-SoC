@@ -1,0 +1,3 @@
+ADDER-PROBE checks=12017 errors=0
+ADDER-PROBE: PASS
+research/runs/RUN-0030-alu-adder-2026-11-27/probe/tb_adder_probe.v:91: $finish called at 240336000 (1ps)

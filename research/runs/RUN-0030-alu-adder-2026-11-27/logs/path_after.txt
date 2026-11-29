@@ -1,0 +1,7 @@
+cells on sys_clk worst path: 55
+   _64542_    dfxtp_1            _22959_
+   _77107_    clkbuf_1           \core.pc [2]
+   _41221_    inv_1              \core.alu_a [2]
+   _41237_    inv_1              \core.alu_out [0]
+   _41839_    inv_1              \core.mem_misaligned 
+   _66020_    dfxtp_1            _23092_

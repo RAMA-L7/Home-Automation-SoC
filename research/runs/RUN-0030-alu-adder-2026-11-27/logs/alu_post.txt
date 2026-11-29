@@ -1,0 +1,4 @@
+=== RUN-0030 directed ALU arithmetic test ===
+[alu] checks: 52, failures: 0
+[alu] RESULT: PASS
+sim/sim_top/tb_alu_arith.v:294: $finish called at 240190000 (1ps)

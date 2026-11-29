@@ -53,6 +53,7 @@ const SRAM = ['rtl/rtl_top/sram.sv'];
 // name, testbench, extra sources (undefined => whole SoC filelist), success marker
 const TESTS = [
   { name: 'isa (directed RV32IM + traps)', tb: 'sim/sim_top/tb_isa.v',   src: CORE, marker: 'RESULT: PASS' },
+  { name: 'alu arithmetic (directed carries)', tb: 'sim/sim_top/tb_alu_arith.v', src: CORE, marker: '[alu] RESULT: PASS' },
   { name: 'boot (full SoC)',               tb: 'sim/sim_top/tb_boot.v',  src: null, marker: 'RESULT: PASS',
     needs: ['build/fw/boot.hex'] },
   { name: 'uart (pin level)',              tb: 'sim/sim_top/tb_uart.v',  src: UART, marker: 'RESULT: PASS' },

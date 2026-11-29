@@ -1,15 +1,21 @@
-# Timing closure investigation — critical path attributed and broken
+# Timing closure investigation — 50 MHz setup met
 
 **Run:** `research/runs/RUN-0027-timing-closure-2026-11-27`
 **Baseline (unchanged, still published):** `09e2eaa` — WNS setup `−106.4775 ns`
 **Engine:** OpenSTA 3.1.0 (WSL2), Yosys 0.69+154, sky130_fd_sc_hd TT 1.8 V / 25 C
 **Result:** WNS `−106.4775 ns` → `−8.4509 ns`; TNS `−104736.49 ns` → `−848.81 ns`.
-Timing still **FAILS** at 50 MHz. One defect was fixed; the design is not closed.
+That run still failed at 50 MHz; the three follow-up runs closed it.
 
-**Follow-up (RUN-0028, same day, same SDC/tools):** the Rank 1 bank-read select
-was replaced with an indexed select — WNS `−8.4509 ns` → `−1.2141 ns`, TNS
-`−848.81 ns` → `−107.66 ns`, and every endpoint below −5 ns is gone. 50 MHz
-still fails. See §9.
+| Run | Change | WNS setup | TNS setup |
+|---|---|---:|---:|
+| RUN-0027 (this report) | divider rebalance | −8.4509 ns | −848.81 ns |
+| RUN-0028 (§9) | indexed SRAM bank-read select | −1.2141 ns | −107.66 ns |
+| RUN-0029 (§10) | none — attribution only | −1.2141 ns | −107.66 ns |
+| **RUN-0030 (§11)** | **Kogge-Stone ALU adder** | **+1.8265 ns** | **0.00 ns** |
+
+50 MHz (20 ns) setup now **PASSES** on the mapped netlist with zero violating
+endpoints. The SDC was never relaxed in any of the four runs. What that does and
+does not cover is spelled out in §11.3.
 
 This report is the investigation the second external review asked for: extract
 the worst paths, cluster the failing endpoints, name the dominant cause, rank
@@ -328,7 +334,92 @@ correctly bit-blasted `core.pc` both reproduce −1.2141488158527418 /
 An earlier bit-blast that left part-selects dangling reported +0.7128 ns; it is
 recorded in the run README (§7) as a rejected experiment, not a result.
 
-## 11. Evidence index
+## 11. RUN-0030 — the ALU adder: three candidates measured, Kogge-Stone implemented
+
+Run: `research/runs/RUN-0030-alu-adder-2026-11-27/`. Baseline is the published
+`9ca9694`, whose RTL is identical to `83b7e01` (RUN-0029 changed documents only),
+so the −1.2141 ns starting point is the same netlist.
+**This is a real RTL change**, unlike §10: the two adder expressions in
+`riscv_core.sv` became Kogge-Stone prefix adders, and nothing else moved.
+
+### 11.1 Candidates, measured in the real core (not in a probe)
+
+Three adders with identical behaviour (`s = a + b + cin`) were first checked by
+simulation — 12,017 directed and random checks each, 0 errors — and then each
+was installed in a throwaway core variant and run through the project's own
+synthesis template and STA, same SDC, same libraries, same ABC options:
+
+| Candidate | WNS setup | TNS setup | Cells (Yosys) |
+|---|---:|---:|---:|
+| ripple (the `+` as a module) | −1.0178 ns | −979.28 ns | 44,601 |
+| hybrid CLA (8 × 4-bit + block carry) | +1.3574 ns | 0.00 ns | 44,850 |
+| **Kogge-Stone (5 prefix stages)** | **+1.8265 ns** | **0.00 ns** | **44,766** |
+
+The hybrid the brief asked for first does pass; Kogge-Stone passes with 0.47 ns
+more margin and 84 fewer cells, so it is the one implemented. Note the ripple
+row: expressing the very same `+` as a module moves TNS from −107.66 to
+−979.28 ns, which is ABC re-partitioning rather than arithmetic — the reason
+the decision used WNS *and* TNS and why every number here is measured.
+Cell counts are the Yosys `N cells` line; the 44,252 in §9/§10 is an STA-side
+leaf-instance tally, so no area delta is claimed against it.
+
+### 11.2 The change, and why it is that shape
+
+```systemverilog
+-  wire [XLEN-1:0] alu_add = alu_a + alu_b;
+-  wire [XLEN-1:0] alu_sub = alu_a - alu_b;
++  wire [XLEN-1:0] alu_add, alu_sub;
++  add32 u_alu_add (.a(alu_a), .b(alu_b),  .cin(1'b0), .s(alu_add), .cout());
++  add32 u_alu_sub (.a(alu_a), .b(~alu_b), .cin(1'b1), .s(alu_sub), .cout());
+```
+
+SUB is `a + ~b + 1`, i.e. exactly `a - b`. ADD, SUB, comparisons, branch
+conditions and PC-relative arithmetic keep their existing expressions; the
+comparators (`slt`/`sltu`) were not touched. The `add32` module lives in the
+same file because `scripts/eda/run_regression.js` compiles `riscv_core.sv` on
+its own for the ISA test — a second file would not elaborate there.
+
+The multiplier was not touched, no constraint was relaxed, and no PC buffering
+was added: the brief's three exclusions hold, and the residual path (§11.4)
+is the same loop with a shorter carry chain, not a re-timed front end.
+
+### 11.3 Equivalence and functional evidence
+
+| Check | Result |
+|---|---|
+| Adder probe, all three candidates | 12,017 checks, 0 errors |
+| `tb_isa` before / after the change | 47/47 PASS / 47/47 PASS |
+| `tb_alu_arith` (new) before / after | 52/52 PASS / 52/52 PASS |
+| `tb_alu_arith` vs carry-in-dropped mutant | 8 of 52 fail — the bench discriminates |
+| Full regression | **31/31 PASS, exit 0** (was 30/30) |
+
+The new bench sets 12 operand pairs chosen for carry behaviour (all-zero,
+all-propagate, all-generate, signed-overflow edges, byte/nibble boundaries,
+alternating patterns) and checks ADD/SUB/SLT/SLTU against values it computes
+itself, plus `blt`/`bgeu` taken-ness and `auipc`/`jal` PC-relative results. It is
+now a permanent test, so the arithmetic has a standing equivalence guard rather
+than a one-off comparison.
+
+### 11.4 What replaced the path, and what is *not* claimed
+
+The worst `sys_clk` path is the same loop — `core.pc[2]` → `alu_a` mux →
+`alu_out[0]` → `mem_misaligned`/exception → `pc_next` → `core.pc[31]` — now 55
+cells instead of 57, **16.9652 ns** with **+2.8241 ns** slack. The overall WNS
+(+1.8265 ns) is no longer a clocked datapath at all: it is a `max_delay` path in
+the JTAG/CDC group (required 1.8893 ns, actual 0.0628 ns).
+
+Not claimed:
+
+* **No clock tree, no parasitics.** Same ideal-clock, no-SPEF model as every
+  number in this series — this is a synthesis-level result.
+* **Design-rule violations remain**: 3,083 max-slew/max-cap, against 3,071
+  before, dominated by `sram_macro_wrap` `addr*` pins. Pre-existing, not setup,
+  not caused by this change — but a real flow must still buffer them.
+* **Margin is 2.82 ns on the core group**, i.e. 14 % of the period; just under
+  2.83 ns of further degradation would reopen it.
+* 50 MHz is met; nothing above 50 MHz was measured.
+
+## 12. Evidence index
 
 `research/runs/RUN-0027-timing-closure-2026-11-27/`
 
@@ -345,5 +436,11 @@ recorded in the run README (§7) as a rejected experiment, not a result.
 * `artifacts/has_soc_gate_prefix.v.gz` — archived baseline netlist
 
 Follow-up runs: `research/runs/RUN-0028-sram-bank-select-2026-11-27/` (bank
-select, §9) and `research/runs/RUN-0029-mul-attribution-2026-11-27/` (MUL
-attribution, §10 — negative result, no RTL change).
+select, §9), `research/runs/RUN-0029-mul-attribution-2026-11-27/` (MUL
+attribution, §10 — negative result, no RTL change) and
+`research/runs/RUN-0030-alu-adder-2026-11-27/` (ALU adder, §11 — the change
+that closes 50 MHz setup). RUN-0030 carries `README.md`, `manifest.json`,
+`commands.jsonl`, the three candidate sources and variants, the probe bench and
+its 12,017-check log, the carry-in-dropped negative control, `logs/synth_*`,
+`logs/sta_*`, `logs/sysclk_path.log`, `logs/postfix/` and the 31/31 regression
+log.
