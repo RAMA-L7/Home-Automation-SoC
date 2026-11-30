@@ -1,0 +1,2319 @@
+{
+  "totals": {
+    "violating_pins": 3083,
+    "by_kind": {
+      "max_slew": 3002,
+      "max_capacitance": 81
+    },
+    "attributed_pins": 3083,
+    "unresolved_pins": 0,
+    "distinct_nets": 94,
+    "instances_in_netlist": 44740,
+    "connections": 154242,
+    "assign_aliases": 295
+  },
+  "macro_loaded_nets": {
+    "macro_pins": 1918,
+    "std_pins_on_same_nets": 1165,
+    "note": "macro_pins counts violating pins whose net also drives a macro; it includes the std-cell driver pins on those nets."
+  },
+  "families": [
+    {
+      "family": "A. pc -> SRAM addr1 (fetch address)",
+      "nets": 9,
+      "pins": 784,
+      "fanoutMin": 86,
+      "fanoutMax": 87,
+      "worstSlew": 8.59,
+      "worstSlack": -8.55,
+      "limits": [
+        0.04
+      ],
+      "drivers": [
+        "sky130_fd_sc_hd__clkbuf_1"
+      ],
+      "examples": [
+        "core.pc[2]",
+        "core.pc[5]",
+        "core.pc[9]"
+      ]
+    },
+    {
+      "family": "B. bank data/addr bus -> SRAM/TCM (64-bank group)",
+      "nets": 13,
+      "pins": 858,
+      "fanoutMin": 65,
+      "fanoutMax": 65,
+      "worstSlew": 5.81,
+      "worstSlack": -5.77,
+      "limits": [
+        0.04
+      ],
+      "drivers": [
+        "sky130_fd_sc_hd__nand2b_1",
+        "sky130_fd_sc_hd__mux2_1"
+      ],
+      "examples": [
+        "_04033_",
+        "_04034_",
+        "_04035_"
+      ]
+    },
+    {
+      "family": "C. bank data/addr bus -> TCM (16-bank group)",
+      "nets": 13,
+      "pins": 208,
+      "fanoutMin": 17,
+      "fanoutMax": 17,
+      "worstSlew": 1.48,
+      "worstSlack": -1.44,
+      "limits": [
+        0.04
+      ],
+      "drivers": [
+        "sky130_fd_sc_hd__nand2b_1",
+        "sky130_fd_sc_hd__mux2_1"
+      ],
+      "examples": [
+        "_04078_",
+        "_04079_",
+        "_04080_"
+      ]
+    },
+    {
+      "family": "D. macro load, other limit",
+      "nets": 33,
+      "pins": 68,
+      "fanoutMin": 65,
+      "fanoutMax": 67,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "limits": [
+        0.18,
+        0.16
+      ],
+      "drivers": [
+        "sky130_fd_sc_hd__inv_1",
+        "sky130_fd_sc_hd__and2_1"
+      ],
+      "examples": [
+        "_40546_",
+        "_04019_",
+        "_04018_"
+      ]
+    },
+    {
+      "family": "F. fanout / capacitance on standard cells",
+      "nets": 26,
+      "pins": 1165,
+      "fanoutMin": 23,
+      "fanoutMax": 85,
+      "worstSlew": 5.15,
+      "worstSlack": -3.67,
+      "limits": [
+        0.13,
+        0.17,
+        0.04,
+        0.09,
+        0.05
+      ],
+      "drivers": [
+        "sky130_fd_sc_hd__clkbuf_1",
+        "sky130_fd_sc_hd__mux2_1",
+        "sky130_fd_sc_hd__nor4_1",
+        "sky130_fd_sc_hd__nor2_1",
+        "sky130_fd_sc_hd__nor3_1"
+      ],
+      "examples": [
+        "core.state[4]",
+        "apb_bridge.wdata_q[0]",
+        "core.shamt[2]"
+      ]
+    }
+  ],
+  "by_limit": {
+    "0.04": 1901,
+    "0.09": 544,
+    "0.17": 280,
+    "0.13": 266,
+    "0.16": 64,
+    "0.05": 24,
+    "0.18": 4
+  },
+  "nets": [
+    {
+      "net": "core.pc[2]",
+      "violatingPins": 88,
+      "fanout": 87,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77107_/X",
+      "limit": 0.04,
+      "worstSlew": 8.59,
+      "worstSlack": -8.55,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__inv_1": 1,
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[0]",
+        "sram_inst.g_bank[10].u_macro/addr1[0]",
+        "sram_inst.g_bank[11].u_macro/addr1[0]"
+      ]
+    },
+    {
+      "net": "core.pc[5]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77102_/X",
+      "limit": 0.04,
+      "worstSlew": 8.54,
+      "worstSlack": -8.5,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[3]",
+        "sram_inst.g_bank[10].u_macro/addr1[3]",
+        "sram_inst.g_bank[11].u_macro/addr1[3]"
+      ]
+    },
+    {
+      "net": "core.pc[9]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77097_/X",
+      "limit": 0.04,
+      "worstSlew": 8.53,
+      "worstSlack": -8.49,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[7]",
+        "sram_inst.g_bank[10].u_macro/addr1[7]",
+        "sram_inst.g_bank[11].u_macro/addr1[7]"
+      ]
+    },
+    {
+      "net": "core.pc[4]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77103_/X",
+      "limit": 0.04,
+      "worstSlew": 8.53,
+      "worstSlack": -8.49,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[2]",
+        "sram_inst.g_bank[10].u_macro/addr1[2]",
+        "sram_inst.g_bank[11].u_macro/addr1[2]"
+      ]
+    },
+    {
+      "net": "core.pc[3]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77104_/X",
+      "limit": 0.04,
+      "worstSlew": 8.53,
+      "worstSlack": -8.49,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[1]",
+        "sram_inst.g_bank[10].u_macro/addr1[1]",
+        "sram_inst.g_bank[11].u_macro/addr1[1]"
+      ]
+    },
+    {
+      "net": "core.pc[10]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77096_/X",
+      "limit": 0.04,
+      "worstSlew": 8.53,
+      "worstSlack": -8.49,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[8]",
+        "sram_inst.g_bank[10].u_macro/addr1[8]",
+        "sram_inst.g_bank[11].u_macro/addr1[8]"
+      ]
+    },
+    {
+      "net": "core.pc[6]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77100_/X",
+      "limit": 0.04,
+      "worstSlew": 8.53,
+      "worstSlack": -8.49,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[4]",
+        "sram_inst.g_bank[10].u_macro/addr1[4]",
+        "sram_inst.g_bank[11].u_macro/addr1[4]"
+      ]
+    },
+    {
+      "net": "core.pc[8]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77098_/X",
+      "limit": 0.04,
+      "worstSlew": 8.53,
+      "worstSlack": -8.49,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[6]",
+        "sram_inst.g_bank[10].u_macro/addr1[6]",
+        "sram_inst.g_bank[11].u_macro/addr1[6]"
+      ]
+    },
+    {
+      "net": "core.pc[7]",
+      "violatingPins": 87,
+      "fanout": 86,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77099_/X",
+      "limit": 0.04,
+      "worstSlew": 8.53,
+      "worstSlack": -8.49,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 5,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 80
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr1[5]",
+        "sram_inst.g_bank[10].u_macro/addr1[5]",
+        "sram_inst.g_bank[11].u_macro/addr1[5]"
+      ]
+    },
+    {
+      "net": "core.state[4]",
+      "violatingPins": 86,
+      "fanout": 85,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77118_/X",
+      "limit": 0.13,
+      "worstSlew": 3.34,
+      "worstSlack": -1.84,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__inv_1": 1,
+        "sky130_fd_sc_hd__mux2_1": 80,
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_fd_sc_hd__nand2_1": 1,
+        "sky130_fd_sc_hd__a21o_1": 1,
+        "sky130_fd_sc_hd__clkbuf_1": 1
+      },
+      "samplePins": [
+        "_40582_/A",
+        "_41933_/S",
+        "_41953_/S"
+      ]
+    },
+    {
+      "net": "apb_bridge.wdata_q[0]",
+      "violatingPins": 74,
+      "fanout": 73,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_48547_/X",
+      "limit": 0.13,
+      "worstSlew": 2.28,
+      "worstSlack": -0.78,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__inv_1": 2,
+        "sky130_fd_sc_hd__nor2b_1": 1,
+        "sky130_fd_sc_hd__clkbuf_1": 36,
+        "sky130_fd_sc_hd__and2_1": 2
+      },
+      "samplePins": [
+        "_40802_/S",
+        "_40803_/S",
+        "_40804_/S"
+      ]
+    },
+    {
+      "net": "core.shamt[2]",
+      "violatingPins": 74,
+      "fanout": 73,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_41674_/X",
+      "limit": 0.17,
+      "worstSlew": 2.06,
+      "worstSlack": -0.56,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 61,
+        "sky130_fd_sc_hd__nor2_1": 4,
+        "sky130_fd_sc_hd__nor3_1": 2,
+        "sky130_fd_sc_hd__nor4b_1": 1,
+        "sky130_fd_sc_hd__nor4_1": 1,
+        "sky130_fd_sc_hd__or2_2": 1,
+        "sky130_fd_sc_hd__o21ai_0": 1,
+        "sky130_fd_sc_hd__nand2_1": 1,
+        "sky130_fd_sc_hd__nand2b_1": 1
+      },
+      "samplePins": [
+        "_41114_/S",
+        "_41119_/S",
+        "_41122_/S"
+      ]
+    },
+    {
+      "net": "core.shamt[1]",
+      "violatingPins": 72,
+      "fanout": 71,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_41672_/X",
+      "limit": 0.17,
+      "worstSlew": 2.01,
+      "worstSlack": -0.51,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 61,
+        "sky130_fd_sc_hd__nand3b_1": 1,
+        "sky130_fd_sc_hd__nand2_1": 2,
+        "sky130_fd_sc_hd__nor3_1": 2,
+        "sky130_fd_sc_hd__or2_2": 1,
+        "sky130_fd_sc_hd__nor2_1": 2,
+        "sky130_fd_sc_hd__nor2b_1": 1,
+        "sky130_fd_sc_hd__nand2b_1": 1
+      },
+      "samplePins": [
+        "_41113_/S",
+        "_41118_/S",
+        "_41121_/S"
+      ]
+    },
+    {
+      "net": "core.shamt[0]",
+      "violatingPins": 68,
+      "fanout": 67,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_41910_/X",
+      "limit": 0.17,
+      "worstSlew": 1.97,
+      "worstSlack": -0.47,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 64,
+        "sky130_fd_sc_hd__nand3b_1": 1,
+        "sky130_fd_sc_hd__or2_2": 1,
+        "sky130_fd_sc_hd__nand2b_1": 1
+      },
+      "samplePins": [
+        "_41112_/S",
+        "_41117_/S",
+        "_41124_/S"
+      ]
+    },
+    {
+      "net": "_04033_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81143_/Y",
+      "limit": 0.04,
+      "worstSlew": 5.81,
+      "worstSlack": -5.77,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/wmask0[0]",
+        "sram_inst.g_bank[10].u_macro/wmask0[0]",
+        "sram_inst.g_bank[11].u_macro/wmask0[0]"
+      ]
+    },
+    {
+      "net": "_04034_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81142_/Y",
+      "limit": 0.04,
+      "worstSlew": 5.81,
+      "worstSlack": -5.77,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/wmask0[1]",
+        "sram_inst.g_bank[10].u_macro/wmask0[1]",
+        "sram_inst.g_bank[11].u_macro/wmask0[1]"
+      ]
+    },
+    {
+      "net": "_04035_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81140_/Y",
+      "limit": 0.04,
+      "worstSlew": 5.81,
+      "worstSlack": -5.77,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/wmask0[2]",
+        "sram_inst.g_bank[10].u_macro/wmask0[2]",
+        "sram_inst.g_bank[11].u_macro/wmask0[2]"
+      ]
+    },
+    {
+      "net": "_04036_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81139_/Y",
+      "limit": 0.04,
+      "worstSlew": 5.81,
+      "worstSlack": -5.77,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/wmask0[3]",
+        "sram_inst.g_bank[10].u_macro/wmask0[3]",
+        "sram_inst.g_bank[11].u_macro/wmask0[3]"
+      ]
+    },
+    {
+      "net": "_03993_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43798_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[1]",
+        "sram_inst.g_bank[10].u_macro/addr0[1]",
+        "sram_inst.g_bank[11].u_macro/addr0[1]"
+      ]
+    },
+    {
+      "net": "_03994_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43797_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[2]",
+        "sram_inst.g_bank[10].u_macro/addr0[2]",
+        "sram_inst.g_bank[11].u_macro/addr0[2]"
+      ]
+    },
+    {
+      "net": "_03997_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43794_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[5]",
+        "sram_inst.g_bank[10].u_macro/addr0[5]",
+        "sram_inst.g_bank[11].u_macro/addr0[5]"
+      ]
+    },
+    {
+      "net": "_03992_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43799_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[0]",
+        "sram_inst.g_bank[10].u_macro/addr0[0]",
+        "sram_inst.g_bank[11].u_macro/addr0[0]"
+      ]
+    },
+    {
+      "net": "_03995_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43796_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[3]",
+        "sram_inst.g_bank[10].u_macro/addr0[3]",
+        "sram_inst.g_bank[11].u_macro/addr0[3]"
+      ]
+    },
+    {
+      "net": "_03996_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43795_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[4]",
+        "sram_inst.g_bank[10].u_macro/addr0[4]",
+        "sram_inst.g_bank[11].u_macro/addr0[4]"
+      ]
+    },
+    {
+      "net": "_03998_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43793_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[6]",
+        "sram_inst.g_bank[10].u_macro/addr0[6]",
+        "sram_inst.g_bank[11].u_macro/addr0[6]"
+      ]
+    },
+    {
+      "net": "_03999_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43792_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[7]",
+        "sram_inst.g_bank[10].u_macro/addr0[7]",
+        "sram_inst.g_bank[11].u_macro/addr0[7]"
+      ]
+    },
+    {
+      "net": "_04000_",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43791_/X",
+      "limit": 0.04,
+      "worstSlew": 5.07,
+      "worstSlack": -5.03,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "sram_inst.g_bank[0].u_macro/addr0[8]",
+        "sram_inst.g_bank[10].u_macro/addr0[8]",
+        "sram_inst.g_bank[11].u_macro/addr0[8]"
+      ]
+    },
+    {
+      "net": "core.shamt[3]",
+      "violatingPins": 66,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_41678_/X",
+      "limit": 0.17,
+      "worstSlew": 1.82,
+      "worstSlack": -0.32,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 53,
+        "sky130_fd_sc_hd__inv_1": 1,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_fd_sc_hd__nor2_1": 2,
+        "sky130_fd_sc_hd__o221ai_1": 1,
+        "sky130_fd_sc_hd__nand2b_1": 2,
+        "sky130_fd_sc_hd__nor4b_1": 1,
+        "sky130_fd_sc_hd__o31ai_1": 1,
+        "sky130_fd_sc_hd__o21ai_0": 1,
+        "sky130_fd_sc_hd__nand2_1": 1,
+        "sky130_fd_sc_hd__nor3_1": 1
+      },
+      "samplePins": [
+        "_41115_/S",
+        "_41120_/S",
+        "_41123_/S"
+      ]
+    },
+    {
+      "net": "_04379_",
+      "violatingPins": 64,
+      "fanout": 63,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_77555_/X",
+      "limit": 0.13,
+      "worstSlew": 2.01,
+      "worstSlack": -0.51,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 52,
+        "sky130_fd_sc_hd__inv_1": 1,
+        "sky130_fd_sc_hd__nor2_1": 1,
+        "sky130_fd_sc_hd__clkbuf_1": 1,
+        "sky130_fd_sc_hd__a221oi_1": 7,
+        "sky130_fd_sc_hd__nand3_1": 1
+      },
+      "samplePins": [
+        "_40752_/S",
+        "_42278_/A",
+        "_42298_/S"
+      ]
+    },
+    {
+      "net": "_00007_",
+      "violatingPins": 51,
+      "fanout": 50,
+      "driverCell": "sky130_fd_sc_hd__nor4_1",
+      "driverInstance": "_78281_/Y",
+      "limit": 0.04,
+      "worstSlew": 5.15,
+      "worstSlack": -3.67,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 23,
+        "sky130_fd_sc_hd__inv_1": 1,
+        "sky130_fd_sc_hd__or2_2": 5,
+        "sky130_fd_sc_hd__nand2_1": 1,
+        "sky130_fd_sc_hd__nor2b_1": 14,
+        "sky130_fd_sc_hd__clkbuf_1": 3,
+        "sky130_fd_sc_hd__o21ai_0": 1,
+        "sky130_fd_sc_hd__and2_0": 1,
+        "sky130_fd_sc_hd__nor4_1": 1
+      },
+      "samplePins": [
+        "_78281_/Y",
+        "_42207_/S",
+        "_42208_/S"
+      ]
+    },
+    {
+      "net": "axi_ic.txn_sel[0]",
+      "violatingPins": 42,
+      "fanout": 41,
+      "driverCell": "sky130_fd_sc_hd__clkbuf_1",
+      "driverInstance": "_49439_/X",
+      "limit": 0.13,
+      "worstSlew": 1.61,
+      "worstSlack": -0.11,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 39,
+        "sky130_fd_sc_hd__nor2b_1": 1,
+        "sky130_fd_sc_hd__clkbuf_1": 1
+      },
+      "samplePins": [
+        "_40942_/S",
+        "_40943_/S",
+        "_40944_/S"
+      ]
+    },
+    {
+      "net": "_04366_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81046_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.92,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81046_/Y",
+        "_42272_/S",
+        "_43215_/S"
+      ]
+    },
+    {
+      "net": "_04376_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81040_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81040_/Y",
+        "_42277_/S",
+        "_43372_/S"
+      ]
+    },
+    {
+      "net": "_04528_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81024_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81024_/Y",
+        "_42302_/S",
+        "_43729_/S"
+      ]
+    },
+    {
+      "net": "_04364_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81047_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81047_/Y",
+        "_42271_/S",
+        "_43184_/S"
+      ]
+    },
+    {
+      "net": "_04284_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81051_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81051_/Y",
+        "_42257_/S",
+        "_42740_/S"
+      ]
+    },
+    {
+      "net": "_04388_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81033_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81033_/Y",
+        "_42285_/S",
+        "_43571_/S"
+      ]
+    },
+    {
+      "net": "_04374_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81042_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81042_/Y",
+        "_42276_/S",
+        "_43341_/S"
+      ]
+    },
+    {
+      "net": "_04299_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81048_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81048_/Y",
+        "_42269_/S",
+        "_43117_/S"
+      ]
+    },
+    {
+      "net": "_04372_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81043_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81043_/Y",
+        "_42275_/S",
+        "_43309_/S"
+      ]
+    },
+    {
+      "net": "_04386_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81035_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81035_/Y",
+        "_42284_/S",
+        "_43540_/S"
+      ]
+    },
+    {
+      "net": "_04390_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81032_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81032_/Y",
+        "_42286_/S",
+        "_43603_/S"
+      ]
+    },
+    {
+      "net": "_04384_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81036_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81036_/Y",
+        "_42282_/S",
+        "_43509_/S"
+      ]
+    },
+    {
+      "net": "_04289_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81050_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81050_/Y",
+        "_42261_/S",
+        "_42867_/S"
+      ]
+    },
+    {
+      "net": "_04368_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81045_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81045_/Y",
+        "_42273_/S",
+        "_43247_/S"
+      ]
+    },
+    {
+      "net": "_04370_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81044_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81044_/Y",
+        "_42274_/S",
+        "_43278_/S"
+      ]
+    },
+    {
+      "net": "_04294_",
+      "violatingPins": 34,
+      "fanout": 33,
+      "driverCell": "sky130_fd_sc_hd__nor2_1",
+      "driverInstance": "_81049_/Y",
+      "limit": 0.09,
+      "worstSlew": 1.91,
+      "worstSlack": -0.42,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 32,
+        "sky130_fd_sc_hd__nor2_1": 1
+      },
+      "samplePins": [
+        "_81049_/Y",
+        "_42265_/S",
+        "_42992_/S"
+      ]
+    },
+    {
+      "net": "apb_bridge.aw_ok",
+      "violatingPins": 24,
+      "fanout": 23,
+      "driverCell": "sky130_fd_sc_hd__nor3_1",
+      "driverInstance": "_78391_/Y",
+      "limit": 0.05,
+      "worstSlew": 1.94,
+      "worstSlack": -0.46,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 18,
+        "sky130_fd_sc_hd__o21a_1": 1,
+        "sky130_fd_sc_hd__or2_2": 2,
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_fd_sc_hd__nor3_1": 1
+      },
+      "samplePins": [
+        "_78391_/Y",
+        "_40756_/S",
+        "_40757_/S"
+      ]
+    },
+    {
+      "net": "_04078_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81077_/Y",
+      "limit": 0.04,
+      "worstSlew": 1.48,
+      "worstSlack": -1.44,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/wmask0[0]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/wmask0[0]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/wmask0[0]"
+      ]
+    },
+    {
+      "net": "_04079_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81076_/Y",
+      "limit": 0.04,
+      "worstSlew": 1.48,
+      "worstSlack": -1.44,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/wmask0[1]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/wmask0[1]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/wmask0[1]"
+      ]
+    },
+    {
+      "net": "_04080_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81075_/Y",
+      "limit": 0.04,
+      "worstSlew": 1.48,
+      "worstSlack": -1.44,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/wmask0[2]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/wmask0[2]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/wmask0[2]"
+      ]
+    },
+    {
+      "net": "_04081_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__nand2b_1",
+      "driverInstance": "_81073_/Y",
+      "limit": 0.04,
+      "worstSlew": 1.48,
+      "worstSlack": -1.44,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__nand2b_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/wmask0[3]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/wmask0[3]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/wmask0[3]"
+      ]
+    },
+    {
+      "net": "_04038_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43782_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[1]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[1]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[1]"
+      ]
+    },
+    {
+      "net": "_04037_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43783_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[0]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[0]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[0]"
+      ]
+    },
+    {
+      "net": "_04039_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43781_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[2]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[2]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[2]"
+      ]
+    },
+    {
+      "net": "_04040_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43780_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[3]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[3]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[3]"
+      ]
+    },
+    {
+      "net": "_04041_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43779_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[4]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[4]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[4]"
+      ]
+    },
+    {
+      "net": "_04042_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43778_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[5]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[5]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[5]"
+      ]
+    },
+    {
+      "net": "_04043_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43777_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[6]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[6]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[6]"
+      ]
+    },
+    {
+      "net": "_04044_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43776_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[7]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[7]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[7]"
+      ]
+    },
+    {
+      "net": "_04045_",
+      "violatingPins": 16,
+      "fanout": 17,
+      "driverCell": "sky130_fd_sc_hd__mux2_1",
+      "driverInstance": "_43775_/X",
+      "limit": 0.04,
+      "worstSlew": 1.28,
+      "worstSlack": -1.24,
+      "kinds": [
+        "max_slew"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__mux2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 16
+      },
+      "samplePins": [
+        "tcm_inst.u_tcm.g_bank[0].u_macro/addr0[8]",
+        "tcm_inst.u_tcm.g_bank[10].u_macro/addr0[8]",
+        "tcm_inst.u_tcm.g_bank[11].u_macro/addr0[8]"
+      ]
+    },
+    {
+      "net": "_40546_",
+      "violatingPins": 4,
+      "fanout": 67,
+      "driverCell": "sky130_fd_sc_hd__inv_1",
+      "driverInstance": "_40683_/Y",
+      "limit": 0.18,
+      "worstSlew": 3.6,
+      "worstSlack": -2.1,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__inv_1": 1,
+        "sky130_fd_sc_hd__clkbuf_1": 2,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_40683_/Y",
+        "_44203_/A",
+        "_44208_/A"
+      ]
+    },
+    {
+      "net": "_04019_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81150_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81150_/X",
+        "_81150_/X"
+      ]
+    },
+    {
+      "net": "_04018_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81151_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81151_/X",
+        "_81151_/X"
+      ]
+    },
+    {
+      "net": "_04017_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81153_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81153_/X",
+        "_81153_/X"
+      ]
+    },
+    {
+      "net": "_04016_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81154_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81154_/X",
+        "_81154_/X"
+      ]
+    },
+    {
+      "net": "_04015_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81155_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81155_/X",
+        "_81155_/X"
+      ]
+    },
+    {
+      "net": "_04014_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81156_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81156_/X",
+        "_81156_/X"
+      ]
+    },
+    {
+      "net": "_04013_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81157_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81157_/X",
+        "_81157_/X"
+      ]
+    },
+    {
+      "net": "_04011_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81158_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81158_/X",
+        "_81158_/X"
+      ]
+    },
+    {
+      "net": "_04010_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81159_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81159_/X",
+        "_81159_/X"
+      ]
+    },
+    {
+      "net": "_04009_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81160_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81160_/X",
+        "_81160_/X"
+      ]
+    },
+    {
+      "net": "_04008_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81162_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81162_/X",
+        "_81162_/X"
+      ]
+    },
+    {
+      "net": "_04007_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81164_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81164_/X",
+        "_81164_/X"
+      ]
+    },
+    {
+      "net": "_04006_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81165_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81165_/X",
+        "_81165_/X"
+      ]
+    },
+    {
+      "net": "_04005_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81166_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81166_/X",
+        "_81166_/X"
+      ]
+    },
+    {
+      "net": "_04004_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81167_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81167_/X",
+        "_81167_/X"
+      ]
+    },
+    {
+      "net": "_04003_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81168_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81168_/X",
+        "_81168_/X"
+      ]
+    },
+    {
+      "net": "_04002_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81169_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81169_/X",
+        "_81169_/X"
+      ]
+    },
+    {
+      "net": "_04032_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81170_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81170_/X",
+        "_81170_/X"
+      ]
+    },
+    {
+      "net": "_04031_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81171_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81171_/X",
+        "_81171_/X"
+      ]
+    },
+    {
+      "net": "_04030_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81172_/X",
+      "limit": 0.16,
+      "worstSlew": 4.17,
+      "worstSlack": -2.66,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81172_/X",
+        "_81172_/X"
+      ]
+    },
+    {
+      "net": "_04029_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81173_/X",
+      "limit": 0.16,
+      "worstSlew": 4.16,
+      "worstSlack": -2.65,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81173_/X",
+        "_81173_/X"
+      ]
+    },
+    {
+      "net": "_04028_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81175_/X",
+      "limit": 0.16,
+      "worstSlew": 4.16,
+      "worstSlack": -2.65,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81175_/X",
+        "_81175_/X"
+      ]
+    },
+    {
+      "net": "_04027_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81176_/X",
+      "limit": 0.16,
+      "worstSlew": 4.16,
+      "worstSlack": -2.65,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81176_/X",
+        "_81176_/X"
+      ]
+    },
+    {
+      "net": "_04026_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81177_/X",
+      "limit": 0.16,
+      "worstSlew": 4.16,
+      "worstSlack": -2.65,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81177_/X",
+        "_81177_/X"
+      ]
+    },
+    {
+      "net": "_04025_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81144_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81144_/X",
+        "_81144_/X"
+      ]
+    },
+    {
+      "net": "_04024_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81145_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81145_/X",
+        "_81145_/X"
+      ]
+    },
+    {
+      "net": "_04022_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81146_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81146_/X",
+        "_81146_/X"
+      ]
+    },
+    {
+      "net": "_04021_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81147_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81147_/X",
+        "_81147_/X"
+      ]
+    },
+    {
+      "net": "_04020_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81148_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81148_/X",
+        "_81148_/X"
+      ]
+    },
+    {
+      "net": "_04023_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81178_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81178_/X",
+        "_81178_/X"
+      ]
+    },
+    {
+      "net": "_04012_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81179_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81179_/X",
+        "_81179_/X"
+      ]
+    },
+    {
+      "net": "_04001_",
+      "violatingPins": 2,
+      "fanout": 65,
+      "driverCell": "sky130_fd_sc_hd__and2_1",
+      "driverInstance": "_81180_/X",
+      "limit": 0.16,
+      "worstSlew": 4.15,
+      "worstSlack": -2.64,
+      "kinds": [
+        "max_slew",
+        "max_capacitance"
+      ],
+      "loadCellMix": {
+        "sky130_fd_sc_hd__and2_1": 1,
+        "sky130_sram_2kbyte_1rw1r_32x512_8": 64
+      },
+      "samplePins": [
+        "_81180_/X",
+        "_81180_/X"
+      ]
+    }
+  ]
+}

@@ -1053,3 +1053,43 @@ ran continuously. No RTL was changed in this phase.
   `scripts/eda/run_regression.js`,
   `reports/{TIMING_CLOSURE_2026-11-27,TIMING_AND_CDC_QUALIFICATION}.md`,
   `README.md`, `AGENTS.md`, `research/coordination/*`.
+
+## 2026-11-29 — RUN-0031: electrical design-rule audit (Phase 5, items 1–4)
+
+- Audited the 3,083 max-slew/max-cap rows left open by RUN-0030. No RTL, SDC,
+  library or netlist change; inputs are the RUN-0030 netlist
+  (`build/sta/has_soc_gate.v`, sha256 `474922a0…`) and its `design_rules.rpt`.
+- Built `audit/audit_drvs.js`: parses the gate netlist to bit level (buses,
+  concatenations, `assign` aliases) and joins every reported pin to its net,
+  fanout, driver cell and load mix. **3,083/3,083 rows resolved, 0 unresolved**,
+  which also proves report and netlist are the same build.
+- Result: **3,002 distinct pins on 94 nets**. 1,760 are macro input pins —
+  `addr0[8:0]` 720, `addr1[8:0]` 720, `wmask0[3:0]` 320 — all against a
+  **0.04 ns** transition limit declared only on those three buses. 1,242 are
+  standard-cell pins on unbuffered nets (fanout 23–87): `core.pc[10:2]`
+  (8.59 ns, 80 macro loads per bit from one `clkbuf_1`), `core.state[4]`,
+  `core.shamt[3:0]`, `apb_bridge.wdata_q[0]`, `axi_ic.txn_sel[0]`,
+  `apb_bridge.aw_ok`. 61 of 94 nets carry ≥64 loads; Yosys inserts no buffers.
+- Probe (63 driver×fanout nets, same libs): **every clock buffer fails 0.04 ns
+  at every fanout**; only `buf_16` at fanout 1 and `inv_16` at fanout ≤2 pass,
+  i.e. one buffer per macro pin (≈1,760 cells, ≈4 % of 44,766) sitting exactly
+  at the limit with no wire cap. Buffering therefore closes the standard-cell
+  class only; the macro class needs a library/deviation decision, not RTL.
+- Control experiment: a `din0` pin driven by `clkbuf_1` at 32 loads measures
+  **3.3764 ns** and is *not* reported — the macro gives `din0`/`clk`/`csb`/`web`
+  no explicit limit and the library `default_max_transition` (0.5 ns) is not
+  applied. **3,083 is a floor, not a total.** The probe's `clkbuf_1` @32 reads
+  3.38 ns, cross-checking probe and design flow.
+- Macro views: the exact `sky130_sram_2kbyte_1rw1r_32x512_8` LEF/GDS/Liberty/
+  Verilog are in the pinned PDK (`libs.ref/sky130_sram_macros/`), pin names
+  matching the netlist. `physical/MACRO_VIEW_INVENTORY.md` is corrected
+  (local file; `physical/` is untracked): its
+  "no compatible views" claim only covered the `flow/platforms/sky130ram`
+  macros. `physical/` still places placeholders with no Liberty, so the
+  physical flow cannot see these 1,760 macro-pin violations yet.
+- Files: `research/runs/RUN-0031-drv-audit-2026-11-29/` (README, manifest,
+  commands, audit script + JSON, probe + log),
+  `reports/ELECTRICAL_DRV_AUDIT_2026-11-29.md`,
+  `physical/MACRO_VIEW_INVENTORY.md`, and the status lines in
+  `README.md`, `AGENTS.md`,
+  `reports/{TIMING_CLOSURE_2026-11-27,TIMING_AND_CDC_QUALIFICATION}.md`.

@@ -1,0 +1,100 @@
+{
+  "run": "RUN-0031-drv-audit-2026-11-29",
+  "date_utc": "2026-11-29",
+  "purpose": "Audit the max-slew/max-capacitance violations of the 50 MHz mapped netlist: attribute every violating pin to its driving net, classify the causes, and check the SRAM macro view/integration assumptions.",
+  "verdict": "OPEN (audit complete). 3,002 distinct violating pins on 94 nets. 1,760 are macro addr0/addr1/wmask0 pins against a 0.04 ns limit that no sky130_fd_sc_hd buffer meets even at fanout 1; the rest are unbuffered high-fanout nets. No RTL/SDC/library/netlist change.",
+  "inputs": {
+    "build/sta/has_soc_gate.v": "474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd",
+    "logs/design_rules.rpt.gz": "8f521055d721419e2d029a7562796b987c69fe3d0a517fe0cbe51185e3230f7f",
+    "constraints/timing_constraints/has_soc.sdc": "6abd7b41c262b9d3cb32e7c6beafdf28bd4cf11bec8961e6027c0fabce21c80c"
+  },
+  "tools": {
+    "opensta": "3.1.0",
+    "node": "26.7.0",
+    "pdk": "sky130A volare 0fe599b2afb6708d281543108caf8310912f54af",
+    "lib": "sky130_fd_sc_hd__tt_025C_1v80",
+    "macro_lib": "sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C"
+  },
+  "results": {
+    "violation_rows": 3083,
+    "distinct_pins": 3002,
+    "max_slew_rows": 3002,
+    "max_capacitance_rows": 81,
+    "distinct_nets": 94,
+    "macro_pins": 1760,
+    "std_pins": 1242,
+    "unresolved_pins": 0,
+    "nets_with_fanout_ge_64": 61,
+    "probe_driver_cells": 7,
+    "probe_best_case_ns": 0.04,
+    "probe_best_case_fanout": 1,
+    "probe_pass_cases": [
+      "buf_16 @1",
+      "inv_16 @1",
+      "inv_16 @2"
+    ],
+    "din0_control_slew_ns": 3.3764
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4627,
+      "sha256": "9fe90b2dab14c17dcca52359c0f67ec22b25aaaeefe0539b4ff44e288ca8ff98"
+    },
+    {
+      "path": "audit/audit.json",
+      "bytes": 56888,
+      "sha256": "f976fd100e536e9b2df5b75c586f6bedb44c27accfa5b28100c778e2cc82776b"
+    },
+    {
+      "path": "audit/audit_drvs.js",
+      "bytes": 11937,
+      "sha256": "829866b3925bd071f8ced9cbd4a04abd1b2477cf2168b99467d6ec97856facf1"
+    },
+    {
+      "path": "audit/summarize.js",
+      "bytes": 3388,
+      "sha256": "d4aa4c747006787077f8eb55e509473b67edc35cec233dcd3b46047a099733c7"
+    },
+    {
+      "path": "audit/summary.json",
+      "bytes": 56341,
+      "sha256": "109b8de547edd588b923f65d7e29eb3f0034fba5a97708c89621ea9fbf4893c3"
+    },
+    {
+      "path": "commands.jsonl",
+      "bytes": 1946,
+      "sha256": "49ae9fdc1f2ac7704496c227d71edc0ac6cd6bc6c0d8ed61cf7a4b70d479e3d3"
+    },
+    {
+      "path": "logs/design_rules.rpt.gz",
+      "bytes": 9319,
+      "sha256": "8f521055d721419e2d029a7562796b987c69fe3d0a517fe0cbe51185e3230f7f"
+    },
+    {
+      "path": "logs/probe_slew.log",
+      "bytes": 59867,
+      "sha256": "99b3b13b19356b971676463c79ac88efd196d7bfd28ae5d847beeb0731473e83"
+    },
+    {
+      "path": "logs/probe_slew.tcl",
+      "bytes": 2426,
+      "sha256": "f0e68f500e9c9bc4d40550b0a0bb001fa0b69ac8905820c0cbc82c0371a7f039"
+    },
+    {
+      "path": "make_manifest.js",
+      "bytes": 2465,
+      "sha256": "b397667497a28512db2b8ed251bb4c06be012143a0a30a19d43db24326c18478"
+    },
+    {
+      "path": "probe/drv_probe.v",
+      "bytes": 193668,
+      "sha256": "596ef1037d285debe210c7064881098814567523f5ed1c2e15a07641575188cf"
+    },
+    {
+      "path": "probe/gen_slew_probe.js",
+      "bytes": 3196,
+      "sha256": "b75cec32b410a4e9598d5f6d98ac70dad9c0faea93609876798f8da7eab6dd63"
+    }
+  ]
+}

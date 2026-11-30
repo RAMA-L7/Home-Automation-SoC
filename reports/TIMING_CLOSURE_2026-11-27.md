@@ -412,9 +412,14 @@ Not claimed:
 
 * **No clock tree, no parasitics.** Same ideal-clock, no-SPEF model as every
   number in this series — this is a synthesis-level result.
-* **Design-rule violations remain**: 3,083 max-slew/max-cap, against 3,071
-  before, dominated by `sram_macro_wrap` `addr*` pins. Pre-existing, not setup,
-  not caused by this change — but a real flow must still buffer them.
+* **Design-rule violations remain**: 3,083 rows (3,002 distinct pins) on 94
+  nets, against 3,071 before. Audited in
+  `reports/ELECTRICAL_DRV_AUDIT_2026-11-29.md` (RUN-0031): 1,760 are macro
+  `addr0`/`addr1`/`wmask0` pins against a **0.04 ns** limit that only a
+  one-pin-per-driver `buf_16` nominally meets (zero margin, no wire load), so
+  ordinary buffering cannot close them; the remaining 1,242 are unbuffered
+  fanout-23–87 standard-cell nets, which fanout splitting can close.
+  Pre-existing, not setup, not caused by this change.
 * **Margin is 2.82 ns on the core group**, i.e. 14 % of the period; just under
   2.83 ns of further degradation would reopen it.
 * 50 MHz is met; nothing above 50 MHz was measured.

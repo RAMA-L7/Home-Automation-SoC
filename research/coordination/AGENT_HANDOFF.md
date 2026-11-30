@@ -1,6 +1,6 @@
 # Agent handoff — Home-Automation-SoC
 
-**Last updated:** 2026-11-30 00:50 IST (2026-11-29T19:20Z)
+**Last updated:** 2026-11-30 02:10 IST (2026-11-29T20:40Z)
 **Handoff owner:** `Agent: Buffy (model: Nemotron 3.5 Lightning)` — session `S-2026-11-20-23`
 **Read this file first, then:** `research/coordination/WORK_LOG.md` (last entry),
 `research/coordination/REVIEW_LOG.md` (open items), `research/findings.csv`.
@@ -12,7 +12,23 @@ history; this file is the one document rewritten at session boundaries.
 ---
 
 ## STATUS (current)
-### Current override — 2026-11-29 (timing closure step 4: ALU adder, 50 MHz MET)
+### Current override — 2026-11-29 (RUN-0031: electrical design-rule audit)
+
+**Trust these fields first.** Report: `reports/ELECTRICAL_DRV_AUDIT_2026-11-29.md`;
+run: `research/runs/RUN-0031-drv-audit-2026-11-29/`. No RTL/SDC/library/netlist
+change in this phase.
+
+| Field | Value |
+|---|---|
+| Violations audited | **3,083 rows = 3,002 distinct pins on 94 nets** (all resolved, 0 unresolved) |
+| Macro class | **1,760 pins**: `addr0[8:0]` 720, `addr1[8:0]` 720, `wmask0[3:0]` 320, on 80 macro instances, all against a **0.04 ns** limit. `addr1` is driven directly by `core.pc[10:2]` (one `clkbuf_1` per bit, 80 macro loads, **8.59 ns**) |
+| Standard-cell class | **1,242 pins** on unbuffered nets, fanout 23–87: `core.pc`, `core.state[4]` (85), `core.shamt[3:0]` (65–73), `apb_bridge.wdata_q[0]` (73), `axi_ic.txn_sel[0]` (41), `apb_bridge.aw_ok` (23). 61 of 94 nets have fanout ≥64 pins |
+| Can buffering close it? | **Only the standard-cell class.** Probe: every clock buffer fails 0.04 ns at every fanout; only `buf_16` at fanout 1 and `inv_16` at ≤2 pass, i.e. one buffer per macro pin, ≈1,760 cells at zero margin with no wire cap. ≈300 buffers would clear the fanout class (<1 % of 44,766 cells) |
+| Report completeness | **3,083 is a floor.** Control: a `din0` pin driven by `clkbuf_1` at 32 loads measures **3.3764 ns** and is not reported (only `addr0`/`addr1`/`wmask0` declare limits; the library default is not applied) |
+| Macro views | Exact `sky130_sram_2kbyte_1rw1r_32x512_8` LEF/GDS/Liberty/Verilog exist in the pinned PDK and match the netlist pins. `physical/` still places placeholders with no Liberty, so physical timing/DRC cannot see the macro pins yet |
+| Not claimed | No buffering experiment, no placement/CTS/SPEF/signoff, no macro-library deviation decision. Timing status unchanged from RUN-0030 (setup WNS +1.8265 ns) |
+
+### Previous override — 2026-11-29 (timing closure step 4: ALU adder, 50 MHz MET)
 
 **Trust these fields first.** Report: `reports/TIMING_CLOSURE_2026-11-27.md` §11;
 run: `research/runs/RUN-0030-alu-adder-2026-11-27/`.

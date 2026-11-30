@@ -18,13 +18,19 @@
 > `sys_clk` group that holds the core at **+2.8241 ns**; the overall WNS is now
 > a JTAG/CDC `max_delay` path. Arithmetic equivalence is guarded by a new
 > directed bench (52 checks, fails 8 against a carry-in-dropped mutant) and the
-> full regression passes **31/31**. Caveats: synthesis-level (no CTS, no SPEF)
-> and 3,083 pre-existing max-slew/max-cap violations remain. Evidence:
+> full regression passes **31/31**. Caveats: synthesis-level (no CTS, no SPEF).
+> The 3,083 max-slew/max-cap rows are audited in RUN-0031: 3,002 distinct pins
+> on 94 nets — 1,760 macro `addr0`/`addr1`/`wmask0` pins against a 0.04 ns
+> limit only a one-pin-per-buffer `buf_16` nominally meets, and 1,242
+> standard-cell pins on unbuffered fanout-23–87 nets. No RTL change is
+> implicated. Evidence:
 > `research/runs/RUN-0027-timing-closure-2026-11-27/`,
 > `research/runs/RUN-0028-sram-bank-select-2026-11-27/`,
 > `research/runs/RUN-0029-mul-attribution-2026-11-27/`,
-> `research/runs/RUN-0030-alu-adder-2026-11-27/`; analysis:
-> `reports/TIMING_CLOSURE_2026-11-27.md`.
+> `research/runs/RUN-0030-alu-adder-2026-11-27/`,
+> `research/runs/RUN-0031-drv-audit-2026-11-29/`; analysis:
+> `reports/TIMING_CLOSURE_2026-11-27.md`,
+> `reports/ELECTRICAL_DRV_AUDIT_2026-11-29.md`.
 
 **Tested commit:** `b5e0642`
 **Engine:** OpenSTA 3.1.0 (Linux build, WSL2 `Ubuntu-24.04`)
