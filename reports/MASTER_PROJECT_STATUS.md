@@ -69,7 +69,7 @@ Never fabricate measurements, test results, IP licenses, tool availability, FPGA
 | 3 | Firmware | PARTIAL | `firmware/bare_metal/` populated, COMPILED (MEASURED) | startup.S, linker.ld, main.c, drivers.h/c, boot.h/c, host_comm.c, ota.c — compiled with riscv32-unknown-elf-gcc 12.2.0 |
 | 4 | Verification | PARTIAL | Regression 17/17 PASS, Verilator lint 0 errors, formal 4/4 PASS (watchdog, reset controller ×2, CDC wake), CDC inventory run | `sim/sim_top/`, `scripts/formal/`, `reports/verification/README.md` |
 | 5 | FPGA | PARTIAL | `fpga/constraints/nexys_a7.xdc`, `openocd.cfg`, `fpga_bringup_guide.md` | Constraints ready; no Vivado, no FPGA hardware confirmed |
-| 6 | ASIC | PARTIAL | `asic/README.md` documents gaps | sky130 PDK downloaded; OpenLane not installed |
+| 6 | ASIC | PARTIAL | `asic/README.md`; `research/runs/RUN-0034-pdn-locality-2026-11-30/README.md` | OpenROAD sky130hd flow: macro PDN closed 160/160 terminals, no shorts (RUN-0034); no routing/DRC/LVS/signoff |
 | 7 | DFT/signoff | NOT STARTED | Documented as commercial-tool gap | No open-source DFT/ATPG |
 | 8 | PCB | PARTIAL | `board/schematics/has_soc_sch.md`, `board/bom/bom.csv` | Documentation only; KiCad not confirmed installed |
 | 9 | Final delivery | COMPLETE | `reports/FINAL_PROJECT_DELIVERY_REPORT.md` | All results classified honestly |

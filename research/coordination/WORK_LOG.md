@@ -1180,3 +1180,58 @@ RTL, SDC, PDK, macro-library or timing-exception change.
   manifest, commands, `audit/` incl. locality CSV/JSON, chain results, row
   capacity, PDN overlap, `physical/` 00–08 + RESULTS, `logs/`, `scripts/`),
   `reports/PHYSICAL_BOTTLENECK_RECOVERY_2026-11-30.md`.
+
+## 2026-11-30 21:08 IST (2026-11-30T15:08Z) â€” START: Phase 5C visualization (coordinator, Hy4 flash Free)
+Agent: Phase5C-Viz-Coordinator (model: hy4-flash-free). Four parallel workstreams requested; attempted
+subagent dispatch (A1 audit, A2 launch workflow, A3 viz commands/layers, A4 independent read-only
+verification) but subagent spawning returned "Free usage limit reached" on this tier. Coordinator will
+execute the same four workstreams directly in parallel batches and write notes/01..04. Scope:
+visualization only under visualization/openroad/. No RTL/SDC/PDK/LEF/Liberty/ODB/DEF changes; no
+implementation reruns; no destructive git ops. Baseline HEAD 8f62588e641744763099be4425d710736edd8035
+with 170 dirty lines snapshotted in visualization/openroad/notes/00_coordinator_baseline.md. Target DB:
+RUN-0033/physical/leg1/cts_legal.odb. Key finding at start: installed OpenROAD bazel-nostamp reports
+-GUI but has -web viewer; launcher will use the built-in web viewer.
+
+
+## 2026-11-30 21:52 IST (2026-11-30T16:22Z) â€” COMPLETE: Phase 5C visualization (coordinator, Hy4 flash Free)
+Agent: Phase5C-Viz-Coordinator (model: hy4-flash-free). Subagent spawning was unavailable on this tier
+("Free usage limit reached"); the coordinator executed all four workstreams directly in parallel batches.
+Created `visualization/openroad/` (visualization-only, read-only):
+- GUI launcher: openroad_view.ps1 (-Stage selectable checkpoint; -Render headless; sha256 before/after) +
+  openroad_view.bat + openroad_view.sh. Uses installed WSL OpenROAD `-web`.
+- Tcl loader tcl/load_db.tcl (read_db READ-ONLY; embedded tech/cells/Liberty; no read_lef/read_liberty needed;
+  no write_db/write_def; optional preset + render; real-DB summary). No write_* anywhere.
+- Presets: preset_floorplan_macros, preset_global_placement, preset_legalized_placement, preset_cts_clock.
+- Docs: README.md, TROUBLESHOOTING.md, ARTIFACTS.md, COMMANDS.md, SCREENSHOTS.md, notes/01-04.
+KEY FINDING: installed OpenROAD bazel-nostamp `-GPU -GUI` => native Qt GUI NOT compiled; built-in `-web` web
+viewer used. `gui::has_ui=0`, `gui::supported=0`, `web::Gui::hasWindow()==false`, `gui::enabled=1`;
+`gui::fit/zoom/highlight/set_display_controls/save_clocktree_image` log GUI-0001 no-op in THIS build (work in
+Qt-GUI); interactive Fit/zoom/layer/Select-Highlight/Clock-Tree in browser; `save_image` renders read-only;
+`report_clock_skew` on cts_legal SIGSEGVs (avoided).
+VALIDATION (executed, not proposed): web viewer `http://localhost:8100/?token=...` renders real `OpenROAD -
+has_soc`; cts_legal.odb loaded; **124,184 insts; 80 `sky130_sram_2kbyte_1rw1r_32x512_8` macros; 85,141 buf;
+7,651 clkbuf; 129,178 nets; dbu=1000; die 7300x5000; 13 layers; check_placement clean; WNS -25.02 hold +0.12**;
+screenshots `screenshots/cts_legal_initial.png`, `cts_legal_fit.png`, `cts_clocktree.png`,
+`cts_legal_saveimage_full.png`, `cts_legal_saveimage_cts.png` (PIL-verified non-blank); Clock Tree
+Update/Fit/PNG; Fit; other checkpoints floorplan.odb + gp1 + pdn1 + RUN-0032 opened; **DB unchanged**
+(sha256+size+mtime identical; no writes); no pre-existing file modified; no artifacts under research/runs
+touched; **no RUN-0034 (concurrent untracked, not created/modified by me)**; git baseline preserved.
+FINAL command: `powershell -NoProfile -ExecutionPolicy Bypass -File
+D:\Home-Automation-SoC\visualization\openroad\openroad_view.ps1 -Stage cts`. Exact checkpoint:
+D:\Home-Automation-SoC\research\runs\RUN-0033-physical-bottleneck-2026-11-30\physical\leg1\cts_legal.odb.
+Known limits in README Â§11. Coordinator note: nothing re-run; no PDK/Liberty/LEF/RTL/SDC change.
+
+
+## 2026-11-30 — Phase 5D: macro PDN closed; split-band locality rejected
+
+RUN-0034. Baseline `8f62588`; RUN-0032/RUN-0033 preserved read-only.
+Macro PDN: platform grid is clean but 0/80 rails; core met4 is clipped around
+macros, so the fix is one `M4M5_PR` via per crossing of each macro met4 rail
+with the same-net met5 stripe. Result: 160/160 macro PG terminals on net, 80/80
+macros on VDD and VSS, 2,440 vias, 0 opposite-net contacts (independent DEF
+verifier), `check_power_grid` PSM-0040 on both nets. DRCFILL (364,006 shapes)
+removed; must be regenerated after routing.
+Locality: split-band floorplan (4 rows bottom, 4 top, 1,308 um middle band) is
+worse — median driver→pin 4,750 um vs 2,017 um baseline, WNS −7,104.69 ns;
+full repair flow aborted at 237% utilization. Rejected.
+No RTL/SDC/Liberty/PDK change. No routing/SPEF/DRC/LVS/IR/signoff claimed.

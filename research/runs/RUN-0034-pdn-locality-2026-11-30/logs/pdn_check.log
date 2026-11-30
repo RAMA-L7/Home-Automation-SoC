@@ -1,0 +1,17 @@
+RUN-0034 config: tag=pdn1 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1
+[INFO ODB-0227] LEF file: /mnt/d/tools/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /mnt/d/tools/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[INFO ODB-0227] LEF file: /root/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+[INFO ODB-0127] Reading DEF file: /mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.def
+[INFO ODB-0128] Design: has_soc
+[INFO ODB-0130]     Created 51 pins.
+[INFO ODB-0131]     Created 44740 components and 338054 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 178800 connections.
+[INFO ODB-0133]     Created 50208 nets and 159254 connections.
+[INFO ODB-0134] Finished DEF file: /mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.def
+PDN2: macro PG iterms on a net: 160 / 160
+[INFO PSM-0040] All shapes on net VDD are connected.
+PDN2: VDD check: 1
+[INFO PSM-0040] All shapes on net VSS are connected.
+PDN2: VSS check: 1
+PDN2 PASS out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1

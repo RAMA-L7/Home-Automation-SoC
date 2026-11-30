@@ -1,0 +1,64 @@
+{
+  "file": "physical/pdn1/pdn_macro.def",
+  "macros": 80,
+  "terminalsConnected": "160/160",
+  "macrosWithPower": "80/80",
+  "macrosWithGround": "80/80",
+  "vias": 2440,
+  "minViasPerMacroPerNet": 15,
+  "shorts": {
+    "sharedVddVssViaPoints": 0,
+    "vddViaInVssRail": 0,
+    "vssViaInVddRail": 0,
+    "viasOnOppositeNetMet5": 0
+  },
+  "drcfillRemaining": 0,
+  "sample": [
+    {
+      "macro": "sram_inst.g_bank\\[0\\].u_macro",
+      "VDD": {
+        "railVias": 15,
+        "viasOnSameNetMet5": 15,
+        "viasOnOppositeNetMet5": 0,
+        "connected": true
+      },
+      "VSS": {
+        "railVias": 16,
+        "viasOnSameNetMet5": 16,
+        "viasOnOppositeNetMet5": 0,
+        "connected": true
+      }
+    },
+    {
+      "macro": "sram_inst.g_bank\\[10\\].u_macro",
+      "VDD": {
+        "railVias": 15,
+        "viasOnSameNetMet5": 15,
+        "viasOnOppositeNetMet5": 0,
+        "connected": true
+      },
+      "VSS": {
+        "railVias": 16,
+        "viasOnSameNetMet5": 16,
+        "viasOnOppositeNetMet5": 0,
+        "connected": true
+      }
+    },
+    {
+      "macro": "sram_inst.g_bank\\[11\\].u_macro",
+      "VDD": {
+        "railVias": 15,
+        "viasOnSameNetMet5": 15,
+        "viasOnOppositeNetMet5": 0,
+        "connected": true
+      },
+      "VSS": {
+        "railVias": 16,
+        "viasOnSameNetMet5": 16,
+        "viasOnOppositeNetMet5": 0,
+        "connected": true
+      }
+    }
+  ],
+  "VERDICT": "PASS"
+}

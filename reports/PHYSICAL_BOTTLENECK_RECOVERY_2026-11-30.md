@@ -251,3 +251,71 @@ signoff, tapeout. Placement parasitics are estimates; the legal CTS DB has WNS
 3. Re-floorplan so the address source sits inside the bank band (halves the
    worst source distance) before attempting routing.
 4. Only after 1–3: `global_route`, then SPEF, then signoff stages.
+
+---
+
+# Phase 5D addendum — macro PDN closed, split-band locality rejected
+
+Date: 2026-11-30. Run bundle: `research/runs/RUN-0034-pdn-locality-2026-11-30`.
+Baseline commit `8f62588`; RUN-0032 and RUN-0033 untouched.
+
+## 8. Macro PDN closure (achieved)
+
+Root cause of the 5C PDN failure was confirmed by geometry: RUN-0033 `pdn1`
+assigned VDD to the macro's `vssd1` rail column (x local 680.87) and VSS to
+343.25, then arrayed `via5_6_*` every 27.2 µm, landing in opposite-net met5
+stripes (PSM-0043, PSM-0069). The macro met4 rail pitch is not commensurate with
+the core met4 pitch, so no grid offset avoids the collision.
+
+Further measurements changed the construction: the core met4 grid is **clipped
+around macros** (only short segments in the 20 µm channels), so a met4 strap
+cannot reach it inside the band and any met4 strap collides with opposite-net
+segments there. met5, however, is continuous across the band and is tied to the
+core grid outside it.
+
+Final construction (`scripts/inject_macro_pdn.js`): one `M4M5_PR` via at every
+crossing of a macro met4 rail with a **same-net** met5 stripe (VDD y = 38.08 +
+27.2k, VSS y = 24.48 + 27.2k), inserted into the existing special-net routing.
+No new straps, no net-blind via arrays. Platform `DRCFILL` (364,006 shapes) is
+removed because density fill is not connectivity and can short added geometry.
+
+Measured results:
+
+| Check | Result |
+|---|---|
+| Macro PG iterms on a net (DEF netlist) | 160 / 160 |
+| Macros with VDD and VSS (independent geometry verifier) | 80 / 80, 80 / 80 |
+| Added `M4M5_PR` vias | 2,440 (min 15 per macro per net) |
+| Opposite-net contacts (verifier) | 0 |
+| OpenROAD `check_power_grid` | VDD and VSS pass (PSM-0040) |
+
+Artifacts: `physical/pdn1/pdn_macro.def`, `pdn_macro.odb`,
+`audit/pdn_verify.json`, `logs/pdn_check.log`.
+
+## 9. Split-band locality experiment (rejected)
+
+Transform: four macro rows bottom, four top, contiguous 1,308 µm standard-cell
+band in the middle, same die and netlist. The full flow failed structurally
+(GP1 498 s, DPL padding violations, repair WNS −214.32 ns, follow-up GP at 237%
+utilization). A place-only variant completed and measured:
+
+| Metric | 5B baseline (repaired DB) | Split-band |
+|---|---|---|
+| Median driver→pin distance | 2,017 µm | 4,750 µm |
+| p95 | 5,259 µm | 8,856 µm |
+| Max | 8,285 µm | 11,669 µm |
+| WNS (placement parasitics) | — | −7,104.69 ns |
+
+The split-band floorplan doubles median locality and collapses timing with this
+placer; it is rejected, and the baseline floorplan remains the reference.
+
+## 10. Updated claims and next steps
+
+Now claimed: macro PDN connectivity, 160/160 terminals, no shorts, independently
+verified, plus a negative locality result with measurements.
+
+Still not claimed: routing, SPEF, DRC/LVS, IR, timing closure, signoff.
+
+Next: (1) regenerate density fill after routing; (2) re-run PDN on the legal CTS
+DB; (3) attack timing with a source-rooted repeater tree rather than floorplan
+moves; (4) only then `global_route` and extraction.

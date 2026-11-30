@@ -1,0 +1,100 @@
+RUN-0034 config: tag=splitband out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/splitband
+
+===== MACRO LOCALITY (driver -> macro input pin, Manhattan) =====
+class     count      min   median      p90      p95      max
+addr0       720      146     4742     7998     8702    11669
+addr1       720       34     4781     8140     9013    11558
+clk0         80      198     5532     9047     9750    10890
+clk1         80      622     5277     8768     9471    10610
+csb0         80      355     4461     7520     7880     9198
+csb1         80      195     4022     8234     8983    10203
+din0       2560      101     4806     7904     8732    11306
+web0         80      170     5253     8931     9635    10611
+wmask0      320      154     4059     7100     8186    10700
+
+ALL PINS: 4720  min 34  median 4750  p95 8856  max 11669
+pins >500um 4674   >1000um 4537   >2000um 4104
+unconnected macro inputs: 160   multi-driver nets seen: 0   csv rows: 4720
+
+===== MACRO POSITIONS (um) =====
+sram_inst.g_bank\[0\].u_macro                100.00   100.00 R0
+sram_inst.g_bank\[10\].u_macro               803.10   100.00 R0
+sram_inst.g_bank\[11\].u_macro              1506.20   100.00 R0
+sram_inst.g_bank\[12\].u_macro              2209.30   100.00 R0
+sram_inst.g_bank\[13\].u_macro              2912.40   100.00 R0
+sram_inst.g_bank\[14\].u_macro              3615.50   100.00 R0
+sram_inst.g_bank\[15\].u_macro              4318.60   100.00 R0
+sram_inst.g_bank\[16\].u_macro              5021.70   100.00 R0
+sram_inst.g_bank\[17\].u_macro              5724.80   100.00 R0
+sram_inst.g_bank\[18\].u_macro              6427.90   100.00 R0
+sram_inst.g_bank\[19\].u_macro               100.00   536.54 R0
+sram_inst.g_bank\[1\].u_macro                803.10   536.54 R0
+sram_inst.g_bank\[20\].u_macro              1506.20   536.54 R0
+sram_inst.g_bank\[21\].u_macro              2209.30   536.54 R0
+sram_inst.g_bank\[22\].u_macro              2912.40   536.54 R0
+sram_inst.g_bank\[23\].u_macro              3615.50   536.54 R0
+sram_inst.g_bank\[24\].u_macro              4318.60   536.54 R0
+sram_inst.g_bank\[25\].u_macro              5021.70   536.54 R0
+sram_inst.g_bank\[26\].u_macro              5724.80   536.54 R0
+sram_inst.g_bank\[27\].u_macro              6427.90   536.54 R0
+sram_inst.g_bank\[28\].u_macro               100.00   973.08 R0
+sram_inst.g_bank\[29\].u_macro               803.10   973.08 R0
+sram_inst.g_bank\[2\].u_macro               1506.20   973.08 R0
+sram_inst.g_bank\[30\].u_macro              2209.30   973.08 R0
+sram_inst.g_bank\[31\].u_macro              2912.40   973.08 R0
+sram_inst.g_bank\[32\].u_macro              3615.50   973.08 R0
+sram_inst.g_bank\[33\].u_macro              4318.60   973.08 R0
+sram_inst.g_bank\[34\].u_macro              5021.70   973.08 R0
+sram_inst.g_bank\[35\].u_macro              5724.80   973.08 R0
+sram_inst.g_bank\[36\].u_macro              6427.90   973.08 R0
+sram_inst.g_bank\[37\].u_macro               100.00  1409.62 R0
+sram_inst.g_bank\[38\].u_macro               803.10  1409.62 R0
+sram_inst.g_bank\[39\].u_macro              1506.20  1409.62 R0
+sram_inst.g_bank\[3\].u_macro               2209.30  1409.62 R0
+sram_inst.g_bank\[40\].u_macro              2912.40  1409.62 R0
+sram_inst.g_bank\[41\].u_macro              3615.50  1409.62 R0
+sram_inst.g_bank\[42\].u_macro              4318.60  1409.62 R0
+sram_inst.g_bank\[43\].u_macro              5021.70  1409.62 R0
+sram_inst.g_bank\[44\].u_macro              5724.80  1409.62 R0
+sram_inst.g_bank\[45\].u_macro              6427.90  1409.62 R0
+sram_inst.g_bank\[46\].u_macro               100.00  3154.16 R0
+sram_inst.g_bank\[47\].u_macro               803.10  3154.16 R0
+sram_inst.g_bank\[48\].u_macro              1506.20  3154.16 R0
+sram_inst.g_bank\[49\].u_macro              2209.30  3154.16 R0
+sram_inst.g_bank\[4\].u_macro               2912.40  3154.16 R0
+sram_inst.g_bank\[50\].u_macro              3615.50  3154.16 R0
+sram_inst.g_bank\[51\].u_macro              4318.60  3154.16 R0
+sram_inst.g_bank\[52\].u_macro              5021.70  3154.16 R0
+sram_inst.g_bank\[53\].u_macro              5724.80  3154.16 R0
+sram_inst.g_bank\[54\].u_macro              6427.90  3154.16 R0
+sram_inst.g_bank\[55\].u_macro               100.00  3590.70 R0
+sram_inst.g_bank\[56\].u_macro               803.10  3590.70 R0
+sram_inst.g_bank\[57\].u_macro              1506.20  3590.70 R0
+sram_inst.g_bank\[58\].u_macro              2209.30  3590.70 R0
+sram_inst.g_bank\[59\].u_macro              2912.40  3590.70 R0
+sram_inst.g_bank\[5\].u_macro               3615.50  3590.70 R0
+sram_inst.g_bank\[60\].u_macro              4318.60  3590.70 R0
+sram_inst.g_bank\[61\].u_macro              5021.70  3590.70 R0
+sram_inst.g_bank\[62\].u_macro              5724.80  3590.70 R0
+sram_inst.g_bank\[63\].u_macro              6427.90  3590.70 R0
+sram_inst.g_bank\[6\].u_macro                100.00  4027.24 R0
+sram_inst.g_bank\[7\].u_macro                803.10  4027.24 R0
+sram_inst.g_bank\[8\].u_macro               1506.20  4027.24 R0
+sram_inst.g_bank\[9\].u_macro               2209.30  4027.24 R0
+tcm_inst.u_tcm.g_bank\[0\].u_macro          2912.40  4027.24 R0
+tcm_inst.u_tcm.g_bank\[10\].u_macro         3615.50  4027.24 R0
+tcm_inst.u_tcm.g_bank\[11\].u_macro         4318.60  4027.24 R0
+tcm_inst.u_tcm.g_bank\[12\].u_macro         5021.70  4027.24 R0
+tcm_inst.u_tcm.g_bank\[13\].u_macro         5724.80  4027.24 R0
+tcm_inst.u_tcm.g_bank\[14\].u_macro         6427.90  4027.24 R0
+tcm_inst.u_tcm.g_bank\[15\].u_macro          100.00  4463.78 R0
+tcm_inst.u_tcm.g_bank\[1\].u_macro           803.10  4463.78 R0
+tcm_inst.u_tcm.g_bank\[2\].u_macro          1506.20  4463.78 R0
+tcm_inst.u_tcm.g_bank\[3\].u_macro          2209.30  4463.78 R0
+tcm_inst.u_tcm.g_bank\[4\].u_macro          2912.40  4463.78 R0
+tcm_inst.u_tcm.g_bank\[5\].u_macro          3615.50  4463.78 R0
+tcm_inst.u_tcm.g_bank\[6\].u_macro          4318.60  4463.78 R0
+tcm_inst.u_tcm.g_bank\[7\].u_macro          5021.70  4463.78 R0
+tcm_inst.u_tcm.g_bank\[8\].u_macro          5724.80  4463.78 R0
+tcm_inst.u_tcm.g_bank\[9\].u_macro          6427.90  4463.78 R0
+LOCALITY-ANALYSIS PASS
