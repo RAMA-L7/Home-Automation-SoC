@@ -1,0 +1,49 @@
+{
+  "file": "placed.def",
+  "dbu": 1000,
+  "cellCount": 44660,
+  "macroCount": 80,
+  "rowCount": 1830,
+  "cellsOffRowOrigin": 0,
+  "cellsInsideMacroRect": 0,
+  "overfullRows": 0,
+  "maxOccupancyRows": [
+    {
+      "yUm": 1403.52,
+      "count": 168,
+      "sites": 15825
+    },
+    {
+      "yUm": 1830.56,
+      "count": 145,
+      "sites": 15825
+    },
+    {
+      "yUm": 1836,
+      "count": 142,
+      "sites": 15825
+    },
+    {
+      "yUm": 3998.4,
+      "count": 139,
+      "sites": 15825
+    },
+    {
+      "yUm": 1841.44,
+      "count": 139,
+      "sites": 15825
+    }
+  ],
+  "occupancy": {
+    "meanCellsPerRow": 24.4,
+    "meanSitesPerRow": 5319
+  },
+  "macroYRangeUm": [
+    "100.0",
+    "3572.3"
+  ],
+  "macroXRangeUm": [
+    "100.0",
+    "7111.0"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "file": "physical/pdn0/pdn.def",
+  "macros": 80,
+  "specialNetShapes": {
+    "VDD": {
+      "shapes": 191822,
+      "byLayer": {
+        "met4": 2340,
+        "met5": 183,
+        "met1": 7105,
+        "met3": 91097,
+        "met2": 91097
+      }
+    },
+    "VSS": {
+      "shapes": 191452,
+      "byLayer": {
+        "met5": 218,
+        "met4": 2326,
+        "met1": 7096,
+        "met3": 90906,
+        "met2": 90906
+      }
+    }
+  },
+  "macrosWithAnyPowerRail": 0,
+  "macrosWithAnyGroundRail": 0,
+  "macrosWithBothNetsTouched": 0,
+  "macrosWithAllPowerRails": 0,
+  "macrosWithAllGroundRails": 0,
+  "sample": [
+    {
+      "macro": "sram_inst.g_bank\\[0\\].u_macro",
+      "vccd1": {
+        "net": "VDD",
+        "railsTouched": 0,
+        "railsTotal": 4
+      },
+      "vssd1": {
+        "net": "VSS",
+        "railsTouched": 0,
+        "railsTotal": 4
+      }
+    },
+    {
+      "macro": "sram_inst.g_bank\\[10\\].u_macro",
+      "vccd1": {
+        "net": "VDD",
+        "railsTouched": 0,
+        "railsTotal": 4
+      },
+      "vssd1": {
+        "net": "VSS",
+        "railsTouched": 0,
+        "railsTotal": 4
+      }
+    },
+    {
+      "macro": "sram_inst.g_bank\\[11\\].u_macro",
+      "vccd1": {
+        "net": "VDD",
+        "railsTouched": 0,
+        "railsTotal": 4
+      },
+      "vssd1": {
+        "net": "VSS",
+        "railsTouched": 0,
+        "railsTotal": 4
+      }
+    },
+    {
+      "macro": "sram_inst.g_bank\\[12\\].u_macro",
+      "vccd1": {
+        "net": "VDD",
+        "railsTouched": 0,
+        "railsTotal": 4
+      },
+      "vssd1": {
+        "net": "VSS",
+        "railsTouched": 0,
+        "railsTotal": 4
+      }
+    }
+  ]
+}

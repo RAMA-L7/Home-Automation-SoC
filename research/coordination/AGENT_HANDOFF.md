@@ -12,7 +12,24 @@ history; this file is the one document rewritten at session boundaries.
 ---
 
 ## STATUS (current)
-### Current override — 2026-11-30 (RUN-0032: macro feasibility, first real-macro physical run)
+### Current override — 2026-11-30 (RUN-0033: Phase 5C bottleneck recovery)
+
+**Trust these fields first.** Report:
+`reports/PHYSICAL_BOTTLENECK_RECOVERY_2026-11-30.md`; run:
+`research/runs/RUN-0033-physical-bottleneck-2026-11-30/`. Post-deadline. Base
+`d5b4245` untouched; RUN-0032 read-only. No RTL/SDC/PDK/timing-exception change.
+
+| Field | Value |
+|---|---|
+| Macro locality | Violating pins sit a median **3,151 µm** from their driver (clean 1,142 µm; max 7,438; r 0.725). 720/720 `addr1`, 450/720 `addr0`, 200/320 `wmask0` fail; `din0`/`csb`/`web`/`clk` fail 0. Worst `bank[0]/addr1[8]` 7,129 µm → 29.89 ns |
+| Locality fix tested | Load-end buffers (1,370 at ~10 µm) change **nothing**. Distributed chains with **≤1.27 mm** stages clear the pin, but the first repeater input then violates → the bus must be re-driven from the source |
+| DPL stall | Root cause is the DB: **77,766 off-row + 54,723 inside-macro** resizer buffer sites (0/0 pre-repair); legalizer asymptotes ~43.5 k illegal cells, 2.12 GB RSS, 10–13 min. **Fix: GP (63 s) + DPL (8.3 s)**; never feed DPL a raw `repair_design` output |
+| Legal CTS | **ACHIEVED** — `physical/leg1/cts_legal.odb`, 124,184 instances, `check_placement` clean, WNS **−25.02 ns**, TNS −21,833 ns, hold **+0.12 ns**. Legal but not good |
+| CTS quality | Insertion delay **5.01–7.19 ns**, worst skew **2.10 ns**, 17 levels, 3,514 register + 160 macro sinks; valid but poor, not a modelling artifact |
+| PDN | Naming fixed (`vccd1`→VDD, `vssd1`→VSS; **160/160** iterms, LEF-validated). Physical: platform grid touches **0/80** macro PG rails; met4 rail-strap attempt shorted VDD↔VSS (PSM-0043/0069) and was **rejected**. Macro power still open ⇒ no routing/IR/SPEF |
+| Not claimed | No routing, PDN completion, IR, SPEF, DRC/LVS, signoff. Timing status otherwise unchanged from RUN-0030 (setup +1.8265 ns) |
+
+### Previous override — 2026-11-30 (RUN-0032: macro feasibility, first real-macro physical run)
 
 **Trust these fields first.** Report: `reports/MACRO_ELECTRICAL_FEASIBILITY_2026-11-30.md`;
 run: `research/runs/RUN-0032-macro-feasibility-2026-11-30/`. Post-deadline

@@ -1,0 +1,71 @@
+RUN-0033 config: tag=cts1 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0033-physical-bottleneck-2026-11-30/physical/cts1 in=/mnt/d/Home-Automation-SoC/research/runs/RUN-0032-macro-feasibility-2026-11-30/physical/fp1
+
+===== CTS: IDENTIFY CLOCK NETS FROM SINK PINS =====
+clock nets driving a CLK/clk0/clk1 pin: 689
+total clock sinks 3804   clkbuf instances on clock nets 108
+
+===== CTS: CLOCK BUFFER MASTERS ON CLOCK NETS =====
+  sky130_fd_sc_hd__clkbuf_1          5081
+  sky130_fd_sc_hd__clkbuf_16         16
+  sky130_fd_sc_hd__clkbuf_2          501
+  sky130_fd_sc_hd__clkbuf_4          624
+  sky130_fd_sc_hd__clkbuf_8          1714
+
+===== CTS: SKEW AND LATENCY =====
+Clock sys_clk
+   5.05 source latency sram_inst.g_bank[22].u_macro/clk0 v
+  -7.19 target latency _45703_/CLK ^
+   0.10 clock uncertainty
+   0.00 CRPR
+--------------
+  -2.04 setup skew
+
+Clock sys_clk
+rise -> rise
+    min     max
+   0.00    0.00 source latency
+   5.85         network latency tcm_inst.u_tcm.g_bank[10].u_macro/clk1
+           7.19 network latency _45670_/CLK
+---------------
+   5.85    7.19 latency
+           1.34 skew
+
+rise -> fall
+    min     max
+   0.00    0.00 source latency
+   6.80         network latency _43954_/CLK
+           6.80 network latency _43954_/CLK
+---------------
+   6.80    6.80 latency
+           0.00 skew
+
+fall -> rise
+    min     max
+   0.00    0.00 source latency
+   7.14         network latency _43954_/CLK
+           7.14 network latency _43954_/CLK
+---------------
+   7.14    7.14 latency
+           0.00 skew
+
+fall -> fall
+    min     max
+   0.00    0.00 source latency
+   5.01         network latency tcm_inst.u_tcm.g_bank[10].u_macro/clk1
+           7.11 network latency _47809_/CLK
+---------------
+   5.01    7.11 latency
+           2.10 skew
+
+
+
+===== CTS: REGISTER CLOCK PIN SPREAD =====
+register CLK pins 3514   macro clk0 80   macro clk1 80
+
+===== CTS: TIMING (placement parasitics, propagated clock) =====
+wns max -15.34
+tns max -11089.74
+worst slack max -15.34
+worst slack min 0.11
+Design area 23995954 um^2 66% utilization.
+CTS-ANALYSIS PASS

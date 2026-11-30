@@ -1,0 +1,49 @@
+{
+  "baselineViolatingRows": 1418,
+  "finalViolatingRows": 1419,
+  "rows": [
+    {
+      "tag": "CH0",
+      "pin": "sram_inst.g_bank[0].u_macro/addr1[8]",
+      "repeaters": 4,
+      "stageUm": 1272.2,
+      "baseSlewNs": 29.89,
+      "afterSlewNs": null,
+      "afterStatus": "clean (<= 0.50 ns)"
+    },
+    {
+      "tag": "CH1",
+      "pin": "sram_inst.g_bank[0].u_macro/addr1[7]",
+      "repeaters": 8,
+      "stageUm": 633.5,
+      "baseSlewNs": 29.84,
+      "afterSlewNs": null,
+      "afterStatus": "clean (<= 0.50 ns)"
+    },
+    {
+      "tag": "CH2",
+      "pin": "sram_inst.g_bank[19].u_macro/addr1[8]",
+      "repeaters": 16,
+      "stageUm": 296.8,
+      "baseSlewNs": 29.85,
+      "afterSlewNs": null,
+      "afterStatus": "clean (<= 0.50 ns)"
+    },
+    {
+      "tag": "CH3",
+      "pin": "sram_inst.g_bank[19].u_macro/addr1[7]",
+      "repeaters": 32,
+      "stageUm": 147.8,
+      "baseSlewNs": 29.8,
+      "afterSlewNs": null,
+      "afterStatus": "clean (<= 0.50 ns)"
+    }
+  ],
+  "perSectionCounts": {
+    "baseline": 1418,
+    "CH0": 1418,
+    "CH1": 1419,
+    "CH2": 1420,
+    "CH3": 1419
+  }
+}

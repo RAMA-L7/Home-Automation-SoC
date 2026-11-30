@@ -1,0 +1,499 @@
+{
+  "generated": "2026-11-30T15:20:10.045Z",
+  "inputs": {
+    "csv": "D:\\Home-Automation-SoC\\research\\runs\\RUN-0033-physical-bottleneck-2026-11-30\\audit\\macro_locality.csv",
+    "log": "D:\\Home-Automation-SoC\\research\\runs\\RUN-0032-macro-feasibility-2026-11-30\\logs\\repair.log"
+  },
+  "macroInputPins": 4720,
+  "macroInputPinsViolating": 1370,
+  "macroInputPinsWithMeasuredRow": 4720,
+  "distanceAll": {
+    "n": 4720,
+    "min": 1.6,
+    "median": 2017.3,
+    "p90": 4726.7,
+    "max": 8285.8,
+    "mean": 2230.4
+  },
+  "distanceViolating": {
+    "n": 1370,
+    "min": 4.6,
+    "median": 3150.5,
+    "p90": 5149.2,
+    "max": 7438,
+    "mean": 3174.8
+  },
+  "distanceClean": {
+    "n": 3350,
+    "min": 1.6,
+    "median": 1141.5,
+    "p90": 4296.6,
+    "max": 8285.8,
+    "mean": 1844.2
+  },
+  "pearsonDistanceSlew": 0.725,
+  "byClass": {
+    "din0": {
+      "pins": 2560,
+      "violating": 0,
+      "distAll": {
+        "n": 2560,
+        "min": 1.6,
+        "median": 1580.7,
+        "p90": 4290.2,
+        "max": 5696.4,
+        "mean": 1946.1
+      },
+      "distViolating": null,
+      "distClean": {
+        "n": 2560,
+        "min": 1.6,
+        "median": 1580.7,
+        "p90": 4290.2,
+        "max": 5696.4,
+        "mean": 1946.1
+      }
+    },
+    "addr0": {
+      "pins": 720,
+      "violating": 450,
+      "distAll": {
+        "n": 720,
+        "min": 2.4,
+        "median": 1580.7,
+        "p90": 4290.2,
+        "max": 5696.4,
+        "mean": 2010.6
+      },
+      "distViolating": {
+        "n": 450,
+        "min": 4.6,
+        "median": 2817,
+        "p90": 4563.1,
+        "max": 5696.4,
+        "mean": 2864.5
+      },
+      "distClean": {
+        "n": 270,
+        "min": 2.4,
+        "median": 564.6,
+        "p90": 939.2,
+        "max": 1028.5,
+        "mean": 587.5
+      }
+    },
+    "addr1": {
+      "pins": 720,
+      "violating": 720,
+      "distAll": {
+        "n": 720,
+        "min": 4.6,
+        "median": 3417.1,
+        "p90": 5540.2,
+        "max": 7438,
+        "mean": 3454.9
+      },
+      "distViolating": {
+        "n": 720,
+        "min": 4.6,
+        "median": 3417.1,
+        "p90": 5540.2,
+        "max": 7438,
+        "mean": 3454.9
+      },
+      "distClean": null
+    },
+    "csb0": {
+      "pins": 80,
+      "violating": 0,
+      "distAll": {
+        "n": 80,
+        "min": 4.2,
+        "median": 266.5,
+        "p90": 741.8,
+        "max": 744.5,
+        "mean": 370.1
+      },
+      "distViolating": null,
+      "distClean": {
+        "n": 80,
+        "min": 4.2,
+        "median": 266.5,
+        "p90": 741.8,
+        "max": 744.5,
+        "mean": 370.1
+      }
+    },
+    "csb1": {
+      "pins": 80,
+      "violating": 0,
+      "distAll": {
+        "n": 80,
+        "min": 4.2,
+        "median": 156.8,
+        "p90": 735.6,
+        "max": 744.5,
+        "mean": 256.8
+      },
+      "distViolating": null,
+      "distClean": {
+        "n": 80,
+        "min": 4.2,
+        "median": 156.8,
+        "p90": 735.6,
+        "max": 744.5,
+        "mean": 256.8
+      }
+    },
+    "web0": {
+      "pins": 80,
+      "violating": 0,
+      "distAll": {
+        "n": 80,
+        "min": 4.6,
+        "median": 1410.8,
+        "p90": 4126.6,
+        "max": 5696.4,
+        "mean": 1973.4
+      },
+      "distViolating": null,
+      "distClean": {
+        "n": 80,
+        "min": 4.6,
+        "median": 1410.8,
+        "p90": 4126.6,
+        "max": 5696.4,
+        "mean": 1973.4
+      }
+    },
+    "clk0": {
+      "pins": 80,
+      "violating": 0,
+      "distAll": {
+        "n": 80,
+        "min": 1837.6,
+        "median": 5036.9,
+        "p90": 6976.2,
+        "max": 8285.8,
+        "mean": 5061.7
+      },
+      "distViolating": null,
+      "distClean": {
+        "n": 80,
+        "min": 1837.6,
+        "median": 5036.9,
+        "p90": 6976.2,
+        "max": 8285.8,
+        "mean": 5061.7
+      }
+    },
+    "clk1": {
+      "pins": 80,
+      "violating": 0,
+      "distAll": {
+        "n": 80,
+        "min": 1414,
+        "median": 4662.9,
+        "p90": 6579.1,
+        "max": 7985.2,
+        "mean": 4689.8
+      },
+      "distViolating": null,
+      "distClean": {
+        "n": 80,
+        "min": 1414,
+        "median": 4662.9,
+        "p90": 6579.1,
+        "max": 7985.2,
+        "mean": 4689.8
+      }
+    },
+    "wmask0": {
+      "pins": 320,
+      "violating": 200,
+      "distAll": {
+        "n": 320,
+        "min": 4,
+        "median": 1580.7,
+        "p90": 4290.2,
+        "max": 5696.4,
+        "mean": 1944.4
+      },
+      "distViolating": {
+        "n": 200,
+        "min": 4.6,
+        "median": 2817,
+        "p90": 4563.1,
+        "max": 5696.4,
+        "mean": 2864.5
+      },
+      "distClean": {
+        "n": 120,
+        "min": 4,
+        "median": 444.4,
+        "p90": 730.2,
+        "max": 730.2,
+        "mean": 410.7
+      }
+    }
+  },
+  "worst": [
+    {
+      "pin": "sram_inst.g_bank[0].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 7129.41,
+      "dx": 3073.26,
+      "dy": 4056.16,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.89,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[19].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 6692.87,
+      "dx": 3073.26,
+      "dy": 3619.61,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.85,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[0].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 7104.18,
+      "dx": 3079,
+      "dy": 4025.18,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.84,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[19].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 6667.64,
+      "dx": 3079,
+      "dy": 3588.64,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.8,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[28].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 6256.33,
+      "dx": 3073.26,
+      "dy": 3183.07,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.73,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[28].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 6231.1,
+      "dx": 3079,
+      "dy": 3152.11,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.68,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[37].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 5819.79,
+      "dx": 3073.26,
+      "dy": 2746.53,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.53,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[37].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 5794.56,
+      "dx": 3079,
+      "dy": 2715.57,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.48,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[46].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 5383.25,
+      "dx": 3073.26,
+      "dy": 2309.99,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.26,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[46].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 5358.02,
+      "dx": 3079,
+      "dy": 2279.03,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 29.21,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[10].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 6426.31,
+      "dx": 2370.16,
+      "dy": 4056.16,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.91,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[55].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 4946.71,
+      "dx": 3073.26,
+      "dy": 1873.45,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.9,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[1].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 5989.77,
+      "dx": 2370.16,
+      "dy": 3619.61,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.87,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[10].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 6401.08,
+      "dx": 2375.9,
+      "dy": 4025.18,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.86,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[55].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 4921.48,
+      "dx": 3079,
+      "dy": 1842.48,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.85,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[1].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 5964.54,
+      "dx": 2375.9,
+      "dy": 3588.64,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.82,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[29].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 5553.23,
+      "dx": 2370.16,
+      "dy": 3183.07,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.75,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[29].u_macro/addr1[7]",
+      "cls": "addr1",
+      "dist": 5528,
+      "dx": 2375.9,
+      "dy": 3152.11,
+      "driver": "fanout5096",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.7,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[38].u_macro/addr1[8]",
+      "cls": "addr1",
+      "dist": 5116.69,
+      "dx": 2370.16,
+      "dy": 2746.53,
+      "driver": "fanout5098",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.55,
+      "limit": 0.5
+    },
+    {
+      "pin": "sram_inst.g_bank[0].u_macro/addr1[2]",
+      "cls": "addr1",
+      "dist": 6991.98,
+      "dx": 3106.54,
+      "dy": 3885.45,
+      "driver": "fanout5088",
+      "driverMaster": "sky130_fd_sc_hd__buf_8",
+      "slew": 28.51,
+      "limit": 0.5
+    }
+  ],
+  "distanceBuckets": [
+    {
+      "lo": 0,
+      "hi": 500,
+      "pins": 1049,
+      "violating": 46,
+      "ratePct": 4.4
+    },
+    {
+      "lo": 500,
+      "hi": 1000,
+      "pins": 698,
+      "violating": 51,
+      "ratePct": 7.3
+    },
+    {
+      "lo": 1000,
+      "hi": 2000,
+      "pins": 528,
+      "violating": 205,
+      "ratePct": 38.8
+    },
+    {
+      "lo": 2000,
+      "hi": 4000,
+      "pins": 1557,
+      "violating": 656,
+      "ratePct": 42.1
+    },
+    {
+      "lo": 4000,
+      "hi": 9000,
+      "pins": 888,
+      "violating": 412,
+      "ratePct": 46.4
+    }
+  ]
+}

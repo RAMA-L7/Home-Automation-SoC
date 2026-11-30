@@ -1,0 +1,96 @@
+{
+  "file": "repaired.def",
+  "placed": 122528,
+  "unplaced": 0,
+  "fixed": 80,
+  "uniqueSites": 122462,
+  "sitesWithMultipleInstances": 66,
+  "instancesOnSharedSites": 132,
+  "maxStack": 2,
+  "topMasters": [
+    {
+      "master": "sky130_fd_sc_hd__buf_16",
+      "instances": 1433,
+      "uniqueSites": 1393,
+      "maxStack": 2,
+      "stackedInsts": 80
+    },
+    {
+      "master": "sky130_fd_sc_hd__buf_12",
+      "instances": 1548,
+      "uniqueSites": 1543,
+      "maxStack": 2,
+      "stackedInsts": 10
+    },
+    {
+      "master": "sky130_fd_sc_hd__buf_6",
+      "instances": 65868,
+      "uniqueSites": 65867,
+      "maxStack": 2,
+      "stackedInsts": 2
+    },
+    {
+      "master": "sky130_fd_sc_hd__probec_p_8",
+      "instances": 41,
+      "uniqueSites": 40,
+      "maxStack": 2,
+      "stackedInsts": 2
+    },
+    {
+      "master": "sky130_fd_sc_hd__mux2_1",
+      "instances": 2511,
+      "uniqueSites": 2511,
+      "maxStack": 1,
+      "stackedInsts": 0
+    },
+    {
+      "master": "sky130_fd_sc_hd__inv_1",
+      "instances": 1650,
+      "uniqueSites": 1650,
+      "maxStack": 1,
+      "stackedInsts": 0
+    },
+    {
+      "master": "sky130_fd_sc_hd__inv_8",
+      "instances": 2,
+      "uniqueSites": 2,
+      "maxStack": 1,
+      "stackedInsts": 0
+    },
+    {
+      "master": "sky130_fd_sc_hd__mux2_2",
+      "instances": 20,
+      "uniqueSites": 20,
+      "maxStack": 1,
+      "stackedInsts": 0
+    },
+    {
+      "master": "sky130_fd_sc_hd__inv_2",
+      "instances": 41,
+      "uniqueSites": 41,
+      "maxStack": 1,
+      "stackedInsts": 0
+    },
+    {
+      "master": "sky130_fd_sc_hd__clkinv_2",
+      "instances": 6,
+      "uniqueSites": 6,
+      "maxStack": 1,
+      "stackedInsts": 0
+    },
+    {
+      "master": "sky130_fd_sc_hd__mux2_4",
+      "instances": 15,
+      "uniqueSites": 15,
+      "maxStack": 1,
+      "stackedInsts": 0
+    },
+    {
+      "master": "sky130_fd_sc_hd__mux2_8",
+      "instances": 23,
+      "uniqueSites": 23,
+      "maxStack": 1,
+      "stackedInsts": 0
+    }
+  ]
+}

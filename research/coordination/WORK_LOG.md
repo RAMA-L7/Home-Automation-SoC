@@ -1135,3 +1135,48 @@ ran continuously. No RTL was changed in this phase.
   fp1 DEF/ODB, `lib/` derived Liberty, `logs/`),
   `reports/MACRO_ELECTRICAL_FEASIBILITY_2026-11-30.md`, and status lines in
   `README.md`, `AGENTS.md`, `research/coordination/*`.
+
+## 2026-11-30 — RUN-0033: Phase 5C physical bottleneck recovery (post-deadline)
+
+Execution phase on top of `d5b4245`; RUN-0032 read-only, baseline preserved. No
+RTL, SDC, PDK, macro-library or timing-exception change.
+
+- **Track A — locality law.** All 4,720 connected macro input pins measured
+  against their actual driver (`audit/macro_locality.csv`): violating pins sit a
+  median **3,151 µm** away vs **1,142 µm** for clean pins (max 7,438 µm;
+  r = 0.725). 100 % of `addr1` (720/720), 62 % of `addr0`, 62 % of `wmask0` fail;
+  `din0`/`csb`/`web`/`clk` fail 0. Worst is `bank[0]/addr1[8]`, 7,129 µm from
+  `fanout5098` (`buf_8`), 29.89 ns. Violation rate rises 4.4 % (<0.5 mm) →
+  46.4 % (>4 mm).
+- **A1 falsified:** 1,370 load-end `buf_8` at ~10 µm from the pins changed
+  WNS/TNS by nothing (−15.57/−11,437.44 → −15.57/−11,437.43).
+- **A2 positive:** distributed chains of K = 4/8/16/32 `buf_8` (1,272/634/297/
+  148 µm stages) all clear the four worst pins to ≤0.50 ns, but each first
+  repeater input becomes a std-cell violation — the bus must be re-driven from
+  the source, not buffered at the load.
+- **Track B — DPL stall explained.** `repaired.def` has **77,766 cells off-row
+  and 54,723 buffer sites inside macro rectangles** (placed.def: 0/0). Exact-site
+  stacking is not involved (66 sites, max stack 2). Instrumented run: negotiation
+  legalizer asymptotes at **~43.5 k illegal cells** over 20 iterations, 2.12 GB
+  RSS, one core; stopped at ~5 min. Fix: GP (63 s) + DPL (**8.3 s**) → legal,
+  WNS −25.34 ns. CTS on that legal DB + DPL (**9.9 s**) produces the first
+  **legal post-CTS database** (`physical/leg1/cts_legal.odb`, 124,184 instances,
+  `check_placement` clean, WNS −25.02 ns, hold +0.12 ns).
+- **Track C — CTS valid but poor.** Insertion delay **5.01–7.19 ns**, worst skew
+  **2.10 ns**, 17-level tree (125 + 1,377 buffers), 3,514 register + 160 macro
+  clock sinks, average sink wire 3,233 / 5,556 µm. Hold clean (+0.11/+0.12 ns).
+  The −2.04 ns is a real launch/capture imbalance (5.05 vs 7.19 ns), not a sign
+  artifact — `report_clock_skew` prints the target latency as a negative
+  contribution. `report_clock_skew` SIGSEGVs on the post-legalize DB (report-only
+  crash); artifacts are written before reporting.
+- **Track D — PDN naming fixed, geometry not.** `vccd1`→VDD (power) and
+  `vssd1`→VSS (ground) declared from the LEF `USE` attributes: **160/160** macro
+  PG iterms now on a net. Platform PDN runs and is internally connected
+  (PSM-0040) but touches **0/80** macro PG rails. A met4 rail-strap attempt
+  shorted VDD↔VSS (PSM-0043) and failed connectivity (PSM-0069) because
+  macro-grid offsets are die-absolute; recorded as rejected. No macro power ⇒
+  routing/IR/SPEF/DRC/LVS not attempted.
+- Files: `research/runs/RUN-0033-physical-bottleneck-2026-11-30/` (README,
+  manifest, commands, `audit/` incl. locality CSV/JSON, chain results, row
+  capacity, PDN overlap, `physical/` 00–08 + RESULTS, `logs/`, `scripts/`),
+  `reports/PHYSICAL_BOTTLENECK_RECOVERY_2026-11-30.md`.
