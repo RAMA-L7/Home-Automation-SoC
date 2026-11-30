@@ -1,0 +1,223 @@
+CTS: building tree
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_2
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0007] Net "clk" found for clock "sys_clk".
+[INFO CTS-0011]  Clock net "clk" for macros has 1 sinks.
+[INFO CTS-0011]  Clock net "clk_regs" for registers has 169 sinks.
+[INFO CTS-0011]  Clock net "apb_bridge.clk" for macros has 160 sinks.
+[INFO CTS-0011]  Clock net "apb_bridge.clk_regs" for registers has 3345 sinks.
+[INFO CTS-0008] TritonCTS found 4 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 80 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1.
+[INFO CTS-0029]  Macro  sinks will be clustered in groups of up to 4 and with maximum cluster diameter of 1366.2 um.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0023]  Original sink region: [(3591724, 2556197), (3591724, 2556197)].
+[INFO CTS-0024]  Normalized sink region: [(264.097, 187.956), (264.097, 187.956)].
+[INFO CTS-0025]     Width:  0.0000.
+[INFO CTS-0026]     Height: 0.0000.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 1
+    Sub-region size: 0.0000 X 0.0000
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 1.
+[INFO CTS-0201] 80 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_regs.
+[INFO CTS-0028]  Total number of sinks: 169.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0023]  Original sink region: [(3177945, 3656980), (3605285, 4976300)].
+[INFO CTS-0024]  Normalized sink region: [(233.672, 268.896), (265.094, 365.904)].
+[INFO CTS-0025]     Width:  31.4221.
+[INFO CTS-0026]     Height: 97.0088.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 85
+    Sub-region size: 31.4221 X 48.5044
+[INFO CTS-0034]     Segment length (rounded): 24.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 43
+    Sub-region size: 15.7110 X 48.5044
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 22
+    Sub-region size: 15.7110 X 24.2522
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 11
+    Sub-region size: 7.8555 X 24.2522
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 169.
+[INFO CTS-0201] 80 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net apb_bridge.clk.
+[INFO CTS-0028]  Total number of sinks: 160.
+[INFO CTS-0029]  Macro  sinks will be clustered in groups of up to 4 and with maximum cluster diameter of 1366.2 um.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0204] A clustering solution was found from clustering size of 4 and clustering diameter of 1366.
+[INFO CTS-0205] Better solution may be possible if either -sink_clustering_size, -sink_clustering_max_diameter, or both options are omitted to enable automatic clustering.
+[INFO CTS-0019]  Total number of sinks after clustering: 40.
+[INFO CTS-0024]  Normalized sink region: [(57.5809, 17.2982), (471.169, 255.75)].
+[INFO CTS-0025]     Width:  413.5882.
+[INFO CTS-0026]     Height: 238.4522.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 20
+    Sub-region size: 206.7941 X 238.4522
+[INFO CTS-0034]     Segment length (rounded): 103.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 10
+    Sub-region size: 206.7941 X 119.2261
+[INFO CTS-0034]     Segment length (rounded): 60.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 5
+    Sub-region size: 103.3971 X 119.2261
+[INFO CTS-0034]     Segment length (rounded): 52.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 3
+    Sub-region size: 103.3971 X 59.6131
+[INFO CTS-0034]     Segment length (rounded): 30.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 40.
+[INFO CTS-0201] 80 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net apb_bridge.clk_regs.
+[INFO CTS-0028]  Total number of sinks: 3345.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 9 and max clustering diameter of 141.
+[INFO CTS-0019]  Total number of sinks after clustering: 632.
+[INFO CTS-0024]  Normalized sink region: [(203.448, 52.3681), (355.606, 365.152)].
+[INFO CTS-0025]     Width:  152.1585.
+[INFO CTS-0026]     Height: 312.7841.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 316
+    Sub-region size: 152.1585 X 156.3920
+[INFO CTS-0034]     Segment length (rounded): 78.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 158
+    Sub-region size: 76.0793 X 156.3920
+[INFO CTS-0034]     Segment length (rounded): 38.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 79
+    Sub-region size: 76.0793 X 78.1960
+[INFO CTS-0034]     Segment length (rounded): 39.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 40
+    Sub-region size: 38.0396 X 78.1960
+[INFO CTS-0034]     Segment length (rounded): 19.
+ Level 5
+    Direction: Vertical
+    Sinks per sub-region: 20
+    Sub-region size: 38.0396 X 39.0980
+[INFO CTS-0034]     Segment length (rounded): 20.
+ Level 6
+    Direction: Horizontal
+    Sinks per sub-region: 10
+    Sub-region size: 19.0198 X 39.0980
+[INFO CTS-0034]     Segment length (rounded): 10.
+ Level 7
+    Direction: Vertical
+    Sinks per sub-region: 5
+    Sub-region size: 19.0198 X 19.5490
+[INFO CTS-0034]     Segment length (rounded): 10.
+ Level 8
+    Direction: Horizontal
+    Sinks per sub-region: 3
+    Sub-region size: 9.5099 X 19.5490
+[INFO CTS-0034]     Segment length (rounded): 5.
+ Level 9
+    Direction: Vertical
+    Sinks per sub-region: 2
+    Sub-region size: 9.5099 X 9.7745
+[INFO CTS-0034]     Segment length (rounded): 5.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 632.
+[INFO CTS-0018]     Created 2 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 2 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:1..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0018]     Created 23 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 4.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 23 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:2, 7:1, 8:2, 9:3, 10:1, 12:3, 13:1, 16:3..
+[INFO CTS-0017]     Max level of the clock tree: 4.
+[INFO CTS-0018]     Created 125 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 17.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 17.
+[INFO CTS-0015]     Created 125 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:1, 2:6, 3:9, 4:40..
+[INFO CTS-0017]     Max level of the clock tree: 4.
+[INFO CTS-0018]     Created 1377 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 17.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 17.
+[INFO CTS-0015]     Created 1377 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:316, 2:145, 3:55, 4:88, 5:197, 6:203, 7:70, 8:19, 9:1..
+[INFO CTS-0017]     Max level of the clock tree: 9.
+[INFO CTS-0124] Clock net "clk"
+[INFO CTS-0125]  Sinks 1
+[INFO CTS-0098] Clock net "clk_regs"
+[INFO CTS-0099]  Sinks 179
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 702.12 um
+[INFO CTS-0102]  Path depth 4 - 4
+[INFO CTS-0207]  Dummy loads inserted 10
+[INFO CTS-0098] Clock net "apb_bridge.clk"
+[INFO CTS-0099]  Sinks 160
+[INFO CTS-0100]  Leaf buffers 40
+[INFO CTS-0101]  Average sink wire length 5555.79 um
+[INFO CTS-0102]  Path depth 17 - 17
+[INFO CTS-0207]  Dummy loads inserted 0
+[INFO CTS-0098] Clock net "apb_bridge.clk_regs"
+[INFO CTS-0099]  Sinks 3592
+[INFO CTS-0100]  Leaf buffers 632
+[INFO CTS-0101]  Average sink wire length 3233.20 um
+[INFO CTS-0102]  Path depth 15 - 17
+[INFO CTS-0207]  Dummy loads inserted 247
+[INFO CTS-0033] Balancing latency for clock sys_clk
+[INFO CTS-0036]  inserted 53 delay buffers
+[INFO CTS-0037] Total number of delay buffers: 53
+[INFO CTS-0500] Runtime: 4.93s
+CTS: tree built
+[INFO RSZ-0058] Using max wire length 1912um.
+[INFO RSZ-0047] Found 15 long wires.
+[INFO RSZ-0048] Inserted 16 buffers in 15 nets.
+CTS: clock nets repaired
+CTS: propagated clock set
+CTS: parasitics estimated
+Clock sys_clk
+   5.05 source latency sram_inst.g_bank[22].u_macro/clk0 v
+  -7.19 target latency _45703_/CLK ^
+   0.10 clock uncertainty
+   0.00 CRPR
+--------------
+  -2.04 setup skew
+
+Design area 23995954 um^2 66% utilization.
+wns max -15.34
+tns max -11089.74
+CTS-BUILD PASS

@@ -150,3 +150,9 @@ docs/_build/
 # These negations keep research/runs/<run>/logs/** in the published evidence set.
 !research/runs/*/logs/
 !research/runs/*/logs/**
+
+# Physical-flow scripts are evidence too; DEF/ODB artifacts are large and
+# regenerable with scripts/run_physical.sh, so only the scripts are published.
+!research/runs/*/physical/**/*.tcl
+research/runs/*/physical/*/
+

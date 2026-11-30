@@ -1093,3 +1093,45 @@ ran continuously. No RTL was changed in this phase.
   `physical/MACRO_VIEW_INVENTORY.md`, and the status lines in
   `README.md`, `AGENTS.md`,
   `reports/{TIMING_CLOSURE_2026-11-27,TIMING_AND_CDC_QUALIFICATION}.md`.
+
+## 2026-11-30 — RUN-0032: macro feasibility and first real-macro physical attempt (post-deadline)
+
+- Base `920d9b4` preserved; original deadline 2026-11-28T12:17:36Z, all work
+  post-deadline. No RTL, SDC, PDK or baseline change; no timing exception.
+- **0.04 ns origin resolved with authoritative sources:** it is `slews[-1]` of the
+  macro characterization grid (`index_1("0.00125, 0.005, 0.04")`) emitted as the
+  per-bus `max_transition` on `addr0`/`addr1`/`wmask0` — an OpenRAM generator
+  artifact (issue #298), fixed upstream in PR #306 (`3cbe56a`, merged
+  2026-10-16), which emits `max(OPTS.max_transition, slews[-1])`; the pinned PDK
+  predates the fix. OpenROAD `RSZ-0090` (OpenLane #1982) reports the same.
+- **Derived Liberty, reversible:** `lib/…_derived.lib` (source `86563847…`,
+  derived `0ecbaab9…`) changes only those three attributes 0.04 -> 0.5, matching
+  the file's own `default_max_transition`. PDK untouched; used only in RUN-0032.
+- **Macro views verified pin-for-pin:** 80 instances of
+  `sky130_sram_2kbyte_1rw1r_32x512_8`, 11 ports each, widths equal in LEF
+  (125 pins incl. `vccd1`/`vssd1`), Liberty (11 signal + 2 `pg_pin`), Verilog and
+  netlist; GDS present. `physical/` placeholders explained: the archived
+  2026-11-25 netlist instantiated abstract `sram`/`boot_rom` masters, so
+  placeholders were the only placeable geometry; the current netlist uses the
+  real macro through `sram_macro_wrap` and the ROM is flattened.
+- **Real-macro physical run (fp1):** floorplan 10x8 macro grid, die 7300x5000 um,
+  0 missing masters, 14,280 rows cut, 49 pins placed. Placement legal (no
+  `DPL-0033`), legalized HPWL 15.36 mm. **Before repair:** WNS -62.27 ns,
+  TNS -202,361 ns, 21,335 slew + 7,481 cap violations. **As-shipped vs derived
+  Liberty: identical** (28,816 rows, same WNS/TNS) — the library limit is not the
+  binding constraint once wires exist. **`repair_design`:** 77,788 buffers in
+  7,664 nets -> 1,418 violations (1,370 macro pins at 0.5 ns, 48 std-cell), 0 cap
+  violations, WNS -15.57 ns, TNS -11,437 ns, area +3.8 percent; nets with >=64
+  pins 63 -> 2 (both clock). **CTS:** build PASS, 125 clock nets, -2.04 ns setup
+  skew, WNS -15.34 ns; post-CTS legalization split into stage 4b because the
+  combined stage stalled in `detailed_placement`.
+- **Residual:** worst macro slew 29.89 ns (`addr1[8]`) against 0.5 ns. The
+  blocker is interconnect/architecture to 80 banked macros, not the Liberty
+  number. PDN not run (macro power pins are `vccd1`/`vssd1`, platform `pdn.tcl`
+  targets `VPWR`/`VGND`); routing, SPEF, DRC/LVS, IR not run -> no signoff claim.
+- Files: `research/runs/RUN-0032-macro-feasibility-2026-11-30/` (README,
+  manifest, commands, `audit/macro_views.js|json`, `audit/def_fanout.js|json`,
+  `physical/` config + 01/02/02b/03/04a/04b + RESULTS + READINESS_MATRIX +
+  fp1 DEF/ODB, `lib/` derived Liberty, `logs/`),
+  `reports/MACRO_ELECTRICAL_FEASIBILITY_2026-11-30.md`, and status lines in
+  `README.md`, `AGENTS.md`, `research/coordination/*`.

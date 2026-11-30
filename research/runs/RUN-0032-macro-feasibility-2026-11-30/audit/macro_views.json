@@ -1,0 +1,280 @@
+{
+  "generated_by": "research/runs/RUN-0032-macro-feasibility-2026-11-30/audit/macro_views.js",
+  "date_utc": "2026-11-30T05:22:49.185Z",
+  "files": {
+    "lef": {
+      "path": "//wsl$/Ubuntu-24.04/root/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_2kbyte_1rw1r_32x512_8.lef",
+      "bytes": 26311,
+      "sha256": "e35072ac14a991285619477f13c80fd3837e76ef7ed354ae6ab80d9232ce7a2e"
+    },
+    "liberty": {
+      "path": "//wsl$/Ubuntu-24.04/root/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lib/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib",
+      "bytes": 15916,
+      "sha256": "8656384775f5e10b44bed97b7193dd3188ce8cd60b7c8e02a5a4ad9e35ed03ba"
+    },
+    "gds": {
+      "path": "//wsl$/Ubuntu-24.04/root/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/gds/sky130_sram_2kbyte_1rw1r_32x512_8.gds",
+      "bytes": 15213048,
+      "sha256": "4c98e84a24642dad682b906386a4cd3821a46fa1671eab7b31abaf74de339c3c"
+    },
+    "verilog": {
+      "path": "//wsl$/Ubuntu-24.04/root/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/verilog/sky130_sram_2kbyte_1rw1r_32x512_8.v",
+      "bytes": 3161,
+      "sha256": "2712357fbc3d1ee3343c4bcb7d630de92ca87d869fb5d50d1d3cea967f288208"
+    },
+    "netlist": {
+      "path": "D:/Home-Automation-SoC/build/sta/has_soc_gate.v",
+      "bytes": 5791684,
+      "sha256": "474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd"
+    },
+    "placeholder_lef": "D:/Home-Automation-SoC/physical/macro_placeholders/sram.lef"
+  },
+  "lef": {
+    "name": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "size_um": [
+      683.1,
+      416.54
+    ],
+    "pins": [
+      "din0[0]",
+      "din0[1]",
+      "din0[2]",
+      "din0[3]",
+      "din0[4]",
+      "din0[5]",
+      "din0[6]",
+      "din0[7]",
+      "din0[8]",
+      "din0[9]",
+      "din0[10]",
+      "din0[11]",
+      "din0[12]",
+      "din0[13]",
+      "din0[14]",
+      "din0[15]",
+      "din0[16]",
+      "din0[17]",
+      "din0[18]",
+      "din0[19]",
+      "din0[20]",
+      "din0[21]",
+      "din0[22]",
+      "din0[23]",
+      "din0[24]",
+      "din0[25]",
+      "din0[26]",
+      "din0[27]",
+      "din0[28]",
+      "din0[29]",
+      "din0[30]",
+      "din0[31]",
+      "addr0[0]",
+      "addr0[1]",
+      "addr0[2]",
+      "addr0[3]",
+      "addr0[4]",
+      "addr0[5]",
+      "addr0[6]",
+      "addr0[7]",
+      "addr0[8]",
+      "addr1[0]",
+      "addr1[1]",
+      "addr1[2]",
+      "addr1[3]",
+      "addr1[4]",
+      "addr1[5]",
+      "addr1[6]",
+      "addr1[7]",
+      "addr1[8]",
+      "csb0",
+      "csb1",
+      "web0",
+      "clk0",
+      "clk1",
+      "wmask0[0]",
+      "wmask0[1]",
+      "wmask0[2]",
+      "wmask0[3]",
+      "dout0[0]",
+      "dout0[1]",
+      "dout0[2]",
+      "dout0[3]",
+      "dout0[4]",
+      "dout0[5]",
+      "dout0[6]",
+      "dout0[7]",
+      "dout0[8]",
+      "dout0[9]",
+      "dout0[10]",
+      "dout0[11]",
+      "dout0[12]",
+      "dout0[13]",
+      "dout0[14]",
+      "dout0[15]",
+      "dout0[16]",
+      "dout0[17]",
+      "dout0[18]",
+      "dout0[19]",
+      "dout0[20]",
+      "dout0[21]",
+      "dout0[22]",
+      "dout0[23]",
+      "dout0[24]",
+      "dout0[25]",
+      "dout0[26]",
+      "dout0[27]",
+      "dout0[28]",
+      "dout0[29]",
+      "dout0[30]",
+      "dout0[31]",
+      "dout1[0]",
+      "dout1[1]",
+      "dout1[2]",
+      "dout1[3]",
+      "dout1[4]",
+      "dout1[5]",
+      "dout1[6]",
+      "dout1[7]",
+      "dout1[8]",
+      "dout1[9]",
+      "dout1[10]",
+      "dout1[11]",
+      "dout1[12]",
+      "dout1[13]",
+      "dout1[14]",
+      "dout1[15]",
+      "dout1[16]",
+      "dout1[17]",
+      "dout1[18]",
+      "dout1[19]",
+      "dout1[20]",
+      "dout1[21]",
+      "dout1[22]",
+      "dout1[23]",
+      "dout1[24]",
+      "dout1[25]",
+      "dout1[26]",
+      "dout1[27]",
+      "dout1[28]",
+      "dout1[29]",
+      "dout1[30]",
+      "dout1[31]",
+      "vccd1",
+      "vssd1"
+    ],
+    "has_power_pins": true,
+    "class_block": true
+  },
+  "liberty": {
+    "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "pins": {
+      "addr0": 9,
+      "addr1": 9,
+      "clk0": 1,
+      "clk1": 1,
+      "csb0": 1,
+      "csb1": 1,
+      "din0": 32,
+      "dout0": 32,
+      "dout1": 32,
+      "web0": 1,
+      "wmask0": 4
+    },
+    "buses": [
+      "din0",
+      "dout0",
+      "addr0",
+      "wmask0",
+      "dout1",
+      "addr1"
+    ],
+    "default_max_transition": 0.5,
+    "explicit_max_transitions": [
+      0.04,
+      0.04,
+      0.04
+    ],
+    "pg_pins": [
+      "vccd1",
+      "vssd1"
+    ],
+    "time_unit_ns": true
+  },
+  "netlist": {
+    "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+    "instances": 80,
+    "ports_per_instance": 11,
+    "distinct_ports": [
+      "addr0",
+      "addr1",
+      "clk0",
+      "clk1",
+      "csb0",
+      "csb1",
+      "din0",
+      "dout0",
+      "dout1",
+      "web0",
+      "wmask0"
+    ]
+  },
+  "widths": {
+    "addr0": {
+      "lef": 9,
+      "liberty": 9
+    },
+    "addr1": {
+      "lef": 9,
+      "liberty": 9
+    },
+    "din0": {
+      "lef": 32,
+      "liberty": 32
+    },
+    "dout0": {
+      "lef": 32,
+      "liberty": 32
+    },
+    "dout1": {
+      "lef": 32,
+      "liberty": 32
+    },
+    "wmask0": {
+      "lef": 4,
+      "liberty": 4
+    }
+  },
+  "differences": {
+    "lef_not_in_liberty": [],
+    "liberty_not_in_lef": [],
+    "netlist_port_not_in_lef": [],
+    "lef_pin_absent_from_netlist": [
+      "vccd1"
+    ]
+  },
+  "check": {
+    "same_cell_name": true,
+    "all_lef_signal_pins_in_liberty": true,
+    "liberty_pg_pins": [
+      "vccd1",
+      "vssd1"
+    ],
+    "all_netlist_ports_in_lef": true,
+    "widths_match": true,
+    "instances_expected_80": true,
+    "power_pins_present": true,
+    "has_gds": true,
+    "has_functional_model": true
+  },
+  "placeholder": [
+    {
+      "name": "sram",
+      "size_um": [
+        5427,
+        4497
+      ],
+      "pins": 172,
+      "has_power_pins": true
+    }
+  ]
+}

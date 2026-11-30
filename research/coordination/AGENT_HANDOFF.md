@@ -12,7 +12,24 @@ history; this file is the one document rewritten at session boundaries.
 ---
 
 ## STATUS (current)
-### Current override — 2026-11-29 (RUN-0031: electrical design-rule audit)
+### Current override — 2026-11-30 (RUN-0032: macro feasibility, first real-macro physical run)
+
+**Trust these fields first.** Report: `reports/MACRO_ELECTRICAL_FEASIBILITY_2026-11-30.md`;
+run: `research/runs/RUN-0032-macro-feasibility-2026-11-30/`. Post-deadline
+(original deadline 2026-11-28T12:17:36Z). No RTL, SDC, PDK or baseline change.
+
+| Field | Value |
+|---|---|
+| 0.04 ns limit | **OpenRAM generator artifact**, not silicon: it is `slews[-1]` (`index_1("0.00125, 0.005, 0.04")`) written as per-bus `max_transition`; fixed upstream in PR #306 (`3cbe56a`, 2026-10-16) after the pinned PDK. OpenROAD `RSZ-0090` reports the same |
+| Deviation | Derived Liberty `lib/…_derived.lib` (3 attrs 0.04 -> 0.5), PDK untouched, used only in this run. **Physically irrelevant:** placed design shows the same 28,816 violations and WNS −62.27 ns with either library |
+| Macro views | Real `sky130_sram_2kbyte_1rw1r_32x512_8` LEF/Liberty/Verilog/GDS match the netlist pin for pin (80 instances × 11 ports). `physical/` placeholders belonged to the archived netlist's abstract `sram`/`boot_rom` masters |
+| Physical result | Floorplan 10×8 grid, die 7300×5000 µm, **legal placement**, HPWL 15.36 mm. **WNS −62.27 ns / TNS −202,361 ns** before repair |
+| Buffering | `repair_design` **77,788 buffers** in 7,664 nets: 28,816 -> **1,418** violations, 0 capacitance violations, WNS **−15.57 ns**, TNS **−11,437 ns**, nets ≥64 pins 63 -> 2 (clock only) |
+| CTS | **PASS** (`CTS-BUILD`): 125 clock nets, **−2.04 ns** setup skew, WNS **−15.34 ns**. Legalization split to 4b (combined stage stalled in `detailed_placement`) |
+| Remaining blocker | **1,370 macro input pins still violate 0.5 ns** (worst `addr1[8]` 29.89 ns). Interconnect/architecture to 80 banked macros, not the library limit |
+| Not claimed | No PDN (macro power pins `vccd1`/`vssd1` vs `VPWR`/`VGND`), no routing, no SPEF, no DRC/LVS, no IR, no signoff. Timing status otherwise unchanged from RUN-0030 (setup WNS +1.8265 ns) |
+
+### Previous override — 2026-11-29 (RUN-0031: electrical design-rule audit)
 
 **Trust these fields first.** Report: `reports/ELECTRICAL_DRV_AUDIT_2026-11-29.md`;
 run: `research/runs/RUN-0031-drv-audit-2026-11-29/`. No RTL/SDC/library/netlist

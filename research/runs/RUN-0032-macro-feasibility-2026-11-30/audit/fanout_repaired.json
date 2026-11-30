@@ -1,0 +1,27 @@
+{
+  "file": "research/runs/RUN-0032-macro-feasibility-2026-11-30/physical/fp1/repaired.def",
+  "bytes": 20006343,
+  "nets": 127996,
+  "total_connections": 314879,
+  "fanout_histogram": {
+    "2": 107509,
+    "3-7": 17439,
+    "8-15": 2299,
+    "16-31": 111,
+    "32-63": 110,
+    "64+": 2
+  },
+  "nets_at_least_64": 2,
+  "max_fanout": 3506,
+  "max_fanout_net": "apb_bridge.clk",
+  "worst_10": [
+    {
+      "net": "apb_bridge.clk",
+      "pins": 3506
+    },
+    {
+      "net": "clk",
+      "pins": 171
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+	"gpl__convergence__iteration": 435,
+	"gpl__area__final": 598196,
+	"gpl__area__final__percent": 0,
+	"route__wirelength__estimated": 1.53339e+07,
+	"utilization__before__dpl": 63.7143,
+	"dpl__legalizer__type": "negotiation",
+	"dpl__total__moves": 41259,
+	"dpl__negotiation__iterations__total": 3,
+	"dpl__negotiation__converge__phase": 1,
+	"dpl__negotiation__diamond__recovery__count": 0,
+	"dpl__instance__displacement__total": 111055,
+	"dpl__instance__displacement__mean": 2.482,
+	"dpl__instance__displacement__max": 211.724,
+	"dpl__route__wirelength__estimated": 1.53641e+07,
+	"dpl__hpwl__delta": 30156.1,
+	"dpl__hpwl__delta__percent": 0,
+	"design__violations": 0,
+	"flow__warnings__count": 0,
+	"flow__errors__count": 0,
+	"flow__warnings__type_count": 0
+}

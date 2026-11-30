@@ -1,0 +1,32 @@
+INPUT netlist=/mnt/d/Home-Automation-SoC/build/sta/has_soc_gate.v
+INPUT macro_lef=/root/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_2kbyte_1rw1r_32x512_8.lef
+INPUT macro_lib=/mnt/d/Home-Automation-SoC/research/runs/RUN-0032-macro-feasibility-2026-11-30/lib/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C_derived.lib
+INPUT sdc=/mnt/d/Home-Automation-SoC/physical/config/physical_constraints.sdc
+[INFO ODB-0227] LEF file: /mnt/d/tools/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /mnt/d/tools/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+[INFO ODB-0227] LEF file: /root/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_sram_macros/lef/sky130_sram_2kbyte_1rw1r_32x512_8.lef, created 1 library cells
+DBU_PER_MICRON 1000
+INVENTORY instances=44740 macros=80 missing_masters=0
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.120, 10.880).
+[INFO IFP-0001] Added 1830 rows of 15825 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 7300.000 5000.000 ) um
+[INFO IFP-0101] Core BBox: ( 10.120 10.880 ) ( 7289.620 4988.480 ) um
+[INFO IFP-0102] Core area:                     36234439.200 um^2
+[INFO IFP-0103] Total instances area:          23086526.883 um^2
+[INFO IFP-0104] Effective utilization:                0.637
+[INFO IFP-0105] Number of instances:                  44740
+FLOORPLAN die=7300x5000 macro_grid=10x8
+MACRO_PLACEMENT fixed=80 grid=10x8
+[INFO ODB-0303] The initial 1830 rows (28959750 sites) were cut with 80 shapes for a total of 14280 rows (10349490 sites).
+Found 80 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 23212
+[INFO PPL-0002] Number of I/O             49
+[INFO PPL-0003] Number of I/O w/sink      47
+[INFO PPL-0004] Number of I/O w/o sink    2
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 118007.97 um.
+PLACE_PINS done
+Design area 23086526 um^2 64% utilization.
+STAGE_FLOORPLAN PASS def=/mnt/d/Home-Automation-SoC/research/runs/RUN-0032-macro-feasibility-2026-11-30/physical/fp1/floorplan.def odb=/mnt/d/Home-Automation-SoC/research/runs/RUN-0032-macro-feasibility-2026-11-30/physical/fp1/floorplan.odb
