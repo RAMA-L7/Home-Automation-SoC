@@ -1,0 +1,130 @@
+{
+  "markers": 20000,
+  "total_congestion": 36638,
+  "by_orientation": {
+    "horizontal": 10687,
+    "vertical": 25951
+  },
+  "by_region": {
+    "inside_macro": 34527,
+    "macro_band_gap": 2110,
+    "above_band": 1
+  },
+  "band": {
+    "bottom_um": 100,
+    "top_um": 3572.32,
+    "die": [
+      7300,
+      5000
+    ]
+  },
+  "top_bins_100um": [
+    {
+      "x": 7000,
+      "y": 2200,
+      "congestion": 274
+    },
+    {
+      "x": 6900,
+      "y": 2200,
+      "congestion": 260
+    },
+    {
+      "x": 7000,
+      "y": 1800,
+      "congestion": 240
+    },
+    {
+      "x": 7000,
+      "y": 2300,
+      "congestion": 197
+    },
+    {
+      "x": 7000,
+      "y": 1300,
+      "congestion": 195
+    },
+    {
+      "x": 6900,
+      "y": 1800,
+      "congestion": 189
+    },
+    {
+      "x": 7000,
+      "y": 1400,
+      "congestion": 183
+    },
+    {
+      "x": 6900,
+      "y": 1300,
+      "congestion": 156
+    },
+    {
+      "x": 6900,
+      "y": 2300,
+      "congestion": 148
+    },
+    {
+      "x": 6800,
+      "y": 1400,
+      "congestion": 146
+    },
+    {
+      "x": 6900,
+      "y": 1400,
+      "congestion": 145
+    },
+    {
+      "x": 6900,
+      "y": 1700,
+      "congestion": 143
+    },
+    {
+      "x": 6800,
+      "y": 2200,
+      "congestion": 142
+    },
+    {
+      "x": 7000,
+      "y": 1700,
+      "congestion": 142
+    },
+    {
+      "x": 100,
+      "y": 900,
+      "congestion": 138
+    },
+    {
+      "x": 6800,
+      "y": 2300,
+      "congestion": 138
+    },
+    {
+      "x": 6800,
+      "y": 1900,
+      "congestion": 134
+    },
+    {
+      "x": 7000,
+      "y": 2100,
+      "congestion": 116
+    },
+    {
+      "x": 6900,
+      "y": 2100,
+      "congestion": 115
+    },
+    {
+      "x": 6900,
+      "y": 1900,
+      "congestion": 114
+    }
+  ],
+  "concentration": {
+    "top10_share": 5.43,
+    "top50_share": 15.78,
+    "top200_share": 33.07,
+    "occupied_bins_100um": 2217,
+    "macrobins_possible": 3650
+  }
+}

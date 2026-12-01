@@ -1,0 +1,104 @@
+RUN0036 input-ok netlist sha=474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd
+RUN0036 input-ok sdc sha=ddd021c9c62751a3d881c1ea7d300f7f2aed3b91217301db87659631afbd3db7
+RUN0036 input-ok macro-lib sha=0ecbaab921c7bbfe6e46b8bedd4df2a7eb1ffbd37692271a1291705be44bf13d
+RUN-0036 config: tag=A out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0036-phase7-2026-12-01/physical/A pdn-input=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.odb
+P8BASE start t=1796134003424ms
+P8BASE db-libs t=1796134011087ms
+P8BASE inst=122471 nets=127941 rows=14280
+Design area 23970691 um^2 66% utilization.
+wns max -188.74
+tns max -120894.44
+worst slack max -188.74
+worst slack min -193.26
+P8BASE prereq placement: PASS
+P8BASE prereq pg_nets=4
+[INFO PSM-0040] All shapes on net VDD are connected.
+P8BASE prereq pg-VDD: PASS
+[INFO PSM-0040] All shapes on net VSS are connected.
+P8BASE prereq pg-VSS: PASS
+P8BASE prereq track_grids=6
+P8BASE prereq pin_access: UNAVAILABLE (invalid command name "check_pin_access")
+P8BASE gate: OPEN
+P8BASE set_routing_layers: 
+P8BASE grt-start t=1796134049275ms
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 80
+[INFO GRT-0004] Blockages: 70345
+[INFO GRT-0019] Found 3 clock nets.
+[WARNING GRT-0281] Net apb_bridge.clk has a large fanout of 3506 terminals.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 3506
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal    4722872       4722872          0.00%
+met2       Vertical      3587825       3587825          0.00%
+met3       Horizontal    2728682       2729962          -0.05%
+met4       Vertical      1791600       1800160          -0.48%
+met5       Horizontal     385038        385038          0.00%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove congestion.
+[INFO GRT-0102] Start extra iteration 1/10
+[INFO GRT-0102] Start extra iteration 2/10
+[INFO GRT-0102] Start extra iteration 3/10
+[INFO GRT-0102] Start extra iteration 4/10
+[INFO GRT-0102] Start extra iteration 5/10
+[INFO GRT-0102] Start extra iteration 6/10
+[INFO GRT-0102] Start extra iteration 7/10
+[INFO GRT-0102] Start extra iteration 8/10
+[INFO GRT-0102] Start extra iteration 9/10
+[INFO GRT-0102] Start extra iteration 10/10
+[INFO GRT-0197] Via related to pin nodes: 597137
+[INFO GRT-0198] Via related Steiner nodes: 11699
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 1019474
+[INFO GRT-0112] Final usage 3D: 6810005
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1           4722872       1452755           30.76%             4 /  1 / 97469
+met2           3587825       1137790           31.71%             1 /  7 / 410811
+met3           2729962        597306           21.88%             4 /  1 / 24114
+met4           1800160        503690           27.98%             1 /  6 / 349764
+met5            385038         60042           15.59%             2 /  1 / 12132
+---------------------------------------------------------------------------------------
+Total         13225857       3751583           28.37%            12 / 16 / 894290
+
+[INFO GRT-0018] Total wirelength: 29030459 um
+[INFO GRT-0014] Routed nets: 127411
+[ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+P8BASE global_route FAILED: GRT-0116
+P8BASE grt-done t=1796135232130ms
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1           4722872       1452755           30.76%             4 /  1 / 97469
+met2           3587825       1137790           31.71%             1 /  7 / 410811
+met3           2729962        597306           21.88%             4 /  1 / 24114
+met4           1800160        503690           27.98%             1 /  6 / 349764
+met5            385038         60042           15.59%             2 /  1 / 12132
+---------------------------------------------------------------------------------------
+Total         13225857       3751583           28.37%            12 / 16 / 894290
+
+P8BASE report_congestion: 
+wns max -188.74
+tns max -120894.44
+tns max -120894.44
+P8BASE PASS out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0037-phase8-2026-12-01/physical/grtA blocked=0 rc=1

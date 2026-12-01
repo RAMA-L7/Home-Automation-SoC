@@ -69,12 +69,40 @@ Never fabricate measurements, test results, IP licenses, tool availability, FPGA
 | 3 | Firmware | PARTIAL | `firmware/bare_metal/` populated, COMPILED (MEASURED) | startup.S, linker.ld, main.c, drivers.h/c, boot.h/c, host_comm.c, ota.c — compiled with riscv32-unknown-elf-gcc 12.2.0 |
 | 4 | Verification | PARTIAL | Regression 17/17 PASS, Verilator lint 0 errors, formal 4/4 PASS (watchdog, reset controller ×2, CDC wake), CDC inventory run | `sim/sim_top/`, `scripts/formal/`, `reports/verification/README.md` |
 | 5 | FPGA | PARTIAL | `fpga/constraints/nexys_a7.xdc`, `openocd.cfg`, `fpga_bringup_guide.md` | Constraints ready; no Vivado, no FPGA hardware confirmed |
-| 6 | ASIC | PARTIAL | `asic/README.md`; `research/runs/RUN-0036-phase7-2026-12-01/README.md`; `reports/PHASE7_PDN_FIRST_REBUILD_2026-12-01.md` | OpenROAD sky130hd flow: macro PDN closed 160/160 terminals (RUN-0034); PDN-first rebuild gives a legal, power-connected post-CTS post-repair database at **WNS −15.13 ns / TNS −12,616 ns** vs the −25.02 / −21,829 baseline (+9.89 ns, +1.31 % area, RUN-0036); `global_route` runs but ends GRT-0116 with 1,057,399 residual congestion on met2/met4 (28.47 % average usage) — **not routed**, no SPEF/DRC/LVS/IR/signoff; the 82-stage cone is the divider magnitude negate, and two RTL candidates were rejected on identical-condition STA |
+| 6 | ASIC | PARTIAL | `asic/README.md`; `research/runs/RUN-0036-phase7-2026-12-01/README.md`; `reports/PHASE7_PDN_FIRST_REBUILD_2026-12-01.md` | OpenROAD sky130hd flow: macro PDN closed 160/160 terminals (RUN-0034); PDN-first rebuild gives a legal, power-connected post-CTS post-repair database at **WNS −15.13 ns / TNS −12,616 ns** vs the −25.02 / −21,829 baseline (+9.89 ns, +1.31 % area, RUN-0036); `global_route` runs but ends GRT-0116 with 1,057,399 residual congestion (RUN-0036); RUN-0037 attempted one placement intervention (band blockage) which worsened residual to 1,037,403 (+16 %) and failed to converge post-CTS — see Phase 8 section on met2/met4 (28.47 % average usage) — **not routed**, no SPEF/DRC/LVS/IR/signoff; the 82-stage cone is the divider magnitude negate, and two RTL candidates were rejected on identical-condition STA |
 | 7 | DFT/signoff | NOT STARTED | Documented as commercial-tool gap | No open-source DFT/ATPG |
 | 8 | PCB | PARTIAL | `board/schematics/has_soc_sch.md`, `board/bom/bom.csv` | Documentation only; KiCad not confirmed installed |
 | 9 | Final delivery | COMPLETE | `reports/FINAL_PROJECT_DELIVERY_REPORT.md` | All results classified honestly |
 
 **Overall:** Stage 0 complete; Stages 1-5 partial; Stages 6-8 partial (docs only); Stage 9 complete.
+
+---
+
+## Phase 8 (2026-12-01) — Global routing congestion recovery (RUN-0037)
+
+Single controlled intervention: hard placement blockage over the macro band,
+then re-place from RUN-0036 `p2b`. Diagnosis: 58,137 of 150,875 standard cells
+(38.5 %) sit inside the 92.7 %-macro band in its 20 µm channels; 95.1 % of
+sampled congestion markers fall inside macro bboxes; 83.2 % of overflowing nets
+do not touch a macro pin; overflow is diffuse (top-100 bins ~1.5 %). Macro pins
+are met4 on the macro bottom edge.
+
+Result: intervention empties the band (0 cells, legal, PG clean) but post-CTS
+repair inserts 3.0× buffers (77,912 vs 26,476) and detailed placement of the
+201,931 instances did not converge in 35+ min (killed). On the pre-CTS stage
+where it is legal, global-route residual went from 894,290 (baseline) to
+1,037,403 (blocked), +16.0 %, with met4 overflow +45 % and top-10-bin
+concentration 1.55 % → 5.43 %. **No zero-overflow route produced.**
+
+Highest verified physical stage for RUN-0037: pre-CTS global route, FAIL,
+1,037,403 residual. Post-CTS checkpoint remains RUN-0036 `rep2`
+(1,057,399 residual). No detailed routing / extracted timing / DRC / LVS /
+IR-drop / signoff claim. Recommended next phase: floorplan revision (wider
+inter-macro channels, macro pins on top/bottom edges, or shorter macro rows),
+outside this phase's constraints.
+
+Evidence: `research/runs/RUN-0037-phase8-2026-12-01/` (README, RESULTS,
+manifest, commands, logs, audit). Report: `reports/PHASE8_CONGESTION_RECOVERY_2026-12-01.md`.
 
 ---
 

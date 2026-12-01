@@ -1285,3 +1285,32 @@ integrated — the protocol's limiter is the JTAG input path, so the next divide
 experiment must run in the physical flow.
 Recommendation: quantify the met2/met4 congestion sources and re-route to zero
 overflow before detailed route or extraction.
+
+## W-2026-12-01T1600Z-01 — Phase 8 congestion recovery (RUN-0037), single controlled intervention
+
+- **Agent:** `Agent: Buffy`
+- **Objective:** diagnose the 1,057,399 residual global-route overflow from
+  RUN-0036 and, if feasible, reach zero overflow with one evidence-backed
+  physical intervention. No RTL/SDC/Liberty/PDK/macro/floorplan change.
+- **Diagnosis (measured):** 58,137 of 150,875 std cells (38.5 %) sit inside
+  the 92.7 %-macro band in its 20 µm channels; 95.1 % of 20,000 sampled
+  congestion markers fall inside macro bboxes; 83.2 % of overflowing nets do not
+  touch a macro pin; overflow is diffuse (top-100 bins ~1.5 %); macro pins are
+  met4 on the macro bottom edge; 7,823 macro nets.
+- **Intervention:** hard placement blockage over the band (0,0)–(7300,3572.32)
+  µm, then re-place from RUN-0036 `p2b`. Band empties (0 cells, legal, PG
+  clean), but post-CTS repair inserts 77,912 buffers (3.0×) and detailed
+  placement of 201,931 instances did not converge in 35+ min (killed).
+- **Measured effect (pre-CTS, like-for-like):** residual 894,290 (baseline
+  `grtA`) → 1,037,403 (blocked `grtB`), +16.0 %; met4 overflow 349,764 →
+  505,584 (+45 %); wirelength +21.5 %; top-10-bin concentration 1.55 % → 5.43 %.
+  Both FAIL GRT-0116.
+- **Outcome:** no zero-overflow route produced. Highest verified physical stage
+  for RUN-0037: pre-CTS global route, FAIL, 1,037,403 residual. Post-CTS
+  checkpoint remains RUN-0036 `rep2` (1,057,399 residual). No detailed
+  routing/extracted timing/DRC/LVS/IR/signoff claim.
+- **Recommendation:** floorplan revision (wider inter-macro channels, macro
+  pins on top/bottom edges, or shorter macro rows) in a new phase; the
+  placement-only intervention is rejected and preserved as evidence.
+- **Evidence:** `research/runs/RUN-0037-phase8-2026-12-01/` (README, RESULTS,
+  manifest, commands, logs, audit); `reports/PHASE8_CONGESTION_RECOVERY_2026-12-01.md`.

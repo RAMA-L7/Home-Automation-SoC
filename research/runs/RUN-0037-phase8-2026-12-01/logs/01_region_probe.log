@@ -1,0 +1,13 @@
+RUN0036 input-ok netlist sha=474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd
+RUN0036 input-ok sdc sha=ddd021c9c62751a3d881c1ea7d300f7f2aed3b91217301db87659631afbd3db7
+RUN0036 input-ok macro-lib sha=0ecbaab921c7bbfe6e46b8bedd4df2a7eb1ffbd37692271a1291705be44bf13d
+RUN-0036 config: tag=r0 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0036-phase7-2026-12-01/physical/r0 pdn-input=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.odb
+P8REG macros=80 band_top=3572.32
+P8REG inside_macro  instances=0       cell_area=0 um2
+P8REG band_channel  instances=0       cell_area=0 um2
+P8REG above_band    instances=150795  cell_area=2 um2
+P8REG band_area=24554502 um2 macro_area=22763078 um2 macro_coverage=92.70%
+P8REG channel_width_x=20.00 um channel_width_y=20.00 um
+P8REG macro_signal_pins=9840 uniq_macro_nets=7823
+P8REG block_obstructions=0
+P8REG PASS

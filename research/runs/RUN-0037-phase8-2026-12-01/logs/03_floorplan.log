@@ -1,0 +1,16 @@
+RUN0036 input-ok netlist sha=474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd
+RUN0036 input-ok sdc sha=ddd021c9c62751a3d881c1ea7d300f7f2aed3b91217301db87659631afbd3db7
+RUN0036 input-ok macro-lib sha=0ecbaab921c7bbfe6e46b8bedd4df2a7eb1ffbd37692271a1291705be44bf13d
+RUN-0036 config: tag=r0 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0036-phase7-2026-12-01/physical/r0 pdn-input=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.odb
+P8FP dbu_per_um=1000
+P8FP die_um=0.0 0/1000] 7300000/1000] 5000000/1000]
+P8FP die=_a075463365510000_p_odb__Rect
+P8FP core=_d075463365510000_p_odb__Rect
+P8FP macro sram_inst.g_bank\[0\].u_macro bbox_um=100.00,100.00 - 783.10,516.54 orient=R0
+P8FP macro sram_inst.g_bank\[10\].u_macro bbox_um=803.10,100.00 - 1486.20,516.54 orient=R0
+P8FP macro sram_inst.g_bank\[11\].u_macro bbox_um=1506.20,100.00 - 2189.30,516.54 orient=R0
+P8FP macro sram_inst.g_bank\[12\].u_macro bbox_um=2209.30,100.00 - 2892.40,516.54 orient=R0
+P8FP macro_count=80 x=100.00..7111.00 y=100.00..3572.32
+P8FP std_cell_area_total=1548038 um2
+P8FP ybin     0 um  cells=150795  area=1548038 um2
+P8FP PASS
