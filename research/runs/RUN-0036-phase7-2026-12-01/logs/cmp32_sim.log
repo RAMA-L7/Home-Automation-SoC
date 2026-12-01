@@ -1,0 +1,3 @@
+CMP32 checks=201299 errors=0
+CMP32 PASS
+research/runs/RUN-0036-phase7-2026-12-01/rtl/tb_cmp32.sv:75: $finish called at 201299000 (1ps)

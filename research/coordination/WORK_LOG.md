@@ -1254,3 +1254,34 @@ Flow order: adding RUN-0034's verified PDN on the placed repaired DB shorts
 431 shapes against 123 instances and fails both nets, so routing was not
 attempted. Next: PDN-first rebuild (place on `RUN-0034 pdn1`), then route.
 No RTL/SDC/Liberty/PDK/floorplan change. No route/SPEF/DRC/LVS/IR/signoff claim.
+
+## 2026-12-01 — Phase 7: PDN-first rebuild valid; route does not converge; RTL candidates rejected
+
+RUN-0036. Baseline `90b974f`; RUN-0032/0033/0034/0035 preserved read-only, no
+destructive git operation.
+PDN-first: the RUN-0034 PDN database holds 44,660 *unplaced* cells and 0
+obstructions (straps are special-net geometry, not blockages), so placement on
+top of it is the only valid order. Checkpoints, all legal with `check_power_grid`
+PSM-0040 on VDD and VSS and **0 shorts**: `p1` place (−60.19 ns),
+`p2b` repair+re-place (−19.21 ns), `cts1` CTS (−18.86 ns), `rep2` post-CTS
+repair + DPL (−15.13 ns / TNS −12,616 ns, 150,875 instances, +1.31 % area over
+`cts1`). Versus Phase 5/6 baseline (−25.02 / −21,829): **+9.89 ns WNS,
++9,214 ns TNS** at identical constraints, placement-parasitic estimates.
+Two rejections recorded: resizer probe cells (`probe_p_8`/`probec_p_8`, PG pins
+outside the cell → 276 shorts) plus unconnected inserted buffers, fixed by
+`set_dont_use` + `global_connect`; and a post-CTS `global_placement` that
+destroyed the clock tree (−15.12 → −27.00 ns), fixed by DPL-only legalization.
+Routing: gate passes (legality, VDD, VSS, 6 track grids; no `check_pin_access`
+in this build). `global_route` routed 155,535 nets / 29.54 mm wirelength but
+ended **GRT-0116 with congestion**: 1,057,399 residual at 28.47 % average usage,
+concentrated on met2 (627,654) and met4 (269,848). Not routed; no routed DB, no
+SPEF/DRC/LVS/IR/signoff.
+Timing architecture: the post-repair 82-stage cone is `core.ir → rf read mux →
+-rs1_val (divider magnitude negate) → div_dividend`, not an ALU comparator.
+Two RTL structures generated from tracked RTL, both fail the identical-condition
+ideal-wire protocol (baseline re-measured +1.8265 ns): `cmp32` comparator
+(functional 201,299 checks / 0 errors) +0.1854 ns; `divneg` +1.0292 ns. Neither
+integrated — the protocol's limiter is the JTAG input path, so the next divider
+experiment must run in the physical flow.
+Recommendation: quantify the met2/met4 congestion sources and re-route to zero
+overflow before detailed route or extraction.

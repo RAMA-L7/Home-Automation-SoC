@@ -1,0 +1,17 @@
+RUN0036 input-ok netlist sha=474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd
+RUN0036 input-ok sdc sha=ddd021c9c62751a3d881c1ea7d300f7f2aed3b91217301db87659631afbd3db7
+RUN0036 input-ok macro-lib sha=0ecbaab921c7bbfe6e46b8bedd4df2a7eb1ffbd37692271a1291705be44bf13d
+RUN-0036 config: tag=tp out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0036-phase7-2026-12-01/physical/tp pdn-input=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.odb
+TRACK tech-getTracks: 1 -> Invalid method. Must be one of: configure cget -acquire -disown -delete getName getDbUnitsPerMicron getLayers findLayer findRoutingLayer firstFrontsideRoutingLayer firstBacksideRoutingLayer getVias findVia getLefUnits setLefUnits getLefVersion getLefVersionStr setLefVersion hasNoWireExtAtPin getNoWireExtAtPin setNoWireExtAtPin getNamesCaseSensitive setNamesCaseSensitive hasClearanceMeasure getClearanceMeasure setClearanceMeasure hasUseMinSpacingObs getUseMinSpacingObs setUseMinSpacingObs hasUseMinSpacingPin getUseMinSpacingPin setUseMinSpacingPin hasManufacturingGrid getManufacturingGrid setManufacturingGrid getLayerCount getRoutingLayerCount getViaCount getNonDefaultRules findNonDefaultRule findSameNetRule getSameNetRules getViaRules getViaGenerateRules getMetalWidthViaMap getCellEdgeSpacingTable findViaRule findViaGenerateRule checkLayer getObjectType getDb getId isValid getDebugName
+TRACK block-getTrackGrids: 0 -> 6
+Invalid method. Must be one of: configure cget -acquire -disown -delete getTechLayer getGridX getGridY getBlock addGridPatternX addGridPatternY getNumGridPatternsX getNumGridPatternsY getGridPatternX getGridPatternY getAverageTrackSpacing getObjectType getDb getId getName isValid getDebugName
+    while executing
+"$tg getLayer"
+    ("foreach" body line 2)
+    invoked from within
+"foreach tg [$block getTrackGrids] {
+  set lay [$tg getLayer]
+  set nx 0; set ny 0
+  catch { set nx [llength [$tg getGridPatternX]] }
+  catch { set ny ..."
+    (file "research/runs/RUN-0036-phase7-2026-12-01/physical/06a_track_probe.tcl" line 14)

@@ -1,0 +1,31 @@
+RUN0036 input-ok netlist sha=474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd
+RUN0036 input-ok sdc sha=ddd021c9c62751a3d881c1ea7d300f7f2aed3b91217301db87659631afbd3db7
+RUN0036 input-ok macro-lib sha=0ecbaab921c7bbfe6e46b8bedd4df2a7eb1ffbd37692271a1291705be44bf13d
+RUN-0036 config: tag=p2 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0036-phase7-2026-12-01/physical/p2 pdn-input=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.odb
+SHORTS load_slew20 master=sky130_fd_sc_hd__probec_p_8 orient=R0 loc=2866260 4145280 bbox=2866260,4145280,2871780,4148000 status=PLACED
+SHORTS   pin=VGND net=NULL pinbbox=2870620,4144110,2872935,4145840
+SHORTS   pin=VPWR net=NULL pinbbox=2870620,4147440,2872935,4149170
+SHORTS load_slew13 master=sky130_fd_sc_hd__probec_p_8 orient=R0 loc=2602680 4286720 bbox=2602680,4286720,2608200,4289440 status=PLACED
+SHORTS   pin=VGND net=NULL pinbbox=2607040,4285550,2609355,4287280
+SHORTS   pin=VPWR net=NULL pinbbox=2607040,4288880,2609355,4290610
+SHORTS wire60 master=sky130_fd_sc_hd__probec_p_8 orient=MX loc=3735200 4572320 bbox=3735200,4572320,3740720,4575040 status=PLACED
+SHORTS   pin=VGND net=NULL pinbbox=3739560,4574480,3741875,4576210
+SHORTS   pin=VPWR net=NULL pinbbox=3739560,4571150,3741875,4572880
+SHORTS wire443 master=sky130_fd_sc_hd__probec_p_8 orient=MX loc=3900340 3908640 bbox=3900340,3908640,3905860,3911360 status=PLACED
+SHORTS   pin=VGND net=NULL pinbbox=3904700,3910800,3907015,3912530
+SHORTS   pin=VPWR net=NULL pinbbox=3904700,3907470,3907015,3909200
+SHORTS max_cap4875 master=sky130_fd_sc_hd__probec_p_8 orient=R0 loc=3289000 3938560 bbox=3289000,3938560,3294520,3941280 status=PLACED
+SHORTS   pin=VGND net=NULL pinbbox=3293360,3937390,3295675,3939120
+SHORTS   pin=VPWR net=NULL pinbbox=3293360,3940720,3295675,3942450
+SHORTS _40580_ master=sky130_fd_sc_hd__mux2_1 orient=MX loc=4707640 4953120 bbox=4707640,4953120,4711780,4955840 status=PLACED
+SHORTS   pin=VGND net=VSS pinbbox=4707640,4955600,4711780,4956080
+SHORTS   pin=VPWR net=VDD pinbbox=4707640,4952880,4711780,4953360
+SHORTS _40581_ master=sky130_fd_sc_hd__inv_1 orient=R0 loc=4501560 3916800 bbox=4501560,3916800,4502940,3919520 status=PLACED
+SHORTS   pin=VGND net=VSS pinbbox=4501560,3916560,4502940,3917040
+SHORTS   pin=VPWR net=VDD pinbbox=4501560,3919280,4502940,3919760
+SHORTS rows=14280
+SHORTS row[0] name=ROW_0 origin=10120 10880 orient=R0 site=_5080b53e9f130000_p_odb__dbSite spacing=460
+SHORTS row[1] name=ROW_1 origin=10120 13600 orient=MX site=_5080b53e9f130000_p_odb__dbSite spacing=460
+SHORTS row[2] name=ROW_2 origin=10120 16320 orient=R0 site=_5080b53e9f130000_p_odb__dbSite spacing=460
+SHORTS met1 pitch=340,340 offset=170,170
+SHORTS PASS

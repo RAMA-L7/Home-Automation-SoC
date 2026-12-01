@@ -1,0 +1,15 @@
+RUN0036 input-ok netlist sha=474922a079f21b1080c3a980bd90fa142ee8d94e9b1e19dcbb18b1b0aaba67bd
+RUN0036 input-ok sdc sha=ddd021c9c62751a3d881c1ea7d300f7f2aed3b91217301db87659631afbd3db7
+RUN0036 input-ok macro-lib sha=0ecbaab921c7bbfe6e46b8bedd4df2a7eb1ffbd37692271a1291705be44bf13d
+RUN-0036 config: tag=pth out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0036-phase7-2026-12-01/physical/pth pdn-input=/mnt/d/Home-Automation-SoC/research/runs/RUN-0034-pdn-locality-2026-11-30/physical/pdn1/pdn_macro.odb
+P7PATHS start t=1796115880080ms
+P7PATHS db-libs t=1796115888224ms
+wns max -15.13
+tns max -12615.57
+worst slack max -15.13
+worst slack min 0.27
+Design area 24311117 um^2 67% utilization.
+P7PATHS summary t=1796115891664ms
+P7PATHS max-json t=1796115893680ms
+P7PATHS max-text t=1796115894343ms
+P7PATHS PASS
