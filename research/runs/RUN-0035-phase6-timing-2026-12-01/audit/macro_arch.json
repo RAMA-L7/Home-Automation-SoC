@@ -1,0 +1,284 @@
+{
+  "source": "RUN-0033/audit/macro_locality.csv (legal CTS DB, placement-parasitic STA)",
+  "generated": "2026-12-01T05:29:18.022Z",
+  "macroInputPins": 4720,
+  "macroInputNets": 1083,
+  "addressPins": 1440,
+  "addressNets": 180,
+  "note": "addr0+addr1 are 720 pins each; one net per bit fans out to every macro instance, so an address bit is a 80-load broadcast net.",
+  "classes": {
+    "din0": {
+      "pins": 2560,
+      "distinctNets": 643,
+      "distinctDrivers": 643,
+      "fanoutPerNet": {
+        "min": 1,
+        "median": 2,
+        "max": 50
+      },
+      "distUm": {
+        "median": 1580.7,
+        "p90": 4290.2,
+        "max": 5696.4
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__buf_8",
+          1600
+        ],
+        [
+          "sky130_fd_sc_hd__buf_12",
+          611
+        ],
+        [
+          "sky130_fd_sc_hd__buf_16",
+          314
+        ],
+        [
+          "sky130_fd_sc_hd__buf_6",
+          32
+        ],
+        [
+          "sky130_fd_sc_hd__clkbuf_1",
+          3
+        ]
+      ]
+    },
+    "addr0": {
+      "pins": 720,
+      "distinctNets": 162,
+      "distinctDrivers": 162,
+      "fanoutPerNet": {
+        "min": 1,
+        "median": 2,
+        "max": 50
+      },
+      "distUm": {
+        "median": 1580.7,
+        "p90": 4290.2,
+        "max": 5696.4
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__buf_8",
+          450
+        ],
+        [
+          "sky130_fd_sc_hd__buf_12",
+          252
+        ],
+        [
+          "sky130_fd_sc_hd__buf_16",
+          18
+        ]
+      ]
+    },
+    "addr1": {
+      "pins": 720,
+      "distinctNets": 18,
+      "distinctDrivers": 18,
+      "fanoutPerNet": {
+        "min": 35,
+        "median": 36,
+        "max": 45
+      },
+      "distUm": {
+        "median": 3417.1,
+        "p90": 5540.2,
+        "max": 7438
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__buf_8",
+          720
+        ]
+      ]
+    },
+    "csb0": {
+      "pins": 80,
+      "distinctNets": 80,
+      "distinctDrivers": 80,
+      "fanoutPerNet": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "distUm": {
+        "median": 266.5,
+        "p90": 741.8,
+        "max": 744.5
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__buf_12",
+          24
+        ],
+        [
+          "sky130_fd_sc_hd__nand2_1",
+          22
+        ],
+        [
+          "sky130_fd_sc_hd__buf_8",
+          13
+        ],
+        [
+          "sky130_fd_sc_hd__buf_16",
+          13
+        ],
+        [
+          "sky130_fd_sc_hd__buf_6",
+          6
+        ],
+        [
+          "sky130_fd_sc_hd__probe_p_8",
+          2
+        ]
+      ]
+    },
+    "csb1": {
+      "pins": 80,
+      "distinctNets": 80,
+      "distinctDrivers": 80,
+      "fanoutPerNet": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "distUm": {
+        "median": 156.8,
+        "p90": 735.6,
+        "max": 744.5
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__nand2_1",
+          40
+        ],
+        [
+          "sky130_fd_sc_hd__buf_12",
+          14
+        ],
+        [
+          "sky130_fd_sc_hd__buf_16",
+          12
+        ],
+        [
+          "sky130_fd_sc_hd__buf_8",
+          12
+        ],
+        [
+          "sky130_fd_sc_hd__clkbuf_4",
+          1
+        ],
+        [
+          "sky130_fd_sc_hd__buf_6",
+          1
+        ]
+      ]
+    },
+    "web0": {
+      "pins": 80,
+      "distinctNets": 19,
+      "distinctDrivers": 19,
+      "fanoutPerNet": {
+        "min": 1,
+        "median": 2,
+        "max": 48
+      },
+      "distUm": {
+        "median": 1410.8,
+        "p90": 4126.6,
+        "max": 5696.4
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__buf_8",
+          48
+        ],
+        [
+          "sky130_fd_sc_hd__buf_12",
+          29
+        ],
+        [
+          "sky130_fd_sc_hd__buf_16",
+          3
+        ]
+      ]
+    },
+    "clk0": {
+      "pins": 80,
+      "distinctNets": 1,
+      "distinctDrivers": 1,
+      "fanoutPerNet": {
+        "min": 80,
+        "median": 80,
+        "max": 80
+      },
+      "distUm": {
+        "median": 5036.9,
+        "p90": 6976.2,
+        "max": 8285.8
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__and2_1",
+          80
+        ]
+      ]
+    },
+    "clk1": {
+      "pins": 80,
+      "distinctNets": 1,
+      "distinctDrivers": 1,
+      "fanoutPerNet": {
+        "min": 80,
+        "median": 80,
+        "max": 80
+      },
+      "distUm": {
+        "median": 4662.9,
+        "p90": 6579.1,
+        "max": 7985.2
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__and2_1",
+          80
+        ]
+      ]
+    },
+    "wmask0": {
+      "pins": 320,
+      "distinctNets": 80,
+      "distinctDrivers": 80,
+      "fanoutPerNet": {
+        "min": 1,
+        "median": 2,
+        "max": 50
+      },
+      "distUm": {
+        "median": 1580.7,
+        "p90": 4290.2,
+        "max": 5696.4
+      },
+      "driverMasters": [
+        [
+          "sky130_fd_sc_hd__buf_8",
+          200
+        ],
+        [
+          "sky130_fd_sc_hd__buf_12",
+          76
+        ],
+        [
+          "sky130_fd_sc_hd__buf_16",
+          40
+        ],
+        [
+          "sky130_fd_sc_hd__buf_6",
+          4
+        ]
+      ]
+    }
+  }
+}

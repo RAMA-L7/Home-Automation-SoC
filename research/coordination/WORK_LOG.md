@@ -1235,3 +1235,22 @@ Locality: split-band floorplan (4 rows bottom, 4 top, 1,308 um middle band) is
 worse — median driver→pin 4,750 um vs 2,017 um baseline, WNS −7,104.69 ns;
 full repair flow aborted at 237% utilization. Rejected.
 No RTL/SDC/Liberty/PDK change. No routing/SPEF/DRC/LVS/IR/signoff claimed.
+
+## 2026-12-01 — Phase 6: timing diagnosis; one repair experiment; PDN-order blocker
+
+RUN-0035. Baseline `b04a700`; RUN-0032/0033/0034 preserved read-only.
+Classification (1,541 violating endpoints, TNS −21,833 ns): 99.3 % flop→flop,
+0.7 % macro; 24 startpoints, of which `_57006_/Q` alone is 1,366 endpoints /
+97.4 % of TNS. Worst paths: 73–77 stages, 98 % cell delay, slews 1–3 ns from a
+264 fF / 1.1 mm source net. Skew 0.04 ns median — not the cause.
+Macro architecture: `csb0/1` are already bank-local (fanout 1, ≤745 µm); only
+`addr1` (18 nets × 35–45 loads over 3.4 mm) is a broadcast. All macro setup
+paths are 0.7 % of TNS, so no speculative RTL banking change was made.
+Experiment (one `repair_design` pass, same constraints/libs/parasitics):
+WNS −25.02 → **−13.84 ns**, TNS −21,833 → **−12,290 ns**, worst macro slew
+43.74 → **0.69 ns**, area +1.31 %, 26,615 buffers / 762 resizes; legal after
+three legalizer passes (`rep3/repaired_legal2.odb`).
+Flow order: adding RUN-0034's verified PDN on the placed repaired DB shorts
+431 shapes against 123 instances and fails both nets, so routing was not
+attempted. Next: PDN-first rebuild (place on `RUN-0034 pdn1`), then route.
+No RTL/SDC/Liberty/PDK/floorplan change. No route/SPEF/DRC/LVS/IR/signoff claim.

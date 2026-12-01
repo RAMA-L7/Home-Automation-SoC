@@ -1,0 +1,1020 @@
+{
+  "source": "audit/paths_max.json",
+  "generated": "2026-12-01T06:21:54.693Z",
+  "paths": 400,
+  "note": "slack/arrival in seconds; distances in um; delays in seconds",
+  "overall": {
+    "slack": {
+      "n": 400,
+      "min": -1.384e-8,
+      "p50": -1.2432e-8,
+      "p95": -1.0869e-8,
+      "max": -1.0773e-8,
+      "mean": -1.22064e-8
+    },
+    "stages": {
+      "n": 400,
+      "min": 71,
+      "p50": 79,
+      "p95": 88,
+      "max": 88,
+      "mean": 78.42
+    },
+    "buffers": {
+      "n": 400,
+      "min": 12,
+      "p50": 16,
+      "p95": 26,
+      "max": 26,
+      "mean": 18.495
+    },
+    "cellDelay": {
+      "n": 400,
+      "min": 2.9421e-8,
+      "p50": 3.1134e-8,
+      "p95": 3.2142e-8,
+      "max": 3.2498e-8,
+      "mean": 3.0883e-8
+    },
+    "netDelay": {
+      "n": 400,
+      "min": 3.995e-10,
+      "p50": 5.333e-10,
+      "p95": 5.743e-10,
+      "max": 5.853e-10,
+      "mean": 5.21499e-10
+    },
+    "startEndDist": {
+      "n": 400,
+      "min": 288.34,
+      "p50": 1433.54,
+      "p95": 1977.56,
+      "max": 2099.48,
+      "mean": 1397.7
+    },
+    "launchInsertion": {
+      "n": 400,
+      "min": 6.0416e-9,
+      "p50": 6.0416e-9,
+      "p95": 6.0663e-9,
+      "max": 6.0663e-9,
+      "mean": 6.0492e-9
+    },
+    "skew": {
+      "n": 400,
+      "min": -7.25e-11,
+      "p50": 3.38e-11,
+      "p95": 8.81e-11,
+      "max": 1.417e-10,
+      "mean": 3.0151e-11
+    },
+    "maxSlew": {
+      "n": 400,
+      "min": 1.4605e-9,
+      "p50": 1.4605e-9,
+      "p95": 1.4625e-9,
+      "max": 1.4821e-9,
+      "mean": 1.46195e-9
+    }
+  },
+  "groups": [
+    {
+      "key": "flop -> flop",
+      "count": 400,
+      "worstSlack": -1.384e-8,
+      "medianSlack": -1.2432e-8,
+      "medianStages": 79,
+      "medianBuffers": 16,
+      "medianCellPct": 0.983187,
+      "medianDist": 1433.54,
+      "mechanisms": {
+        "logic_depth_dominated": 400
+      }
+    }
+  ],
+  "top20": [
+    {
+      "slack": -1.384e-8,
+      "dataArrival": 3.9649e-8,
+      "required": 2.5809e-8,
+      "start": "_57006_/Q",
+      "end": "_66187_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2474e-8,
+      "netDelay": 5.763e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.982563,
+      "netPct": 0.0174371,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1210.46,
+      "netSpan": 8770.69,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0283e-9,
+      "skew": -1.33e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3805e-8,
+      "dataArrival": 3.9672e-8,
+      "required": 2.5867e-8,
+      "start": "_57006_/Q",
+      "end": "_66276_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2498e-8,
+      "netDelay": 5.753e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.982605,
+      "netPct": 0.0173947,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1271.28,
+      "netSpan": 8703.67,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.112e-9,
+      "skew": 7.04e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3801e-8,
+      "dataArrival": 3.9639e-8,
+      "required": 2.5838e-8,
+      "start": "_57006_/Q",
+      "end": "_66264_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2494e-8,
+      "netDelay": 5.463e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.983466,
+      "netPct": 0.0165344,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1633.46,
+      "netSpan": 8351.19,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0846e-9,
+      "skew": 4.3e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3787e-8,
+      "dataArrival": 3.9642e-8,
+      "required": 2.5855e-8,
+      "start": "_57006_/Q",
+      "end": "_66220_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2488e-8,
+      "netDelay": 5.553e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.983195,
+      "netPct": 0.0168052,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1588.5,
+      "netSpan": 8415.47,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.076e-9,
+      "skew": 3.44e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.377e-8,
+      "dataArrival": 3.9627e-8,
+      "required": 2.5856e-8,
+      "start": "_57006_/Q",
+      "end": "_66209_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2473e-8,
+      "netDelay": 5.553e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.983187,
+      "netPct": 0.0168129,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1567.96,
+      "netSpan": 8385.48,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0759e-9,
+      "skew": 3.43e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3766e-8,
+      "dataArrival": 3.9632e-8,
+      "required": 2.5866e-8,
+      "start": "_57006_/Q",
+      "end": "_66287_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2483e-8,
+      "netDelay": 5.503e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.983341,
+      "netPct": 0.0166589,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1594,
+      "netSpan": 8360.19,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0846e-9,
+      "skew": 4.3e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3763e-8,
+      "dataArrival": 3.9632e-8,
+      "required": 2.5869e-8,
+      "start": "_57006_/Q",
+      "end": "_66253_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.249e-8,
+      "netDelay": 5.433e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.983553,
+      "netPct": 0.016447,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1660.52,
+      "netSpan": 8341.52,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.087e-9,
+      "skew": 4.54e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3759e-8,
+      "dataArrival": 3.9626e-8,
+      "required": 2.5867e-8,
+      "start": "_57006_/Q",
+      "end": "_66242_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.248e-8,
+      "netDelay": 5.473e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.983429,
+      "netPct": 0.0165711,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1604.88,
+      "netSpan": 8345.4,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0845e-9,
+      "skew": 4.29e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3748e-8,
+      "dataArrival": 3.9644e-8,
+      "required": 2.5895e-8,
+      "start": "_57006_/Q",
+      "end": "_66231_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2469e-8,
+      "netDelay": 5.763e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.98256,
+      "netPct": 0.0174397,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1293.06,
+      "netSpan": 8715.08,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.1136e-9,
+      "skew": 7.2e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3741e-8,
+      "dataArrival": 3.9644e-8,
+      "required": 2.5903e-8,
+      "start": "_57006_/Q",
+      "end": "_66198_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2468e-8,
+      "netDelay": 5.773e-10,
+      "bufferDelay": 4.2055e-9,
+      "cellPct": 0.98253,
+      "netPct": 0.01747,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1266.94,
+      "netSpan": 8744.69,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.1127e-9,
+      "skew": 7.11e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_76735_/X",
+          "delay": 1.05e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3717e-8,
+      "dataArrival": 3.9542e-8,
+      "required": 2.5825e-8,
+      "start": "_57006_/Q",
+      "end": "_65509_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2389e-8,
+      "netDelay": 5.543e-10,
+      "bufferDelay": 4.0695e-9,
+      "cellPct": 0.983174,
+      "netPct": 0.0168259,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1526.06,
+      "netSpan": 8490.56,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0798e-9,
+      "skew": 3.82e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a31oi_1",
+          "pin": "_62578_/Y",
+          "delay": 9.25e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3651e-8,
+      "dataArrival": 3.9488e-8,
+      "required": 2.5836e-8,
+      "start": "_57006_/Q",
+      "end": "_65943_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2347e-8,
+      "netDelay": 5.423e-10,
+      "bufferDelay": 4.0695e-9,
+      "cellPct": 0.983511,
+      "netPct": 0.0164886,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1699.3,
+      "netSpan": 8378.31,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0887e-9,
+      "skew": 4.71e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a31oi_1",
+          "pin": "_62578_/Y",
+          "delay": 9.25e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3648e-8,
+      "dataArrival": 3.9482e-8,
+      "required": 2.5833e-8,
+      "start": "_57006_/Q",
+      "end": "_66042_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2336e-8,
+      "netDelay": 5.473e-10,
+      "bufferDelay": 4.0695e-9,
+      "cellPct": 0.983356,
+      "netPct": 0.0166437,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1628.58,
+      "netSpan": 8370.78,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0842e-9,
+      "skew": 4.26e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a31oi_1",
+          "pin": "_62578_/Y",
+          "delay": 9.25e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3648e-8,
+      "dataArrival": 3.9484e-8,
+      "required": 2.5836e-8,
+      "start": "_57006_/Q",
+      "end": "_65998_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.234e-8,
+      "netDelay": 5.453e-10,
+      "bufferDelay": 4.0695e-9,
+      "cellPct": 0.983418,
+      "netPct": 0.0165819,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1612.56,
+      "netSpan": 8352.95,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0842e-9,
+      "skew": 4.26e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a31oi_1",
+          "pin": "_62578_/Y",
+          "delay": 9.25e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3637e-8,
+      "dataArrival": 3.9469e-8,
+      "required": 2.5832e-8,
+      "start": "_57006_/Q",
+      "end": "_65931_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2323e-8,
+      "netDelay": 5.473e-10,
+      "bufferDelay": 4.0695e-9,
+      "cellPct": 0.98335,
+      "netPct": 0.0166503,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1646.74,
+      "netSpan": 8367.65,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.0842e-9,
+      "skew": 4.26e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a31oi_1",
+          "pin": "_62578_/Y",
+          "delay": 9.25e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3621e-8,
+      "dataArrival": 3.9492e-8,
+      "required": 2.5871e-8,
+      "start": "_57006_/Q",
+      "end": "_65954_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2351e-8,
+      "netDelay": 5.423e-10,
+      "bufferDelay": 4.0695e-9,
+      "cellPct": 0.983513,
+      "netPct": 0.0164866,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1717.84,
+      "netSpan": 8384.21,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.1237e-9,
+      "skew": 8.21e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a31oi_1",
+          "pin": "_62578_/Y",
+          "delay": 9.25e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3609e-8,
+      "dataArrival": 3.9478e-8,
+      "required": 2.5869e-8,
+      "start": "_57006_/Q",
+      "end": "_66054_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 83,
+      "buffers": 16,
+      "cellDelay": 3.2316e-8,
+      "netDelay": 5.633e-10,
+      "bufferDelay": 4.0695e-9,
+      "cellPct": 0.982868,
+      "netPct": 0.0171324,
+      "maxCellDelay": 1.232e-9,
+      "maxCellName": "sky130_fd_sc_hd__xor2_1",
+      "maxSlew": 1.4605e-9,
+      "maxCap": 2.1547e-13,
+      "startEndDist": 1323.64,
+      "netSpan": 8694.92,
+      "launchInsertion": 6.0416e-9,
+      "captureInsertion": 6.1136e-9,
+      "skew": 7.2e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__xor2_1",
+          "pin": "_62358_/X",
+          "delay": 1.232e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a311oi_1",
+          "pin": "_62564_/Y",
+          "delay": 9.34e-10
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a31oi_1",
+          "pin": "_62578_/Y",
+          "delay": 9.25e-10
+        }
+      ],
+      "namedNets": [
+        "core.rs2_val[8]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3576e-8,
+      "dataArrival": 3.9371e-8,
+      "required": 2.5795e-8,
+      "start": "_54186_/Q",
+      "end": "_81418_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 79,
+      "buffers": 26,
+      "cellDelay": 3.2117e-8,
+      "netDelay": 4.945e-10,
+      "bufferDelay": 7.4962e-9,
+      "cellPct": 0.984837,
+      "netPct": 0.0151634,
+      "maxCellDelay": 1.1225e-9,
+      "maxCellName": "sky130_fd_sc_hd__clkbuf_1",
+      "maxSlew": 1.4625e-9,
+      "maxCap": 1.9684e-13,
+      "startEndDist": 946.3,
+      "netSpan": 8408.98,
+      "launchInsertion": 6.0663e-9,
+      "captureInsertion": 6.0486e-9,
+      "skew": -1.77e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_77416_/X",
+          "delay": 1.1225e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_82516_/X",
+          "delay": 1.092e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a21oi_1",
+          "pin": "_67074_/Y",
+          "delay": 1.069e-9
+        }
+      ],
+      "namedNets": [
+        "core.ir[19]",
+        "core.rs1_val[4]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3568e-8,
+      "dataArrival": 3.9371e-8,
+      "required": 2.5803e-8,
+      "start": "_54186_/Q",
+      "end": "_81074_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 79,
+      "buffers": 26,
+      "cellDelay": 3.2122e-8,
+      "netDelay": 4.895e-10,
+      "bufferDelay": 7.4962e-9,
+      "cellPct": 0.98499,
+      "netPct": 0.01501,
+      "maxCellDelay": 1.1225e-9,
+      "maxCellName": "sky130_fd_sc_hd__clkbuf_1",
+      "maxSlew": 1.4625e-9,
+      "maxCap": 1.9684e-13,
+      "startEndDist": 1036.42,
+      "netSpan": 8393.13,
+      "launchInsertion": 6.0663e-9,
+      "captureInsertion": 6.0501e-9,
+      "skew": -1.62e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_77416_/X",
+          "delay": 1.1225e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_82516_/X",
+          "delay": 1.092e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a21oi_1",
+          "pin": "_67074_/Y",
+          "delay": 1.069e-9
+        }
+      ],
+      "namedNets": [
+        "core.ir[19]",
+        "core.rs1_val[4]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    },
+    {
+      "slack": -1.3566e-8,
+      "dataArrival": 3.938e-8,
+      "required": 2.5814e-8,
+      "start": "_54186_/Q",
+      "end": "_82107_/D",
+      "startClass": "flop",
+      "endClass": "flop",
+      "stages": 79,
+      "buffers": 26,
+      "cellDelay": 3.2122e-8,
+      "netDelay": 4.985e-10,
+      "bufferDelay": 7.4962e-9,
+      "cellPct": 0.984718,
+      "netPct": 0.0152818,
+      "maxCellDelay": 1.1225e-9,
+      "maxCellName": "sky130_fd_sc_hd__clkbuf_1",
+      "maxSlew": 1.4625e-9,
+      "maxCap": 1.9684e-13,
+      "startEndDist": 853.06,
+      "netSpan": 8522.51,
+      "launchInsertion": 6.0663e-9,
+      "captureInsertion": 6.0789e-9,
+      "skew": 1.26e-11,
+      "topCells": [
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_77416_/X",
+          "delay": 1.1225e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__clkbuf_1",
+          "pin": "_82516_/X",
+          "delay": 1.092e-9
+        },
+        {
+          "cell": "sky130_fd_sc_hd__a21oi_1",
+          "pin": "_67074_/Y",
+          "delay": 1.069e-9
+        }
+      ],
+      "namedNets": [
+        "core.ir[19]",
+        "core.rs1_val[4]"
+      ],
+      "mechanism": "logic_depth_dominated"
+    }
+  ]
+}

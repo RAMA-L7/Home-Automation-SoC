@@ -1,0 +1,13 @@
+RUN-0035 config: tag=p1 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0035-phase6-timing-2026-12-01/physical/p1 legal=/mnt/d/Home-Automation-SoC/research/runs/RUN-0033-physical-bottleneck-2026-11-30/physical/leg1/cts_legal.odb
+P6 start t=1796101191860ms
+P6 db-libs-parasitics t=1796101196620ms
+wns max -25.02
+tns max -21833.27
+worst slack max -25.02
+worst slack min 0.12
+Design area 23992236 um^2 66% utilization.
+P6 summary-reported t=1796101199517ms
+P6 max-json-written t=1796101201232ms
+P6 max-text-written t=1796101201928ms
+P6 min-json-written t=1796101202083ms
+P6 PATHS PASS

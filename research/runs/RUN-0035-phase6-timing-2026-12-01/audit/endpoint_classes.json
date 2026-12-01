@@ -1,0 +1,46 @@
+{
+  "source": "audit/paths_all_end.txt + audit/paths_all_short.txt (paired by index, verified)",
+  "generated": "2026-12-01T06:49:03.277Z",
+  "violatingEndpoints": 1541,
+  "tns_ns": -21833.267,
+  "wns_ns": -25.0179,
+  "distinctStartpoints": 24,
+  "topCone": {
+    "startpoint": "_57006_",
+    "endpoints": 1366,
+    "tns_ns": -21268.511,
+    "share": 0.9741332254661357
+  },
+  "classes": [
+    {
+      "class": "flop_D",
+      "endpoints": 1457,
+      "tns_ns": -21676.716,
+      "tnsShare": 0.9928,
+      "worst_ns": -25.018,
+      "topCells": [
+        [
+          "sky130_fd_sc_hd__dfxtp_1",
+          1451
+        ],
+        [
+          "sky130_fd_sc_hd__dfxtp_2",
+          6
+        ]
+      ]
+    },
+    {
+      "class": "macro_addr0",
+      "endpoints": 84,
+      "tns_ns": -156.551,
+      "tnsShare": 0.0072,
+      "worst_ns": -2.864,
+      "topCells": [
+        [
+          "sky130_sram_2kbyte_1rw1r_32x512_8",
+          84
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "startpoint": "_57006_",
+    "endpoints": 1366,
+    "tns_ns": -21268.511
+  },
+  {
+    "startpoint": "_49286_",
+    "endpoints": 84,
+    "tns_ns": -156.551
+  },
+  {
+    "startpoint": "sram_inst.g_bank[56].u_macro",
+    "endpoints": 10,
+    "tns_ns": -60.624
+  },
+  {
+    "startpoint": "sram_inst.g_bank[63].u_macro",
+    "endpoints": 8,
+    "tns_ns": -57.907
+  },
+  {
+    "startpoint": "sram_inst.g_bank[18].u_macro",
+    "endpoints": 12,
+    "tns_ns": -48.468
+  },
+  {
+    "startpoint": "sram_inst.g_bank[6].u_macro",
+    "endpoints": 6,
+    "tns_ns": -38.854
+  },
+  {
+    "startpoint": "sram_inst.g_bank[7].u_macro",
+    "endpoints": 6,
+    "tns_ns": -37.124
+  },
+  {
+    "startpoint": "sram_inst.g_bank[36].u_macro",
+    "endpoints": 10,
+    "tns_ns": -36.934
+  },
+  {
+    "startpoint": "sram_inst.g_bank[25].u_macro",
+    "endpoints": 4,
+    "tns_ns": -24.661
+  },
+  {
+    "startpoint": "sram_inst.g_bank[40].u_macro",
+    "endpoints": 2,
+    "tns_ns": -17.75
+  },
+  {
+    "startpoint": "sram_inst.g_bank[37].u_macro",
+    "endpoints": 3,
+    "tns_ns": -14.553
+  },
+  {
+    "startpoint": "sram_inst.g_bank[38].u_macro",
+    "endpoints": 4,
+    "tns_ns": -14.139
+  },
+  {
+    "startpoint": "sram_inst.g_bank[57].u_macro",
+    "endpoints": 2,
+    "tns_ns": -12.113
+  },
+  {
+    "startpoint": "sram_inst.g_bank[54].u_macro",
+    "endpoints": 3,
+    "tns_ns": -10.252
+  },
+  {
+    "startpoint": "sram_inst.g_bank[58].u_macro",
+    "endpoints": 2,
+    "tns_ns": -9.46
+  },
+  {
+    "startpoint": "sram_inst.g_bank[27].u_macro",
+    "endpoints": 5,
+    "tns_ns": -8.16
+  },
+  {
+    "startpoint": "sram_inst.g_bank[46].u_macro",
+    "endpoints": 2,
+    "tns_ns": -6.161
+  },
+  {
+    "startpoint": "sram_inst.g_bank[19].u_macro",
+    "endpoints": 3,
+    "tns_ns": -5.307
+  },
+  {
+    "startpoint": "sram_inst.g_bank[0].u_macro",
+    "endpoints": 3,
+    "tns_ns": -1.801
+  },
+  {
+    "startpoint": "sram_inst.g_bank[15].u_macro",
+    "endpoints": 1,
+    "tns_ns": -1.162
+  },
+  {
+    "startpoint": "sram_inst.g_bank[17].u_macro",
+    "endpoints": 2,
+    "tns_ns": -0.981
+  },
+  {
+    "startpoint": "sram_inst.g_bank[28].u_macro",
+    "endpoints": 1,
+    "tns_ns": -0.927
+  },
+  {
+    "startpoint": "sram_inst.g_bank[29].u_macro",
+    "endpoints": 1,
+    "tns_ns": -0.686
+  },
+  {
+    "startpoint": "sram_inst.g_bank[45].u_macro",
+    "endpoints": 1,
+    "tns_ns": -0.18
+  }
+]

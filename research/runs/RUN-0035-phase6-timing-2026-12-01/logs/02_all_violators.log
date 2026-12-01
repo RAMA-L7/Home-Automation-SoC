@@ -1,0 +1,4 @@
+RUN-0035 config: tag=p2 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0035-phase6-timing-2026-12-01/physical/p2 legal=/mnt/d/Home-Automation-SoC/research/runs/RUN-0033-physical-bottleneck-2026-11-30/physical/leg1/cts_legal.odb
+P6 db-ready t=1796102060340ms
+P6 short-written t=1796102063241ms
+P6 ALL PASS

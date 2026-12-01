@@ -1,0 +1,186 @@
+RUN-0035 config: tag=rep2 out=/mnt/d/Home-Automation-SoC/research/runs/RUN-0035-phase6-timing-2026-12-01/physical/rep2 legal=/mnt/d/Home-Automation-SoC/research/runs/RUN-0033-physical-bottleneck-2026-11-30/physical/leg1/cts_legal.odb
+P6L db-ready t=1796106164241ms
+[WARNING DPL-0005] Overlap check failed (18).
+[WARNING DPL-0011] Padding check failed (18).
+[ERROR DPL-0033] detailed placement checks failed during check placement.
+P6L legal-before: DPL-0033
+[INFO DPL-0006] Core area: 36234439.20 um^2
+[INFO DPL-0007] Movable instances area: 1544551.35 um^2
+[INFO DPL-0008] Fixed instances area within core: 22763077.92 um^2
+[INFO DPL-0009] Utilization: 67.1%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 150719 cells
+[INFO DPL-0393]   height 154 row(s): 80 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         98 |        36 |        62
+        1 |        104 |        36 |        68
+        2 |        276 |        42 |       234
+        3 |        256 |        41 |       215
+        4 |        260 |        44 |       216
+        5 |        209 |        36 |       173
+        6 |        251 |        34 |       217
+        7 |        265 |        38 |       224
+        8 |        288 |        41 |       247
+        9 |        253 |        38 |       215
+       10 |        252 |        42 |       210
+       20 |        266 |        32 |       210
+       30 |        323 |        48 |       265
+       40 |        377 |        60 |       317
+       50 |        304 |        51 |       253
+       60 |        325 |        59 |       266
+       70 |        354 |        65 |       289
+       80 |        429 |        86 |       343
+       90 |        391 |        71 |       312
+      100 |        408 |        85 |       323
+      110 |        564 |       115 |       449
+      120 |        479 |        90 |       389
+      130 |        530 |        93 |       437
+      140 |        515 |       108 |       407
+      150 |        572 |       108 |       460
+      160 |        526 |       109 |       417
+      170 |        564 |       109 |       455
+      180 |        572 |       118 |       454
+      190 |        480 |       106 |       366
+      200 |        533 |       109 |       424
+      210 |        551 |       114 |       437
+      220 |        377 |        78 |       299
+      230 |        319 |        72 |       221
+      240 |        387 |        79 |       290
+      250 |        319 |        70 |       249
+      260 |        226 |        54 |       172
+      270 |        237 |        52 |       177
+      280 |        226 |        49 |       171
+      290 |        203 |        33 |       170
+      300 |        137 |        34 |       103
+      310 |        141 |        30 |       111
+      320 |        113 |        19 |        91
+      330 |        124 |        26 |        98
+      340 |        119 |        31 |        88
+      350 |        140 |        30 |       110
+      360 |         89 |        25 |        64
+      370 |        107 |        27 |        80
+      380 |         89 |        21 |        68
+      390 |        106 |        22 |        84
+      399 |         92 |        27 |        65
+Negotiation phase 2: isolation point active, 1000 iterations.
+      400 |        117 |        30 |        87
+      410 |         75 |        18 |        57
+      420 |         64 |        20 |        44
+      430 |         60 |        18 |        42
+      440 |         59 |        17 |        42
+      450 |         51 |        17 |        34
+      460 |         62 |        14 |        48
+      470 |         58 |        14 |        44
+      480 |         30 |         8 |        22
+      490 |         44 |        10 |        34
+      500 |         28 |         8 |        20
+      510 |         14 |         6 |         8
+      520 |         12 |         6 |         6
+[WARNING DPL-0702] Negotiation phase 2: violations stuck at 12 for 3 consecutive iterations. Using diamond search for 6 remaining illegal cells.
+diamond recovery: recovered 2/6 stuck cells.
+[WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 2
+[INFO DPL-0500] Runtime: 281.36s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves               31212
+total displacement       8654.3 u
+average displacement        0.1 u
+max displacement          134.7 u
+original HPWL        23248881.8 u
+legalized HPWL       23250968.7 u
+delta HPWL                    0 %
+
+P6L dpl2-done t=1796106449395ms
+[WARNING DPL-0005] Overlap check failed (1).
+ wire95780 (sky130_fd_sc_hd__buf_6) overlaps wire72495 (sky130_fd_sc_hd__buf_6)
+[WARNING DPL-0011] Padding check failed (1).
+ wire95780
+[ERROR DPL-0033] detailed placement checks failed during check placement.
+P6L legal-after: DPL-0033
+Design area 24307630 um^2 67% utilization.
+wns max -13.84
+tns max -12289.88
+worst slack max -13.84
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[5]    0.50    0.69   -0.19 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[3]    0.50    0.69   -0.19 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[4]    0.50    0.66   -0.16 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[6]    0.50    0.65   -0.15 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[7]    0.50    0.64   -0.14 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[8]    0.50    0.63   -0.13 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[2]    0.50    0.62   -0.12 (VIOLATED)
+sram_inst.g_bank[41].u_macro/addr0[8]    0.50    0.60   -0.10 (VIOLATED)
+tcm_inst.u_tcm.g_bank[1].u_macro/addr0[5]    0.50    0.59   -0.09 (VIOLATED)
+tcm_inst.u_tcm.g_bank[1].u_macro/addr0[3]    0.50    0.59   -0.09 (VIOLATED)
+sram_inst.g_bank[41].u_macro/addr0[4]    0.50    0.57   -0.07 (VIOLATED)
+sram_inst.g_bank[32].u_macro/addr0[8]    0.50    0.56   -0.06 (VIOLATED)
+sram_inst.g_bank[41].u_macro/addr0[3]    0.50    0.56   -0.06 (VIOLATED)
+tcm_inst.u_tcm.g_bank[1].u_macro/addr0[4]    0.50    0.56   -0.06 (VIOLATED)
+sram_inst.g_bank[50].u_macro/addr0[2]    0.50    0.56   -0.06 (VIOLATED)
+tcm_inst.u_tcm.g_bank[1].u_macro/addr0[6]    0.50    0.56   -0.06 (VIOLATED)
+sram_inst.g_bank[50].u_macro/addr0[0]    0.50    0.55   -0.05 (VIOLATED)
+tcm_inst.u_tcm.g_bank[1].u_macro/addr0[7]    0.50    0.54   -0.04 (VIOLATED)
+sram_inst.g_bank[34].u_macro/addr0[8]    0.50    0.54   -0.04 (VIOLATED)
+sram_inst.g_bank[34].u_macro/addr0[7]    0.50    0.54   -0.04 (VIOLATED)
+sram_inst.g_bank[34].u_macro/addr0[6]    0.50    0.54   -0.04 (VIOLATED)
+sram_inst.g_bank[50].u_macro/addr0[1]    0.50    0.54   -0.04 (VIOLATED)
+tcm_inst.u_tcm.g_bank[1].u_macro/addr0[8]    0.50    0.53   -0.03 (VIOLATED)
+sram_inst.g_bank[32].u_macro/addr0[4]    0.50    0.53   -0.03 (VIOLATED)
+sram_inst.g_bank[34].u_macro/addr0[4]    0.50    0.53   -0.03 (VIOLATED)
+sram_inst.g_bank[34].u_macro/addr0[5]    0.50    0.53   -0.03 (VIOLATED)
+sram_inst.g_bank[4].u_macro/addr0[2]    0.50    0.53   -0.03 (VIOLATED)
+sram_inst.g_bank[34].u_macro/addr0[3]    0.50    0.53   -0.03 (VIOLATED)
+sram_inst.g_bank[36].u_macro/addr0[7]    0.50    0.53   -0.03 (VIOLATED)
+sram_inst.g_bank[36].u_macro/addr0[8]    0.50    0.52   -0.02 (VIOLATED)
+sram_inst.g_bank[32].u_macro/addr0[3]    0.50    0.52   -0.02 (VIOLATED)
+sram_inst.g_bank[30].u_macro/addr0[8]    0.50    0.52   -0.02 (VIOLATED)
+sram_inst.g_bank[34].u_macro/addr0[2]    0.50    0.52   -0.02 (VIOLATED)
+tcm_inst.u_tcm.g_bank[1].u_macro/addr0[2]    0.50    0.52   -0.02 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[0]    0.50    0.52   -0.02 (VIOLATED)
+sram_inst.g_bank[5].u_macro/addr0[2]    0.50    0.52   -0.02 (VIOLATED)
+sram_inst.g_bank[36].u_macro/addr0[5]    0.50    0.52   -0.02 (VIOLATED)
+tcm_inst.u_tcm.g_bank[3].u_macro/addr0[3]    0.50    0.52   -0.02 (VIOLATED)
+tcm_inst.u_tcm.g_bank[15].u_macro/addr0[1]    0.50    0.52   -0.02 (VIOLATED)
+tcm_inst.u_tcm.g_bank[3].u_macro/addr0[2]    0.50    0.52   -0.02 (VIOLATED)
+tcm_inst.u_tcm.g_bank[3].u_macro/addr0[8]    0.50    0.52   -0.02 (VIOLATED)
+sram_inst.g_bank[36].u_macro/addr0[4]    0.50    0.51   -0.01 (VIOLATED)
+tcm_inst.u_tcm.g_bank[3].u_macro/addr0[4]    0.50    0.51   -0.01 (VIOLATED)
+tcm_inst.u_tcm.g_bank[3].u_macro/addr0[6]    0.50    0.51   -0.01 (VIOLATED)
+tcm_inst.u_tcm.g_bank[3].u_macro/addr0[7]    0.50    0.51   -0.01 (VIOLATED)
+tcm_inst.u_tcm.g_bank[3].u_macro/addr0[5]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[36].u_macro/addr0[6]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[36].u_macro/addr0[3]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[30].u_macro/addr0[4]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[49].u_macro/addr0[6]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[5].u_macro/addr0[0]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[49].u_macro/addr0[7]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[49].u_macro/addr0[5]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[47].u_macro/addr0[5]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[48].u_macro/addr0[5]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[47].u_macro/addr0[6]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[47].u_macro/addr0[7]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[48].u_macro/addr0[7]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[48].u_macro/addr0[6]    0.50    0.51   -0.01 (VIOLATED)
+sram_inst.g_bank[31].u_macro/addr1[1]    0.50    0.51   -0.01 (VIOLATED)
+wire62618/A                             1.50    1.50   -0.00 (VIOLATED)
+sram_inst.g_bank[30].u_macro/addr0[3]    0.50    0.50   -0.00 (VIOLATED)
+sram_inst.g_bank[5].u_macro/addr0[1]    0.50    0.50   -0.00 (VIOLATED)
+sram_inst.g_bank[36].u_macro/addr0[2]    0.50    0.50   -0.00 (VIOLATED)
+sram_inst.g_bank[40].u_macro/addr0[8]    0.50    0.50   -0.00 (VIOLATED)
+tcm_inst.u_tcm.g_bank[7].u_macro/addr1[4]    0.50    0.50   -0.00 (VIOLATED)
+
+P6L reported t=1796106454978ms
+P6L artifacts-written t=1796106457151ms
+P6 LEGALIZE2 PASS
