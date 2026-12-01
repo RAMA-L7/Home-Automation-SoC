@@ -106,6 +106,83 @@ manifest, commands, logs, audit). Report: `reports/PHASE8_CONGESTION_RECOVERY_20
 
 ---
 
+## Phase 9 (2026-12-01) — Macro floorplan architecture exploration (RUN-0038)
+
+Geometry + routing-resource analysis of three candidates (no full physical runs
+first), then one evidence-selected implementation (Candidate A: wider vertical
+macro channels, 40 um) with a global-route attempt.
+
+Candidate comparison (geometry, see audit/geom_variants.json):
+- Baseline 10x8, 20 um channels: die 7300x5000, cov 92.7 %, presV 20.57, presH 37.72, cellH 1328.
+- A (cx=40): die 7431x5000 (+1.8 %), cov 90.1 %, presV 10.29 (best), presH 37.72, cellH 1328.
+- B (rot90, 16x5): die 7300x5000, cov 92.7 %, presV 13.31, presH 56.58 (worse), cellH 1304; changes pin-facing (met4 dense pins move to left/right edges, accessing horizontal channels).
+- C (8x10): die 7300x5000, cov 92.7 %, presV 25.15 (worse), presH 30.86, cellH 455 (tight).
+Selection: Candidate A — best vertical pressure reduction (met2/met4 are the
+dominant bottleneck, 85 % of overflow), lowest cost, single variable, no PDN
+or pin-access change.
+
+Implementation (RUN-0038): channel X 20 -> 40 um, MACRO_PITCH_X 703.1 -> 723.1,
+DIE_W 7300 -> 7431. Floorplan + placement + global route (5 iterations)
+completed. Pre-repair placed DB: 44,740 instances, WNS -216.98 / TNS -612,072.69
+(pre-repair, pre-CTS), design area 23,086,526 um2, placement legal.
+
+Global route result (5 iterations, pre-repair placed DB):
+  Total residual 989,354 (vs Phase 7 baseline 1,057,399, -6.4 %)
+  met1 461,492 (vs 122,962, +275 %)  met2 262,748 (vs 627,654, -58 %)
+  met3  51,734 (vs  21,453, +141 %)  met4 160,573 (vs 269,848, -40 %)
+  met5  52,807 (vs  15,482, +241 %)  wirelength 23,096,411 um (pre-repair)
+  Usage 18.48 %; routed nets 49,680; vias 627,552; GRT-0116 (congestion).
+
+Mixed result: met2 (dominant bottleneck) improved -58 % and met4 -40 %, but
+met1/met3/met5 worsened substantially and total residual only marginally
+improved. Comparison is confounded by instance count (pre-repair 44,740 vs
+post-repair ~200,000 in Phase 7/8 baselines) and iteration count (5 vs 10);
+a fair post-repair comparison requires repair + detailed placement on the new
+floorplan, which did not complete (Phase 8 showed repair can fail to converge).
+No detailed routing / extracted timing / DRC / LVS / IR-drop / signoff claim.
+
+Highest verified physical stage for RUN-0038: pre-repair global route, FAIL,
+989,354 residual (5 iterations). Post-CTS checkpoint remains RUN-0036 rep2
+(1,057,399 residual). Recommended next: (a) run repair+CTS+route on Candidate A
+to get a fair post-repair comparison, or (b) try Candidate B (rotation) which
+changes pin-facing and may relieve met4 specifically.
+
+Evidence: research/runs/RUN-0038-phase9-2026-12-01/ (README, RESULTS, manifest,
+commands, logs, audit, physical scripts). Report: reports/PHASE9_MACRO_FLOORPLAN_EXPLORATION_2026-12-01.md.
+
+## Phase 9 (2026-12-01) — Macro floorplan architecture exploration (RUN-0038)
+
+Geometry + routing-resource analysis of three candidates (no full physical runs
+first), then one evidence-selected implementation (Candidate A: wider vertical
+macro channels, 40 um) with a global-route attempt.
+
+Candidate comparison (geometry, see audit/geom_variants.json):
+- Baseline 10x8, 20 um channels: die 7300x5000, cov 92.7 %, presV 20.57, presH 37.72, cellH 1328.
+- A (cx=40): die 7431x5000 (+1.8 %), cov 90.1 %, presV 10.29 (best), presH 37.72, cellH 1328.
+- B (rot90, 16x5): die 7300x5000, cov 92.7 %, presV 13.31, presH 56.58 (worse), cellH 1304; changes pin-facing.
+- C (8x10): die 7300x5000, cov 92.7 %, presV 25.15 (worse), presH 30.86, cellH 455 (tight).
+Selection: Candidate A.
+
+Implementation (RUN-0038): channel X 20 -> 40 um, MACRO_PITCH_X 703.1 -> 723.1,
+DIE_W 7300 -> 7431. Floorplan + placement + global route (5 iterations)
+completed. Pre-repair placed DB: 44,740 instances, WNS -216.98 / TNS -612,072.69
+(pre-repair, pre-CTS), design area 23,086,526 um2, placement legal.
+
+Global route result (5 iterations, pre-repair placed DB):
+  Total residual 989,354 (vs Phase 7 baseline 1,057,399, -6.4 %)
+  met1 461,492 (vs 122,962)  met2 262,748 (vs 627,654, -58 %)
+  met3  51,734 (vs  21,453)  met4 160,573 (vs 269,848, -40 %)
+  met5  52,807 (vs  15,482)  wirelength 23,096,411 um (pre-repair)
+  Usage 18.48 %; routed nets 49,680; vias 627,552; GRT-0116 (congestion).
+
+Mixed result. Comparison confounded by instance count (pre-repair 44,740 vs
+post-repair ~200,000) and iteration count (5 vs 10). No DRC/LVS/IR/signoff claim.
+
+Highest verified physical stage for RUN-0038: pre-repair global route, FAIL,
+989,354 residual (5 iterations). Post-CTS checkpoint remains RUN-0036 rep2.
+
+Evidence: research/runs/RUN-0038-phase9-2026-12-01/. Report: reports/PHASE9_MACRO_FLOORPLAN_EXPLORATION_2026-12-01.md.
+
 ## Verification Results (MEASURED)
 
 ### RTL Lint — Verilator 5.053 — 0 ERRORS
