@@ -1,7 +1,7 @@
 # Agent handoff — Home-Automation-SoC
 
-**Last updated:** 2026-11-30 02:10 IST (2026-11-29T20:40Z)
-**Handoff owner:** `Agent: Buffy (model: Nemotron 3.5 Lightning)` — session `S-2026-11-20-23`
+**Last updated:** 2026-12-02 10:58 IST (2026-12-02T05:28Z)
+**Handoff owner:** `Agent: Buffy (model: Nemotron 3.5 Lightning)` — session `S-2026-11-20-23` (last docs update: `Agent: opencode (model: iceman-free)`, 2026-12-02)
 **Read this file first, then:** `research/coordination/WORK_LOG.md` (last entry),
 `research/coordination/REVIEW_LOG.md` (open items), `research/findings.csv`.
 
@@ -12,7 +12,19 @@ history; this file is the one document rewritten at session boundaries.
 ---
 
 ## STATUS (current)
-### Current override — 2026-11-30 (RUN-0033: Phase 5C bottleneck recovery)
+### Current override — 2026-12-02 (docs: 3D chip viewer published)
+
+**Trust these fields first for this docs update.** Research/ASIC status below is unchanged.
+
+| Field | Value |
+|---|---|
+| Artifact | `docs/figures/chip-3d-viewer/index.html` (standalone WebGL viewer, copied from `C:\Users\91846\.gemini\antigravity\brain\088355f3-1604-4a83-a2b6-eb88fdad7cd5\has_soc_3d_chip_viewer.html`) |
+| Standalone fixes | Tailwind CDN replaced with `https://cdn.tailwindcss.com`; default `:root` dark-theme variables added for GitHub Pages outside Antigravity |
+| README link | Added under top badges: `https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/` |
+| GitHub Pages | Requires one-time repo Settings > Pages enablement: Source `Deploy from a branch`, Branch `main`, `/ (root)` |
+| Scope | Docs/publish only; no RTL/PDK/flow/research artifacts changed |
+
+### Previous override — 2026-11-30 (RUN-0033: Phase 5C bottleneck recovery)
 
 **Trust these fields first.** Report:
 `reports/PHYSICAL_BOTTLENECK_RECOVERY_2026-11-30.md`; run:

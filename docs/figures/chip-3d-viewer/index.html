@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home-Automation-SoC — 3D Chip, Real Instances, CTS, PDN & Signal Networks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --foreground: #f8fafc;
+      --card: #1e293b;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-foreground: #0f172a;
+      --muted-foreground: #94a3b8;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+    .chip-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col h-screen">
+  <!-- Top CAD Toolbar -->
+  <header class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-[var(--border)] bg-[var(--card)] shrink-0 z-20">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></div>
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <h1 class="text-sm font-semibold tracking-tight truncate">Home-Automation-SoC (has_soc)</h1>
+        <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono">sky130A · 5 Metals</span>
+        <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono">50 MHz (20 ns)</span>
+        <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)]/60 bg-[var(--warning)]/10 font-mono">Projected Completed Chip</span>
+      </div>
+    </div>
+
+    <!-- Dedicated Network / Instance / Pin Zoom Switcher -->
+    <div class="flex items-center gap-1 flex-wrap text-xs bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+      <button data-net="all" class="net-btn px-2 py-1 rounded font-medium transition-colors">Full Chip</button>
+      <button data-net="inst" class="net-btn px-2 py-1 rounded font-medium transition-colors">Instances (151k)</button>
+      <button data-net="macropin" class="net-btn px-2 py-1 rounded font-medium transition-colors">Macro Pin Zoom</button>
+      <button data-net="cts" class="net-btn px-2 py-1 rounded font-medium transition-colors">Clock (CTS)</button>
+      <button data-net="pdn" class="net-btn px-2 py-1 rounded font-medium transition-colors">Power (PDN)</button>
+      <button data-net="sig" class="net-btn px-2 py-1 rounded font-medium transition-colors">Signals (met1–5)</button>
+    </div>
+
+    <!-- Camera Presets -->
+    <div class="flex items-center gap-1.5 flex-wrap text-xs">
+      <button data-preset="cutaway" class="preset-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">Cutaway</button>
+      <button data-preset="exploded" class="preset-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">Exploded</button>
+      <button data-preset="top" class="preset-btn px-2 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)]">Top View</button>
+      <button id="toggleSidebarBtn" class="lg:hidden px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] font-medium">Panel</button>
+    </div>
+  </header>
+
+  <!-- Live Specs Strip -->
+  <div class="flex items-center gap-2 px-3 py-1.5 border-b border-[var(--border)] bg-[var(--background)] text-xs overflow-x-auto whitespace-nowrap shrink-0 z-10">
+    <div class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"><span class="text-[var(--muted-foreground)]">Metals:</span> <strong>5</strong> (met1–met5 + li1)</div>
+    <div class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"><span class="text-[var(--muted-foreground)]">Macros:</span> <strong>80</strong> (64 SRAM + 16 TCM)</div>
+    <div class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"><span class="text-[var(--muted-foreground)]">Total Insts:</span> <strong>150,875</strong> (150,795 std cells + 80 macros)</div>
+    <div class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"><span class="text-[var(--muted-foreground)]">Cell Split:</span> <strong>35.2k</strong> logic · <strong>3.5k</strong> flops · <strong>104k</strong> buf · <strong>8.1k</strong> clkbuf</div>
+    <div class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"><span class="text-[var(--muted-foreground)]">CTS:</span> <strong>met3–met5</strong> (4 roots · 17 lvl)</div>
+    <div class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono"><span class="text-[var(--muted-foreground)]">PDN:</span> <strong>met5+met4+met1</strong> (2,440 via4)</div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex min-h-0 relative">
+    <!-- 3D WebGL Viewport -->
+    <div class="flex-1 relative min-w-0 min-h-0 overflow-hidden">
+      <canvas id="glCanvas"></canvas>
+
+      <!-- Active Mode Legend Banner -->
+      <div id="netBanner" class="absolute top-3 left-3 max-w-lg bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 shadow-md text-xs z-20 pointer-events-none">
+        <div class="flex items-center gap-2">
+          <span id="netDot" class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></span>
+          <span id="netTitle" class="font-semibold">Full Projected Chip — Real OpenROAD Layout + QFN-64</span>
+        </div>
+        <div id="netSub" class="text-[var(--muted-foreground)] mt-0.5 leading-snug">
+          Rendering 3,520 sampled real OpenROAD cell coordinates (representing 150,795 standard cells across upper logic, 20 µm macro channels, and bottom margin) + 80 SRAM/TCM macros + 5 metal layers + QFN-64 package.
+        </div>
+      </div>
+
+      <!-- Projected 3D Labels Overlay -->
+      <div id="labelsLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+      <!-- Floating HUD: Exploded Slider, Channel Spacing & Cell Filters -->
+      <div class="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-96 bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] rounded-lg p-2.5 shadow-lg space-y-2 text-xs z-20">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-medium text-[var(--foreground)]">Z-Explode</span>
+              <span id="explodeVal" class="font-mono tabular-nums text-[var(--muted-foreground)]">0%</span>
+            </div>
+            <input id="explodeSlider" type="range" min="0" max="100" value="0" class="w-full accent-[var(--primary)] cursor-pointer" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-medium text-[var(--foreground)]">Macro Channel</span>
+              <span id="channelVal" class="font-mono tabular-nums text-[var(--muted-foreground)]">20 µm</span>
+            </div>
+            <input id="channelSlider" type="range" min="20" max="60" step="2" value="20" class="w-full accent-[#ec4899] cursor-pointer" />
+          </div>
+        </div>
+        <div id="channelReadout" class="font-mono text-[11px] text-[var(--muted-foreground)] flex items-center justify-between gap-2 bg-[var(--background)] px-2 py-1 rounded border border-[var(--border)]">
+          <span>Pitch: 703.1×436.5 µm</span>
+          <span>Cov: 92.7%</span>
+          <span>~43 m2 / 21 m4 trk</span>
+        </div>
+        <!-- Std-cell instance class toggles -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1 border-t border-[var(--border)]">
+          <label class="flex items-center gap-1 cursor-pointer"><input id="chkLogic" type="checkbox" checked class="accent-[#3b82f6]" /><span class="w-2 h-2 rounded-sm bg-[#3b82f6]"></span><span>Logic</span></label>
+          <label class="flex items-center gap-1 cursor-pointer"><input id="chkFlop" type="checkbox" checked class="accent-[#a855f7]" /><span class="w-2 h-2 rounded-sm bg-[#a855f7]"></span><span>Flops</span></label>
+          <label class="flex items-center gap-1 cursor-pointer"><input id="chkBuf" type="checkbox" checked class="accent-[#f97316]" /><span class="w-2 h-2 rounded-sm bg-[#f97316]"></span><span>Bufs</span></label>
+          <label class="flex items-center gap-1 cursor-pointer"><input id="chkClkbuf" type="checkbox" checked class="accent-[#22d3ee]" /><span class="w-2 h-2 rounded-sm bg-[#22d3ee]"></span><span>ClkBuf</span></label>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]">
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="labelsToggle" type="checkbox" checked class="accent-[var(--primary)]" />
+            <span class="text-[var(--muted-foreground)]">Labels</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="autoOrbit" type="checkbox" class="accent-[var(--primary)]" />
+            <span class="text-[var(--muted-foreground)]">Orbit</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="congestionToggle" type="checkbox" class="accent-[var(--warning)]" />
+            <span class="text-[var(--muted-foreground)]">GRT Hotspot</span>
+          </label>
+          <button id="resetCamBtn" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[var(--primary)]">Reset</button>
+        </div>
+      </div>
+
+      <!-- Floating Hover Tooltip -->
+      <div id="hoverTip" class="hidden absolute pointer-events-none px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)]/95 shadow-md text-xs z-30 max-w-xs">
+        <div id="hoverTitle" class="font-semibold font-mono"></div>
+        <div id="hoverSub" class="text-[var(--muted-foreground)]"></div>
+      </div>
+
+      <!-- Bottom-Right Controls Hint -->
+      <div class="hidden xl:block absolute bottom-3 right-3 text-xs px-2.5 py-1.5 rounded bg-[var(--card)]/85 backdrop-blur border border-[var(--border)] text-[var(--muted-foreground)] pointer-events-none z-20">
+        Left-Drag: Orbit · Right-Drag / Shift: Pan · Scroll: Zoom · Click: Inspect
+      </div>
+    </div>
+
+    <!-- Right CAD Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-80 xl:w-[27rem] border-l border-[var(--border)] bg-[var(--card)] shrink-0 min-h-0 z-30 absolute lg:static right-0 top-0 bottom-0 shadow-xl lg:shadow-none">
+      <!-- Sidebar Tabs -->
+      <div class="p-2 border-b border-[var(--border)] flex items-center justify-between gap-1 shrink-0 overflow-x-auto whitespace-nowrap">
+        <div class="flex items-center gap-1 text-xs">
+          <button data-tab="networks" class="tab-btn px-2 py-1 rounded font-medium border border-[var(--primary)] bg-[var(--primary)]/10">Networks &amp; Cells</button>
+          <button data-tab="specs" class="tab-btn px-2 py-1 rounded font-medium border border-[var(--border)]">Specs</button>
+          <button data-tab="layers" class="tab-btn px-2 py-1 rounded font-medium border border-[var(--border)]">Layers</button>
+          <button data-tab="blocks" class="tab-btn px-2 py-1 rounded font-medium border border-[var(--border)]">Blocks &amp; Pins</button>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden text-xs px-2 py-1 rounded border border-[var(--border)]">Close</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto thin-scroll p-3 space-y-3 text-xs">
+        <!-- Clicked Selection Inspector -->
+        <section class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-[var(--foreground)] truncate" id="selName">has_soc — Projected Finished Chip</span>
+            <span id="selBadge" class="px-1.5 py-0.5 rounded text-xs font-mono border border-[var(--border)] shrink-0">150,875 Insts</span>
+          </div>
+          <p id="selDesc" class="text-[var(--muted-foreground)] leading-relaxed">
+            This model estimates the completed QFN-64 chip grounded directly in RUN-0036/0037 OpenROAD coordinates (80 macros + 150,795 placed standard cells).
+          </p>
+          <div id="selMeta" class="grid grid-cols-2 gap-x-2 gap-y-1 pt-1.5 border-t border-[var(--border)] font-mono text-xs">
+            <div class="text-[var(--muted-foreground)]">Upper Band Cells</div><div>92,660 (y &gt; 3.57 mm)</div>
+            <div class="text-[var(--muted-foreground)]">Channel Cells</div><div>47,307 (in 20 µm gaps)</div>
+            <div class="text-[var(--muted-foreground)]">Bottom Strip</div><div>10,828 (y &lt; 0.10 mm)</div>
+            <div class="text-[var(--muted-foreground)]">Metals</div><div>5 (met1–met5 + li1)</div>
+          </div>
+          <div class="pt-1.5 flex items-center gap-2">
+            <button id="zoomMacroPinsBtn" class="w-full px-2.5 py-1 rounded border border-[#ec4899] text-[#ec4899] hover:bg-[#ec4899]/10 font-medium text-xs">Zoom Macro Pin Detail (bank[0] / Selected)</button>
+          </div>
+        </section>
+
+        <!-- TAB 1: NETWORKS & INSTANCE DISTRIBUTION -->
+        <div id="tab-networks" class="tab-pane space-y-3">
+          <!-- Standard-Cell Instance Breakdown -->
+          <section class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">Standard-Cell Instances (150,795 Real)</span>
+              <button onclick="window._setNet('inst')" class="px-2 py-0.5 rounded border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)]/10">Isolate 3D</button>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-snug">
+              3,520 real cell coordinates sampled directly from <span class="font-mono">RUN-0036 postrep_legal.def</span> show where the 150,795 instances actually sit: <strong>92,660</strong> in the upper logic band, <strong>47,307</strong> in the 20 µm macro channels, and <strong>10,828</strong> below row 0.
+            </p>
+            <div class="grid grid-cols-2 gap-x-2 gap-y-1 font-mono text-xs">
+              <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-[#f97316]"></span><span>Resizer buf_*</span></div><div>104,035 (69.0%)</div>
+              <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-[#3b82f6]"></span><span>Logic (nand/nor/mux)</span></div><div>35,193 (23.3%)</div>
+              <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-[#22d3ee]"></span><span>CTS clkbuf_*</span></div><div>8,053 (5.3%)</div>
+              <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-[#a855f7]"></span><span>Flip-Flops dfxtp</span></div><div>3,514 (2.3%)</div>
+            </div>
+          </section>
+
+          <!-- CTS Structure Card -->
+          <section class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">Clock Tree Structure (CTS — met3–met5)</span>
+              <button onclick="window._setNet('cts')" class="px-2 py-0.5 rounded border border-[#22d3ee] text-[#22d3ee] hover:bg-[#22d3ee]/10">Isolate 3D</button>
+            </div>
+            <svg viewBox="0 0 340 155" class="w-full rounded border border-[var(--border)] bg-[var(--card)]">
+              <g font-family="monospace" font-size="12" fill="var(--foreground)">
+                <rect x="85" y="8" width="170" height="22" rx="4" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+                <text x="170" y="23" text-anchor="middle">sys_clk (50 MHz · 20 ns)</text>
+                <line x1="170" y1="30" x2="170" y2="40" stroke="#22d3ee" stroke-width="1.5"/>
+                <line x1="45" y1="40" x2="295" y2="40" stroke="#22d3ee" stroke-width="1.5"/>
+                <line x1="45" y1="40" x2="45" y2="50" stroke="#22d3ee" stroke-width="1.5"/>
+                <line x1="128" y1="40" x2="128" y2="50" stroke="#22d3ee" stroke-width="1.5"/>
+                <line x1="212" y1="40" x2="212" y2="50" stroke="#22d3ee" stroke-width="1.5"/>
+                <line x1="295" y1="40" x2="295" y2="50" stroke="#22d3ee" stroke-width="1.5"/>
+                <rect x="12" y="50" width="66" height="20" rx="3" fill="none" stroke="#38bdf8"/>
+                <text x="45" y="64" text-anchor="middle">clk</text>
+                <rect x="92" y="50" width="72" height="20" rx="3" fill="none" stroke="#38bdf8"/>
+                <text x="128" y="64" text-anchor="middle">clk_regs</text>
+                <rect x="175" y="50" width="74" height="20" rx="3" fill="none" stroke="#38bdf8"/>
+                <text x="212" y="64" text-anchor="middle">apb.clk</text>
+                <rect x="256" y="50" width="76" height="20" rx="3" fill="none" stroke="#38bdf8"/>
+                <text x="294" y="64" text-anchor="middle">apb.regs</text>
+                <line x1="170" y1="70" x2="170" y2="82" stroke="#22d3ee" stroke-width="1.5"/>
+                <rect x="24" y="82" width="292" height="24" rx="4" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+                <text x="170" y="98" text-anchor="middle">17-Lvl TritonCTS: clkbuf_2/4/8 (+1,16)</text>
+                <line x1="90" y1="106" x2="90" y2="118" stroke="#22d3ee" stroke-width="1.5"/>
+                <line x1="250" y1="106" x2="250" y2="118" stroke="#22d3ee" stroke-width="1.5"/>
+                <rect x="12" y="118" width="150" height="24" rx="4" fill="none" stroke="#a855f7"/>
+                <text x="87" y="134" text-anchor="middle">3,514 Flop CLK Pins</text>
+                <rect x="178" y="118" width="150" height="24" rx="4" fill="none" stroke="#ec4899"/>
+                <text x="253" y="134" text-anchor="middle">160 Macro clk0/clk1</text>
+              </g>
+            </svg>
+          </section>
+
+          <!-- PDN & Signal Summary -->
+          <section class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[var(--foreground)]">Power (PDN) &amp; Signal Routing</span>
+              <div class="flex gap-1">
+                <button onclick="window._setNet('pdn')" class="px-2 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] hover:bg-[var(--warning)]/10">PDN</button>
+                <button onclick="window._setNet('sig')" class="px-2 py-0.5 rounded border border-[var(--success)] text-[var(--success)] hover:bg-[var(--success)]/10">Signals</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-x-2 gap-y-1 font-mono text-xs">
+              <div class="text-[var(--muted-foreground)]">Power Metals</div><div>met5 (H) · met4 (V) · met1</div>
+              <div class="text-[var(--muted-foreground)]">Macro PG Vias</div><div>2,440 M4M5_PR (0 shorts)</div>
+              <div class="text-[var(--muted-foreground)]">Signal Metals</div><div>met1 – met5 (+ li1)</div>
+              <div class="text-[var(--muted-foreground)]">Routed Nets</div><div>155,535 (GRT-0116 open)</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: SPECS & STATUS -->
+        <div id="tab-specs" class="tab-pane hidden space-y-3">
+          <section class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">Measured Now vs. Projected Final Chip</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4 leading-snug">
+              <li><strong class="text-[var(--foreground)]">Measured (OpenROAD RUN-0036/37):</strong> 7,300×5,000 µm die, 80 real 2 KiB SRAM/TCM macros, 150,795 legal placed std cells, 4-root/17-lvl CTS, met5/met4 PDN with 2,440 via4 (0 shorts), pre-route WNS −15.13 ns, GRT-0116 congestion on met2/met4.</li>
+              <li><strong class="text-[var(--foreground)]">Projected Completion:</strong> Source-rooted bus repeaters &amp; congestion fix closing 50 MHz (20 ns) timing, clean detailed routing, perimeter I/O pad ring (56 signal + 8 PG), 64 gold bond wires, and 10×10 mm QFN-64 package.</li>
+            </ul>
+          </section>
+
+          <section class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">Design &amp; Instance Numbers</div>
+            <div class="grid grid-cols-2 gap-x-2 gap-y-1 font-mono">
+              <div class="text-[var(--muted-foreground)]">Process Node</div><div>SkyWater 130nm (sky130A)</div>
+              <div class="text-[var(--muted-foreground)]">Clock / Period</div><div>50 MHz / 20.0 ns</div>
+              <div class="text-[var(--muted-foreground)]">Tech LEF Layers</div><div>13 (5 routing metals + li1)</div>
+              <div class="text-[var(--muted-foreground)]">Hard Macros</div><div>80 (64 SRAM + 16 TCM)</div>
+              <div class="text-[var(--muted-foreground)]">Base Cells (p1)</div><div>44,740 (44,660 std + 80)</div>
+              <div class="text-[var(--muted-foreground)]">Legal CTS (R-33)</div><div>124,184 (129,178 nets)</div>
+              <div class="text-[var(--muted-foreground)]">Repaired (R-36)</div><div>150,875 (155,535 nets)</div>
+              <div class="text-[var(--muted-foreground)]">Total Silicon Area</div><div>24.31 M µm² / 36.5 mm² die</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: LAYERS -->
+        <div id="tab-layers" class="tab-pane hidden space-y-3">
+          <section class="space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">QFN-64 Mold Encapsulation (Projected)</div>
+            <div class="grid grid-cols-4 gap-1">
+              <button data-pkg="cutaway" class="pkg-btn px-1.5 py-1 rounded border border-[var(--border)]">Cutaway</button>
+              <button data-pkg="glass" class="pkg-btn px-1.5 py-1 rounded border border-[var(--border)]">Ghost</button>
+              <button data-pkg="solid" class="pkg-btn px-1.5 py-1 rounded border border-[var(--border)]">Sealed</button>
+              <button data-pkg="off" class="pkg-btn px-1.5 py-1 rounded border border-[var(--border)]">Off</button>
+            </div>
+          </section>
+          <section class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[var(--foreground)]">Physical Layers (Top → Bottom)</span>
+              <button id="showAllLayers" class="text-[var(--link)] hover:underline">All On</button>
+            </div>
+            <div id="layerList" class="space-y-1"></div>
+          </section>
+        </div>
+
+        <!-- TAB 4: BLOCKS & PINS -->
+        <div id="tab-blocks" class="tab-pane hidden space-y-3">
+          <section class="space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">Subsystems, CTS Hubs &amp; Macros</div>
+            <div id="subsystemList" class="space-y-1"></div>
+          </section>
+          <section class="space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">Projected QFN-64 Pinout (64 Leads)</div>
+            <div id="pinList" class="grid grid-cols-2 gap-1 font-mono text-xs"></div>
+          </section>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. REAL SAMPLED OPENROAD STANDARD-CELL INSTANCES (RUN-0036 postrep_legal.def)
+      //    Format: [x_100nm, y_100nm, kind] where:
+      //      kind 0 = Combinational Logic (35,193 real cells)
+      //      kind 1 = Resizer Buffers/Repeaters buf_* (104,035 real cells)
+      //      kind 2 = Flip-Flops dfxtp_* (3,514 real cells)
+      //      kind 3 = CTS Clock Buffers clkbuf_* (8,053 real cells)
+      // =========================================================================
+      const CELL_DATA = [[47030,49368,0],[41441,38352,0],[40963,39794,0],[37145,40718,0],[41092,37808,0],[47863,42106,0],[49496,41480,0],[44123,39549,0],[41262,39766,0],[46230,41779,0],[45563,42622,0],[34068,42949,0],[37246,44499,0],[34141,40446,0],[33907,41371,0],[47030,41670,0],[48456,42405,0],[45315,39440,0],[47214,41725,0],[48751,39712,0],[48079,44146,0],[35829,40555,0],[33658,41997,0],[33184,40555,0],[33888,40827,0],[36211,39250,0],[37711,40963,0],[40535,47301,0],[34868,45043,0],[35558,46240,0],[35245,46213,0],[35365,47056,0],[34969,47192,0],[48134,45043,0],[39187,38842,0],[37260,40229,0],[38060,43629,0],[34808,40147,0],[35199,42160,0],[35107,43166,0],[46745,45886,0],[32522,46784,0],[26220,43030,0],[32053,47002,0],[33488,44282,0],[26565,45778,0],[32292,43221,0],[33276,42541,0],[31984,41262,0],[32269,40854,0],[29592,40963,0],[42348,46213,0],[29518,42378,0],[25236,43330,0],[27986,46240,0],[39638,42894,0],[40420,41589,0],[33598,43493,0],[25466,43738,0],[28906,47355,0],[32499,46077,0],[26547,43765,0],[46994,44472,0],[36372,45696,0],[43783,41616,0],[37232,49667,2],[38162,49504,0],[41050,41317,3],[37035,39902,0],[36662,49640,3],[47431,44853,0],[41529,39957,2],[40609,41072,2],[46235,45669,0],[40540,40990,3],[46391,45234,3],[42757,41942,0],[45052,40963,3],[43889,42160,0],[42398,40038,2],[42039,40528,3],[41538,41725,3],[41717,40773,2],[37964,43765,3],[38456,43384,0],[38815,42214,0],[38014,41344,0],[38865,40011,0],[37683,40555,2],[37771,39603,3],[37729,40637,0],[38019,41398,3],[37950,43466,0],[42325,39440,3],[40797,39603,3],[42016,39440,0],[44500,734,0],[31386,5222,0],[48958,9629,0],[26965,707,3],[21914,17680,0],[57178,3563,0],[28713,9629,0],[29031,18360,0],[40609,38978,3],[28934,789,0],[21404,18306,3],[31229,762,0],[21790,18360,3],[26758,9629,0],[42426,9574,0],[29081,8323,0],[34146,626,0],[38944,13981,0],[42679,653,3],[35797,517,0],[49735,14008,3],[29012,6555,2],[22016,5277,3],[36000,5712,2],[21988,16864,3],[27048,18387,0],[22710,13981,3],[43102,9656,0],[36101,3237,3],[54919,843,3],[36013,9574,0],[35770,9656,0],[34031,14008,0],[35995,1224,3],[21914,8758,3],[35530,9574,0],[43093,11261,0],[57146,9602,3],[35935,517,0],[30995,626,0],[30250,544,0],[28589,571,0],[43107,9520,0],[28952,12267,0],[29026,12158,0],[21993,7154,0],[36446,38950,3],[36082,14362,0],[33115,39984,3],[43806,41371,3],[44119,41290,3],[45264,41725,3],[45747,41208,2],[43930,40909,2],[40940,38624,3],[42587,38026,0],[43019,38542,2],[42587,38896,3],[41878,37754,3],[43539,38461,3],[43130,38542,3],[44565,41453,2],[44441,40827,0],[45255,41317,2],[44454,41480,3],[45600,41290,3],[44441,40800,2],[45600,41970,0],[43668,38406,2],[41400,37781,3],[42398,37618,0],[43166,37726,2],[42164,38542,3],[41855,38379,2],[42426,37509,3],[43231,38162,0],[40172,38896,2],[39330,38624,3],[38934,38597,3],[39822,39630,2],[38373,36339,0],[41179,36394,3],[39160,38869,2],[39726,36285,0],[44519,36203,3],[40977,35958,0],[46773,36312,0],[47003,36067,0],[41276,36094,0],[46451,36176,3],[44454,36258,0],[38921,38624,3],[46777,36230,3],[45729,36149,3],[46271,36149,0],[41303,39467,2],[41897,39766,3],[41630,39712,3],[41244,39304,0],[41717,39277,2],[43668,41072,2],[43369,42350,3],[44114,42296,2],[44799,42187,2],[43525,40718,3],[43958,42405,3],[43861,41806,0],[43429,40718,2],[47946,42214,3],[49243,42051,3],[47794,42160,3],[47670,42541,2],[49340,42378,3],[49404,42106,0],[47288,42405,3],[47339,42350,3],[46754,42296,3],[46253,42106,3],[49873,41997,3],[47113,42051,2],[47891,45424,3],[47854,45478,3],[47385,42024,3],[49413,41262,2],[49629,43003,3],[49432,42949,3],[49174,41480,0],[49468,42242,3],[48429,45043,0],[47532,41915,3],[42417,40283,2],[41980,42214,3],[45968,41126,0],[43263,42704,0],[42412,41616,0],[42688,41290,2],[42311,41562,2],[42927,41371,3],[43893,42378,3],[44758,42133,3],[43056,42106,0],[43944,40773,3],[44247,40582,2],[43907,40827,0],[44178,43194,0],[45080,42296,3],[46423,42432,0],[47357,40990,0],[48199,41562,0],[43088,39576,3],[45853,42350,0],[43272,40147,3],[48539,42214,0],[46175,40038,3],[40577,40610,0],[41280,40419,3],[42417,39522,3],[40972,41317,3],[41777,41643,3],[41740,40338,0],[40218,39603,3],[38244,39413,0],[38672,39386,0],[41202,41779,0],[38336,36067,0],[40199,39739,3],[40572,40392,3],[40213,39739,0],[41046,42622,3],[41124,41670,2],[40972,42323,3],[40600,39794,2],[41644,42323,3],[42315,39685,3],[42292,40011,0],[45908,45397,2],[46092,43302,3],[45765,42106,3],[46115,41643,2],[47214,45370,3],[47178,45370,3],[42159,40854,0],[42154,41072,2],[41382,41371,3],[42582,42378,3],[42173,40664,3],[42711,42323,2],[41221,41480,3],[41041,41426,2],[42849,40637,3],[46911,45043,2],[46616,45206,3],[46345,47600,2],[46051,43765,3],[46032,43683,2],[46566,43547,3],[46092,44635,2],[46276,41888,3],[45862,44690,3],[35765,39685,3],[35747,39386,2],[35310,39848,2],[35411,40256,3],[35540,40474,3],[35323,39957,0],[44887,42514,3],[45687,42486,3],[45246,42731,3],[45259,42541,2],[36699,41235,0],[34219,42758,0],[34555,43139,0],[35287,42758,0],[34505,41317,0],[42449,42677,2],[35461,41126,3],[30613,44227,0],[41796,40800,2],[34781,41181,0],[34298,42432,0],[34725,40174,0],[34914,43166,0],[35231,41616,2],[33203,41371,3],[35015,40120,2],[34408,41398,3],[34206,42541,0],[34675,41725,0],[35282,40474,3],[34781,40854,0],[42081,41616,3],[42311,42486,3],[33401,42296,3],[40646,42269,0],[37016,44146,0],[35972,40038,0],[43958,43602,2],[44151,42976,3],[44197,43629,3],[43327,42949,2],[48056,42486,2],[48056,42758,3],[47661,43493,2],[47049,43384,0],[46745,43438,3],[47385,42595,3],[45724,44608,3],[45540,43357,2],[44721,43710,3],[45747,44146,0],[44293,43030,2],[45246,44472,3],[48962,42541,2],[48820,42894,3],[47992,43357,3],[43645,43302,2],[44459,42867,0],[45839,44363,3],[45581,44282,2],[45770,43384,0],[43599,43302,3],[44942,43275,3],[46460,41262,3],[46649,41208,2],[45986,41317,0],[47021,40909,3],[46630,41453,2],[47587,41126,3],[48604,41534,0],[46667,41371,3],[46938,41779,3],[44726,39413,3],[46120,39848,0],[44500,39549,2],[44339,39522,3],[48346,42214,2],[48502,42813,3],[46754,43574,3],[48443,42378,3],[43281,40474,2],[42969,40446,2],[43594,40446,3],[45825,40501,3],[41455,40256,0],[42941,40501,3],[42762,41099,3],[45407,40746,3],[43166,39114,0],[44114,40202,2],[45195,40610,2],[44151,39386,2],[43852,39059,0],[43208,39957,2],[45434,40419,0],[45108,39603,3],[43258,39250,0],[45361,40419,2],[43162,39766,2],[43429,39549,0],[44307,40038,3],[46713,43221,2],[47707,42622,3],[47688,43112,3],[48691,42976,2],[46842,40963,3],[48065,41507,3],[48309,41779,2],[47900,41534,3],[47007,41072,0],[47389,40990,2],[48171,41616,3],[47426,41643,0],[47596,43602,0],[47615,42432,3],[46759,39195,2],[46810,39032,0],[46971,38706,3],[47711,38896,0],[47661,39413,0],[47955,38787,3],[48351,39304,0],[48061,38733,0],[47868,38570,3],[48663,39576,3],[47858,39685,0],[48203,38896,3],[48433,39902,0],[48249,39658,3],[48102,40120,3],[48093,40474,0],[48185,40446,0],[47891,40555,3],[47357,39630,0],[47178,40501,3],[46842,40147,3],[47035,40229,3],[46322,39685,3],[46474,39331,2],[46189,39467,0],[46685,39114,3],[47467,44635,3],[47329,44118,3],[47716,44445,3],[48360,44309,3],[47513,44363,3],[47182,44662,2],[46731,44336,3],[46888,43928,3],[39063,39766,0],[39344,39168,2],[40439,39522,3],[38663,39304,0],[39247,39222,3],[41119,41235,0],[33511,47899,2],[47532,45288,3],[46037,45370,2],[46152,44907,3],[46055,43819,2],[46051,44989,0],[46267,44880,3],[43889,36992,0],[43870,36802,3],[45071,36693,3],[22319,38162,3],[32384,39032,0],[38212,38162,3],[32600,39712,3],[32738,39739,0],[32881,39766,0],[33065,37346,3],[30337,38434,3],[29698,38053,3],[35448,41426,3],[33828,38488,3],[34417,38134,0],[39698,38434,3],[32977,37427,3],[33483,39168,3],[25562,38162,3],[36855,40174,0],[33948,39331,3],[38148,38624,3],[32103,38379,3],[39192,38107,0],[40659,37998,3],[44588,37318,3],[47799,37155,0],[33801,37754,3],[32899,36938,0],[43778,36747,3],[28722,38243,3],[35034,38896,0],[44128,37019,3],[44795,37754,3],[33364,38325,0],[28768,37862,0],[35199,37019,0],[29127,37944,0],[33442,37182,0],[43415,36720,0],[39744,38243,0],[43001,36747,0],[45324,36747,0],[29859,38515,0],[32007,38189,0],[32113,40419,3],[33235,38270,0],[28925,37590,0],[30659,37264,0],[32389,41643,0],[36993,38570,2],[42164,36774,0],[42417,37128,0],[31708,41507,0],[33161,37944,0],[34730,38461,0],[24546,38869,0],[45259,37944,0],[35659,38352,0],[27315,37019,0],[42205,38298,0],[30273,38270,0],[44224,37074,0],[39850,38624,0],[33534,37454,0],[30976,42514,3],[32136,42840,3],[31505,42840,0],[37113,41698,3],[35517,41208,0],[33056,40446,3],[35862,40718,0],[35742,43629,0],[36064,40338,0],[35498,43901,0],[35365,43520,0],[35875,42242,0],[36740,42976,0],[36239,42432,0],[36156,43710,3],[36027,43275,0],[36216,42106,0],[38654,40310,3],[38617,40637,3],[38792,41698,2],[38884,43874,0],[38304,43384,2],[38327,43357,3],[38893,42622,2],[38106,39467,2],[38424,44146,3],[38948,40882,3],[38106,42894,2],[38134,43819,3],[37439,41371,3],[37370,41126,3],[37886,39467,2],[37706,43874,3],[37683,41208,3],[37600,42133,3],[38428,41997,0],[38350,42622,2],[38488,40882,2],[38392,40691,0],[38520,42568,3],[38415,42242,3],[38714,39957,3],[38484,41072,2],[38212,40936,2],[38580,41126,0],[38387,42786,3],[38286,42595,3],[38313,42405,3],[37840,39630,3],[38295,41942,3],[38773,40093,2],[38824,40066,0],[38608,42378,3],[38865,42214,3],[34509,46104,2],[33957,46376,3],[34827,45125,3],[35052,44091,3],[35093,43656,3],[33870,43411,3],[36809,47246,3],[40397,47219,3],[34454,46458,2],[35572,44880,0],[35714,44744,2],[34026,46675,0],[35379,44526,2],[35112,46104,0],[34854,43438,0],[35425,46757,3],[38327,47274,3],[36197,44771,0],[33897,43194,2],[35673,47192,2],[39252,47464,2],[36335,44690,2],[34463,45451,0],[34431,43928,0],[34569,45342,0],[34753,45968,0],[34523,45614,0],[33810,45478,3],[35323,46730,3],[34537,46784,0],[35705,45098,0],[26547,44690,0],[27444,44254,0],[29224,44037,0],[33557,45125,0],[34054,46974,2],[33033,44254,0],[34785,46512,2],[34942,45533,3],[35176,44173,3],[26022,45560,0],[26133,45070,0],[34229,45478,0],[27940,43547,0],[35342,44010,2],[28437,44662,0],[29008,43221,0],[33263,44962,0],[35227,45370,0],[35107,43901,3],[35047,43738,0],[33851,44064,0],[30871,43738,0],[36920,42840,2],[36708,39576,3],[37025,40120,2],[36864,42541,3],[36828,42350,3],[37030,39603,3],[37071,41126,0],[44137,38950,2],[41805,40147,2],[41943,41915,3],[42141,39930,3],[42716,39984,2],[41800,41371,3],[42821,39222,3],[44192,39168,0],[47509,49286,2],[47086,49150,2],[47532,49205,0],[47136,49586,2],[46506,49341,2],[46552,49314,0],[38474,49450,0],[38801,49803,3],[38074,49586,2],[38300,49776,2],[38562,49558,0],[36975,49803,3],[42578,41507,2],[43507,40990,3],[42564,41670,3],[42904,42568,3],[43116,41861,3],[43718,42133,2],[43567,40936,3],[43916,42160,3],[44408,44989,0],[31860,45941,2],[45655,47110,0],[28939,45859,2],[45384,46512,0],[44546,47165,0],[45236,47682,0],[44933,47654,0],[45434,46838,0],[31584,44363,2],[44882,48035,0],[28028,42813,2],[45623,48389,0],[45494,48715,0],[44905,48062,0],[45499,47464,0],[44901,49395,0],[44671,47872,0],[27618,46267,2],[44321,48960,0],[28230,46294,2],[43176,47464,0],[43746,48960,0],[43015,48606,3],[43051,48960,0],[27301,46784,2],[43709,48770,0],[28584,46784,2],[43226,47872,0],[33129,46621,2],[42803,48253,0],[43189,47818,0],[42283,48198,0],[41773,49341,0],[42085,37971,2],[41598,48987,0],[32287,46947,2],[40977,48797,0],[29472,46077,2],[41777,47682,0],[40066,49096,0],[41018,48579,0],[41046,48144,0],[27508,43738,2],[39767,48851,0],[31887,46539,2],[39611,48960,0],[39086,47845,0],[38589,48742,0],[39008,47546,0],[26740,46158,2],[38424,47736,0],[31478,46757,2],[39611,47546,0],[41308,47627,0],[30162,46866,2],[40489,44254,0],[39215,45832,0],[39509,44826,0],[28364,46648,2],[39284,46349,0],[31179,46322,2],[38470,45506,0],[38746,46430,0],[38921,45614,0],[38327,46485,0],[37209,45669,0],[41478,40528,2],[38378,46757,0],[40600,40936,2],[37012,45886,0],[37752,45261,0],[37352,45968,0],[38562,44635,0],[46915,44390,2],[36832,46512,0],[41069,40038,2],[36846,44880,0],[40889,40610,2],[36372,46349,0],[44450,40093,2],[36630,47355,0],[36694,46702,0],[37518,46403,0],[48489,43493,2],[37196,47002,0],[43557,40419,2],[37623,45968,0],[38359,46403,0],[38608,46838,0],[38741,45669,0],[39114,46757,0],[48098,40664,2],[38884,47110,0],[48364,43248,2],[39463,45669,0],[40324,45016,0],[39873,46893,0],[40273,45642,0],[40002,46974,0],[37518,40338,2],[40609,45614,0],[37683,39386,2],[40383,46131,0],[41455,46131,0],[40319,46158,0],[41911,45125,0],[42003,45397,0],[41239,45206,0],[28106,44227,2],[41837,45016,0],[48277,43384,2],[41119,45206,0],[43180,44309,0],[42821,45669,0],[45632,43003,2],[47670,43765,2],[43323,45478,0],[46345,49640,2],[44128,44227,0],[43498,46022,0],[44864,44499,0],[44974,44962,0],[48870,41099,2],[44827,44690,0],[45057,46485,0],[45154,43574,2],[45558,45478,0],[45526,46730,0],[45807,45424,0],[43764,47274,0],[44730,49613,0],[45719,44037,2],[44510,49069,0],[44891,49531,0],[42118,38406,2],[45466,48851,0],[29219,44091,2],[45931,48688,0],[45779,48661,0],[45305,49640,0],[44385,49803,0],[29606,46240,2],[42329,49178,0],[29748,46158,2],[43240,49776,0],[42743,49776,0],[41400,49504,0],[42159,49803,0],[31271,44690,2],[40797,49395,0],[49105,43003,2],[40995,49504,0],[40981,49749,0],[38612,49341,0],[39293,49722,0],[44910,43574,2],[39109,48362,0],[28529,42922,3],[39974,49722,0],[41414,38080,2],[41248,49722,0],[46235,46702,0],[46736,40066,3],[40264,45315,0],[48567,43520,3],[34808,47056,0],[35392,49450,0],[36101,49450,0],[36289,49504,0],[45862,42677,3],[36823,48552,0],[44882,42758,3],[35944,48144,0],[35742,48171,0],[36234,46539,0],[35383,47328,0],[35664,47274,0],[36036,46158,0],[37288,46621,0],[36772,45506,0],[37518,45642,0],[48070,44798,3],[37444,45098,0],[26942,43330,3],[38944,46213,0],[36768,44826,0],[38479,44526,0],[39330,44282,0],[39496,44499,0],[40747,46648,0],[39523,44010,0],[30549,45941,3],[39887,43819,0],[30811,46893,3],[40337,43765,0],[40692,43384,0],[41386,43221,0],[49045,43030,2],[42674,43357,0],[32582,46974,3],[42927,43112,0],[31965,41888,3],[43700,45968,0],[42366,46403,0],[43962,46866,0],[41897,48198,0],[31832,47219,3],[41188,48334,0],[29652,47246,3],[42794,48171,0],[43456,48334,0],[43677,47954,0],[43585,47491,0],[43879,47138,0],[32453,43656,3],[35650,46784,0],[36363,42541,0],[33483,43411,3],[42067,46485,0],[36483,40827,3],[29854,43928,3],[41934,43710,0],[40416,45206,0],[40057,43792,0],[36469,42350,3],[40029,47518,0],[38470,47464,0],[29877,44282,3],[33428,44445,3],[36363,44064,0],[37702,48470,0],[36142,42949,0],[40572,47845,0],[31068,46213,3],[40328,48362,0],[30820,47056,3],[39261,48416,0],[38212,48171,0],[40508,47899,0],[29330,41154,3],[31423,41997,3],[45485,44445,2],[45535,40637,0],[27043,41970,3],[27936,46430,3],[48300,40691,0],[28483,44690,3],[48332,42622,0],[42647,37862,2],[27043,42378,3],[49984,41779,0],[31013,46131,3],[43396,42922,3],[41915,37890,3],[46359,40718,0],[30838,46458,3],[32154,42541,3],[48456,43629,0],[32370,45070,3],[40457,38216,3],[40512,38515,3],[46925,44445,3],[29826,44418,0],[45213,43003,3],[48217,44962,0],[28391,43003,3],[42233,38706,3],[28837,42922,3],[43608,39086,0],[29003,46757,3],[31354,46294,0],[28405,45914,0],[27963,42622,3],[32619,43248,3],[30553,46974,3],[27273,46920,0],[28626,46974,3],[31091,43928,3],[31712,41942,3],[31910,41888,0],[26882,46947,0],[28074,47165,0],[27388,42514,3],[31607,41942,0],[32527,42758,3],[31354,44037,0],[32398,43466,0],[33276,43275,0],[29840,42160,3],[25351,44363,0],[30664,44010,3],[25995,42242,3],[30585,44499,0],[26547,47056,0],[27066,46784,3],[28718,47274,0],[33253,46077,0],[40259,43030,3],[40094,40066,3],[32812,41915,3],[40429,41725,3],[38967,40474,3],[39431,41725,3],[39454,42296,0],[26054,41725,3],[39454,41725,3],[39859,42106,0],[39703,41507,0],[39413,42078,3],[39206,43194,0],[39776,43139,3],[39578,42078,0],[43594,39032,2],[39450,40338,0],[30705,41426,3],[30664,46512,3],[26169,46403,0],[29633,41126,3],[27904,46267,0],[30190,46430,0],[28879,40909,3],[31271,43629,0],[32600,40909,3],[31381,42650,3],[29537,42514,0],[29219,42568,3],[27375,43112,0],[26436,41235,3],[28658,42622,0],[33267,43030,0],[28630,42514,0],[28465,42459,3],[33309,42731,3],[32830,42650,0],[32545,41181,3],[27034,41997,3],[26731,41725,3],[27743,41997,0],[30953,42024,0],[31344,41534,3],[29725,41616,0],[28322,41698,3],[32490,41262,3],[28966,41616,0],[32908,41072,3],[30043,41099,0],[26993,41045,0],[29891,41779,3],[28883,40882,0],[31101,41126,0],[27490,41262,3],[29178,41262,3],[28387,40854,0],[31179,41208,0],[30355,41290,3],[32982,41453,3],[28690,42078,0],[30576,41398,0],[31970,41262,3],[29012,41398,0],[29808,40854,0],[25351,45886,2],[29794,40800,0],[30374,41018,3],[26818,40963,0],[26280,41126,3],[33166,42350,0],[30231,41942,3],[25811,41888,0],[32398,42949,0],[33207,42350,3],[33525,42867,0],[32011,42269,3],[31188,41643,3],[25746,42323,0],[30489,42378,3],[27683,42378,0],[29652,42378,0],[33433,43846,3],[25360,44934,0],[27531,45642,0],[29767,41861,3],[29826,45642,0],[31160,42323,3],[33428,42758,3],[26363,45723,0],[29058,45832,3],[27715,45805,0],[33447,46158,0],[30705,42106,3],[25921,42813,0],[31639,44336,0],[33451,43683,0],[26478,46294,0],[31915,45832,0],[30061,45560,3],[33626,45805,0],[25346,44989,3],[26616,46757,0],[32126,47002,0],[26956,46022,0],[28589,46104,0],[32499,45750,3],[29845,43275,0],[25926,45669,3],[27503,43357,0],[31275,43846,0],[30383,45370,0],[27830,46947,0],[29146,45914,2],[30171,46784,0],[30756,45805,3],[25645,45914,0],[30328,42650,3],[31597,46430,0],[32531,45342,0],[46064,40528,3],[40448,41262,0],[28653,42813,3],[40715,40066,0],[45733,40310,0],[31151,42459,3],[45683,39549,0],[26468,46376,3],[44349,39168,0],[43594,39413,0],[28750,43058,0],[46391,45478,3],[37554,42459,0],[37600,42650,0],[37669,39386,3],[33690,45805,3],[44013,39658,0],[25852,46838,3],[48332,42051,0],[47274,40827,0],[47256,41208,0],[33235,46866,3],[40406,38107,3],[48176,43846,0],[30052,46158,3],[29339,46158,0],[29435,41589,0],[29592,43194,0],[46764,45805,3],[42716,37427,3],[47684,43846,0],[43990,43656,3],[42136,39059,0],[30263,46104,3],[31740,42731,3],[27651,43874,3],[33253,46458,3],[25415,46240,3],[28147,46893,3],[30365,46730,3],[31584,46430,3],[32540,45370,3],[49073,41589,3],[46534,45886,3],[30737,45941,3],[37159,43602,3],[37053,39739,3],[28511,47138,2],[41395,40963,3],[47950,44091,3],[37219,42758,0],[32550,46947,2],[45614,43302,3],[46860,44254,3],[32605,47274,2],[29518,41670,3],[29527,45533,3],[47753,45261,0],[26018,46866,2],[37283,43166,0],[44827,39766,3],[45922,41453,3],[30779,42704,0],[31055,44581,3],[41510,37672,2],[30604,42813,0],[30990,43330,3],[30622,43547,3],[36207,41480,0],[44027,38787,2],[39974,43574,0],[25231,43656,2],[46938,38950,0],[27393,43874,2],[47426,43955,0],[43751,42731,0],[45779,42949,0],[35696,734,0],[32149,43547,2],[40618,40528,0],[27743,44227,2],[38507,42106,0],[37366,43112,0],[42081,38189,0],[41501,39848,3],[36404,41725,0],[27264,42867,2],[44629,42350,3],[40756,41018,0],[31745,46050,2],[27775,44853,0],[28318,47192,2],[31602,42813,0],[31059,43466,3],[33051,45995,2],[27430,43384,0],[32030,44907,0],[30627,45125,0],[25783,45179,0],[40291,41072,2],[31740,45342,0],[39818,40120,2],[31206,44282,0],[30351,42922,0],[27365,44826,0],[32899,44744,0],[40480,41779,2],[25535,45315,0],[31142,43357,3],[39992,40800,2],[29817,44826,0],[30861,44526,3],[26220,44690,0],[30912,44554,3],[27264,44581,0],[28690,44880,0],[32959,44010,0],[39785,42106,2],[30447,43602,0],[39988,41344,2],[32002,43901,0],[33019,43357,0],[30415,43384,3],[25820,43683,0],[29035,43139,0],[31487,43139,0],[31827,43302,3],[26869,43574,0],[39638,41126,2],[28290,43384,0],[39482,40256,2],[32766,44200,0],[25709,44173,0],[27954,43248,0],[39758,40256,0],[44431,43166,2],[39266,42133,0],[28345,46485,2],[39445,43438,0],[30986,46050,2],[40494,41698,0],[39505,42405,3],[40255,43166,0],[28414,43438,0],[30277,43683,3],[27085,43030,2],[28350,43030,2],[25774,44200,0],[27927,43901,0],[31639,43466,3],[31551,43302,0],[26850,45206,0],[32246,43302,2],[31869,45070,0],[42697,38379,0],[48300,45070,0],[31671,43819,0],[27260,43602,0],[31708,42078,0],[41579,37346,0],[26298,42731,2],[40710,39794,3],[41377,38406,0],[27361,42541,2],[37173,35904,0],[40972,38026,0],[50071,23147,3],[29100,27037,0],[21924,6990,0],[26036,42486,2],[49754,41752,0],[26832,42378,2],[40098,48035,3],[40075,48062,3],[38010,45152,3],[45223,49178,3],[37807,45914,1],[45632,45125,3],[40816,46104,3],[38456,45288,3],[36156,48824,1],[40301,46947,3],[44211,39712,2],[34514,47600,0],[26082,41861,2],[44165,47002,3],[26496,41725,2],[35848,47518,0],[40443,48906,3],[42058,47029,3],[28354,41616,2],[33989,48470,0],[33994,47627,0],[34955,48770,0],[34440,47192,0],[25875,41317,2],[35494,49014,0],[43268,46594,3],[27223,41099,2],[35995,49096,0],[35245,49178,0],[43281,47165,3],[36437,48634,0],[36303,48824,0],[36000,49042,0],[26390,41018,2],[36142,48525,0],[31446,40718,2],[40710,48226,3],[45650,49014,3],[39095,47872,3],[41211,47165,0],[45117,48878,3],[43755,47654,3],[41437,47219,3],[41202,47083,3],[40797,47192,0],[36414,46947,0],[36639,48715,0],[30355,41589,2],[34569,47437,0],[26252,42106,2],[34137,44363,3],[33930,44282,0],[46892,44744,0],[45614,40120,0],[35963,39494,0],[36013,39413,0],[46897,44146,0],[26988,41616,2],[44905,40147,0],[31685,41181,2],[36469,44173,0],[34882,47491,0],[37205,48171,0],[35977,48742,0],[48272,44934,2],[37320,47219,0],[26620,41534,2],[36450,46920,0],[27531,41181,2],[36064,47546,0],[41975,45995,0],[42398,45669,0],[30061,40936,2],[41487,45451,0],[26110,41371,2],[42895,44853,0],[42628,44934,0],[42495,43384,0],[42265,45370,0],[41621,46730,0],[40788,45478,0],[33221,42595,2],[41087,46403,0],[41414,43629,0],[32632,42976,2],[40333,45995,0],[27890,41861,2],[41133,43194,0],[40291,45941,0],[40209,46811,0],[43870,43765,0],[42647,43846,0],[25424,42758,2],[42720,43221,0],[27218,42350,2],[44321,44690,0],[43438,43982,0],[42476,45587,0],[44749,44445,0],[43649,44037,0],[25249,45234,2],[26717,45614,2],[43116,46621,0],[43475,46621,0],[45729,46566,0],[47421,41398,2],[42536,46349,0],[26349,45642,2],[45466,46240,0],[35977,18578,3],[36156,35822,3],[43111,24262,3],[21914,23691,3],[45425,27064,3],[41685,44526,3],[38686,47546,3],[44997,44091,3],[45857,47246,3],[44924,43738,3],[36901,40800,3],[14886,13491,3],[43640,42133,3],[25314,22712,3],[44027,41915,3],[24633,42677,3],[39992,44010,3],[42858,42922,3],[48981,43058,3],[24711,44526,3],[32467,40773,3],[36506,39549,3],[33433,41834,3],[34992,47546,3],[39923,46675,3],[42458,41290,3],[45747,40882,3],[48746,41997,3],[31584,42568,3],[25953,43874,3],[39896,38597,3],[42334,39821,3],[40512,42323,3],[44597,40528,3],[43617,41507,3],[44970,44037,3],[37858,36829,3],[45209,41262,3],[47104,42786,3],[48098,43520,3],[46607,39304,3],[48774,41834,3],[25323,44771,3],[26726,46131,3],[29509,46811,3],[36308,36802,3],[31317,45832,3],[27591,41670,3],[26275,43384,3],[28451,43112,3],[27867,44173,3],[40439,38080,3],[37366,39658,3],[35319,42051,3],[37683,41398,3],[31009,40882,3],[40135,38597,3],[34500,46158,3],[33617,46294,3],[38824,39576,3],[39422,39222,3],[39353,42650,3],[39344,45968,3],[30848,46893,3],[31216,43901,3],[28598,43928,3],[30171,41806,3],[30484,41344,3],[27664,41344,3],[32839,41018,3],[33290,45778,3],[32011,45941,3],[34118,46947,3],[34840,45397,3],[36874,43874,3],[25240,43221,3],[36993,41344,3],[34804,40011,3],[32867,40093,3],[42449,37754,3],[42113,37590,3],[41363,40338,3],[26165,41970,3],[40572,41752,3],[40089,40174,3],[39592,38760,3],[38189,39331,3],[38566,40827,3],[26873,42459,3],[28405,41562,3],[40103,42595,3],[40531,47410,3],[42518,41290,3],[43810,40691,3],[43562,39331,3],[45135,40283,3],[44280,43194,3],[28621,41698,3],[46754,43330,3],[45278,44744,3],[46248,45451,3],[47518,45424,3],[47582,43330,3],[48815,41344,3],[49547,41181,3],[28814,42078,3],[47343,42541,3],[46391,41507,3],[46612,39168,3],[34606,816,3],[26018,47110,3],[7852,25106,3],[28902,45778,3],[42191,43275,3],[29509,46838,3],[31942,46920,3],[37025,43547,3],[33010,47056,3],[38617,42622,3],[40388,42459,3],[43484,40283,3],[38208,48824,3],[46975,44173,3],[48042,39168,3],[48502,42568,3],[35172,45016,3],[31252,46322,3],[33460,43846,3],[39013,39766,3],[42743,39114,3],[44206,40718,3],[46138,44608,3],[48226,43384,3],[36078,25024,3],[38999,47818,3],[40830,46322,3],[37002,49422,3],[41869,37346,1],[40517,27064,1],[44381,31416,1],[38212,31470,3],[59828,31416,1],[36059,26520,1],[27421,42731,1],[28212,38842,1],[30700,38107,1],[21960,20210,3],[29159,42650,1],[44703,38216,1],[49326,42078,1],[43056,1714,3],[41299,36475,1],[46506,38434,3],[44694,38733,3],[35871,299,3],[50154,22440,3],[35990,13600,1],[35480,46349,1],[7935,24616,1],[10079,22685,1],[24858,22766,1],[21997,16728,1],[39703,22685,1],[43590,31470,1],[46359,42867,1],[33230,39522,3],[49036,35850,1],[33612,5195,1],[33677,9574,1],[24444,35795,1],[24182,14035,1],[27821,27037,1],[27071,35822,1],[27591,22658,1],[26850,31389,1],[26169,18306,1],[25990,22766,1],[9743,36475,1],[25190,35768,1],[24969,18414,1],[24665,5304,1],[28948,2013,1],[26128,9683,1],[17061,36339,1],[21914,20917,1],[19895,27118,1],[19407,35904,1],[19453,22766,1],[18846,31470,1],[18621,18306,1],[18009,18414,1],[20281,5304,1],[10525,31389,1],[10428,18387,1],[9140,31443,1],[13174,18387,1],[14886,24915,1],[12866,27091,1],[14886,28995,1],[9591,18414,1],[17181,36394,1],[10980,22712,1],[8703,27037,1],[2760,27091,1],[2240,31470,1],[7852,25242,1],[3013,35795,1],[5952,14035,1],[5842,22658,1],[5469,27091,1],[2581,35768,1],[4692,18387,1],[4158,22658,1],[3928,27064,1],[2093,22685,1],[2070,9629,1],[43120,3046,1],[46777,952,1],[41428,952,1],[39040,5222,1],[30696,22658,1],[30802,5195,1],[32550,5195,1],[15047,36067,1],[24817,952,1],[21914,2774,1],[10138,35795,1],[11868,13926,1],[14886,3237,1],[10723,5195,1],[2811,31470,1],[2751,22712,1],[2806,13981,1],[6702,18306,1],[6307,18333,1],[5571,14035,1],[5106,18333,1],[938,15830,1],[5244,13981,1],[4103,31498,1],[12388,36693,1],[3905,5304,1],[37518,952,1],[13087,36611,1],[14472,952,1],[2406,27091,1],[3045,35850,1],[1840,27037,1],[7852,12131,1],[5870,9574,1],[12167,36149,1],[938,7698,1],[4559,5304,1],[4306,9574,1],[5957,18387,1],[3905,18414,1],[2272,22658,1],[13193,36475,1],[17052,36720,1],[28989,31579,1],[11233,36149,1],[27894,37074,1],[33051,40365,1],[14651,35850,1],[15847,37101,1],[10014,35931,1],[14067,35986,1],[13285,37128,1],[16017,37101,1],[14890,35523,1],[12710,35904,1],[15346,36448,1],[36280,36176,1],[16611,36312,1],[20116,37101,1],[19775,37400,1],[16657,39005,1],[19844,36366,1],[13676,36856,1],[6261,36883,1],[8381,38842,1],[12103,37264,1],[8712,36013,1],[14890,38243,1],[15691,36965,1],[18349,37400,1],[5525,35822,1],[15663,37862,1],[14508,36720,1],[14508,37645,1],[37803,37944,1],[13851,36910,1],[14338,36965,1],[16624,37699,1],[4172,37917,1],[6969,36475,1],[15603,36339,1],[45581,36965,1],[5902,36339,1],[16808,36856,1],[5028,35904,1],[14527,36122,1],[34891,36638,1],[8542,37318,1],[11850,36720,1],[64156,19502,1],[19453,36530,1],[5078,38026,1],[10759,36339,1],[35337,36040,1],[9632,36013,1],[14407,36747,1],[38921,36829,1],[3827,36312,1],[6928,36366,1],[2847,36856,1],[66714,31416,1],[66249,37046,1],[55761,37019,1],[65536,36910,1],[69653,36802,1],[65499,36530,1],[68788,31443,1],[61911,37210,1],[61143,36067,1],[68020,31416,1],[67850,37101,1],[67316,31470,1],[65062,37482,1],[64322,36910,1],[62744,36013,1],[62620,35931,1],[64087,35822,1],[71286,34435,1],[56373,36557,1],[68802,36693,1],[71337,32586,1],[63393,36013,1],[64998,35986,1],[68296,36448,1],[39983,38162,1],[64681,35850,1],[57293,36475,1],[55412,36149,1],[62629,31389,1],[59611,36448,1],[33893,44445,1],[59013,35958,1],[57132,31226,1],[56511,36938,1],[56916,36502,1],[56267,36475,1],[56378,36149,1],[57196,30355,1],[57206,32776,1],[57072,27717,1],[58673,36475,1],[61594,31389,1],[60646,36421,1],[59110,36720,1],[57123,35578,1],[50890,36638,1],[55306,36502,1],[54551,36312,1],[50066,35714,1],[51216,36040,1],[49846,36149,1],[49744,36530,1],[54285,36720,1],[54827,36013,1],[52316,36040,1],[49947,35931,1],[46998,36094,1],[47937,36312,1],[47610,36312,1],[46598,36802,1],[45908,35795,1],[47481,35904,1],[44956,36040,1],[41957,35904,1],[42702,35904,1],[38180,36258,1],[38060,35877,1],[50043,24942,1],[40448,36829,1],[36142,36856,1],[30608,36258,1],[35622,36693,1],[29026,32205,1],[30746,35822,1],[36018,36040,1],[33727,36203,1],[30852,36258,1],[14895,33184,1],[24946,36611,1],[27273,37264,1],[28124,37318,1],[26928,38461,1],[25944,37346,1],[25834,38189,1],[25249,36829,1],[28262,31389,1],[27425,27118,1],[28952,28778,1],[27163,27091,1],[36653,37808,1],[29058,29050,1],[57072,22440,1],[27669,36258,1],[21643,38814,1],[24398,39875,1],[22025,32885,1],[21914,34544,1],[20544,38434,1],[19702,39930,1],[20401,38706,1],[19683,31443,1],[18832,38760,1],[21684,37454,1],[25723,39413,1],[18271,38760,1],[15083,27091,1],[41538,435,1],[43120,35006,1],[22029,32286,1],[20723,27091,1],[21942,27662,1],[22379,31416,1],[16031,27118,1],[16335,22685,1],[11624,38107,1],[11242,40202,1],[16505,40066,1],[10378,39195,1],[15281,39658,1],[9977,37835,1],[15603,39957,1],[13699,39739,1],[12742,39603,1],[12733,40147,1],[13639,40229,1],[16367,40229,1],[12484,39875,1],[12636,39331,1],[24610,38107,1],[21970,1958,1],[30958,40120,1],[7963,26574,1],[31878,37346,1],[21427,36557,1],[15930,37563,1],[27439,39331,1],[13685,37835,1],[27250,39331,1],[24730,39875,1],[31160,626,1],[26248,37890,1],[7889,27363,1],[29017,6120,1],[28101,39467,1],[11767,40093,1],[21914,21787,1],[7857,27037,1],[6040,39059,1],[50057,1550,3],[8009,39848,1],[15185,39576,1],[8662,39766,1],[7549,39032,1],[7079,31416,1],[24145,40038,1],[6638,31389,1],[6688,38488,1],[7277,39304,1],[36239,38678,1],[7328,39277,1],[4260,37862,1],[6031,31416,1],[15589,40256,1],[6638,39630,1],[4729,37509,1],[5414,38298,1],[18685,40066,1],[2594,37808,1],[51837,38026,1],[15530,36448,1],[3505,37400,1],[7737,35877,1],[13496,39195,1],[14895,34462,1],[16450,39712,1],[11058,35904,1],[800,16184,1],[38410,38134,3],[7940,15450,1],[45443,37509,1],[7852,20427,1],[19435,39386,1],[28267,38733,3],[43051,6582,1],[897,26819,1],[7967,35578,1],[15001,33592,1],[6316,27037,1],[515,20264,1],[61663,37917,1],[38488,38325,1],[66093,38053,1],[57118,38107,1],[49050,38134,1],[64671,38298,1],[61732,39250,1],[61599,39386,1],[68715,37237,1],[61672,39576,1],[64004,37672,1],[14895,27064,1],[60913,39032,1],[60637,38842,1],[31754,39005,1],[65081,27118,1],[65688,37944,1],[28911,37509,1],[59906,38651,1],[71843,19040,1],[71093,18306,1],[71792,22522,1],[71498,20781,1],[54712,38760,1],[71627,11424,1],[32338,37862,3],[71852,32504,1],[68880,22685,1],[65338,37237,1],[64198,35986,1],[68448,37101,1],[29449,38406,1],[71305,21053,1],[59970,39467,1],[71410,22413,1],[40245,37618,1],[71783,11206,1],[57072,38706,1],[72105,13328,1],[56631,39304,1],[59257,38189,1],[54901,39032,1],[54781,37155,1],[58848,38542,1],[61709,38978,1],[56663,39794,1],[37251,38189,1],[56079,37754,1],[53618,39005,1],[60145,38542,1],[46754,39386,1],[30222,39467,1],[56272,39086,1],[64110,19203,1],[50871,27064,1],[71194,20210,1],[62192,22685,1],[69846,22658,1],[64138,26275,1],[71134,22494,1],[64216,16347,1],[66603,18387,1],[48558,37264,1],[49123,37672,1],[61065,27091,1],[62854,18306,1],[61760,22739,1],[52090,38298,1],[51235,39386,1],[54588,38624,1],[41115,39005,1],[49611,37944,1],[48829,37563,1],[50306,38189,1],[39611,37482,1],[50402,38542,1],[53360,38760,1],[30337,38298,1],[50039,25160,1],[43070,32667,1],[31869,38379,1],[50177,25813,1],[57546,27037,1],[57146,30518,1],[57118,22386,1],[50112,30301,1],[34155,36938,1],[57114,29294,1],[49294,31443,1],[34942,37400,3],[49505,27118,1],[45361,36666,1],[36239,37101,1],[48042,36530,1],[46787,37998,1],[39841,37291,1],[40121,37917,1],[36685,38570,1],[42679,22766,1],[35990,29594,1],[49169,22739,1],[49340,27037,1],[48502,22739,1],[33543,39766,1],[30185,38733,1],[46589,27091,1],[43111,28478,1],[37347,36992,1],[47403,37264,1],[41598,36040,1],[39891,36611,1],[30392,37454,3],[37301,37781,1],[31510,38080,1],[31252,37400,3],[41198,22739,1],[37071,27091,1],[36041,23718,1],[36685,22766,1],[34463,31416,1],[36073,23936,1],[32292,37754,1],[34974,36965,1],[36386,37536,1],[31846,36067,1],[32182,22739,1],[31988,22685,1],[30346,22766,1],[28525,22739,1],[43084,21760,1],[29481,22685,1],[30415,22739,1],[25369,39331,1],[27752,39032,1],[27936,36992,1],[28019,39195,1],[27476,39413,1],[25328,38923,1],[28258,31470,1],[28948,24534,1],[43107,30083,1],[41993,35768,1],[29095,31443,1],[23842,22712,1],[25627,22712,1],[23731,22658,1],[23446,39930,1],[18566,38624,1],[20180,39222,1],[24983,37074,1],[19766,38053,1],[22351,38352,1],[21091,38624,1],[23589,39222,1],[23028,39658,1],[23143,36040,1],[14959,22902,1],[22029,25133,1],[21919,22304,1],[22029,23446,1],[18262,22766,1],[17406,22685,1],[15700,22712,1],[10566,22766,1],[32453,40202,1],[15502,38406,1],[10065,39522,1],[8952,36856,1],[15585,38325,1],[18524,38134,1],[13027,31443,1],[23092,39630,1],[16192,38651,1],[11472,38461,1],[19375,39168,1],[14968,39222,1],[8855,37427,1],[23754,37590,1],[22531,36720,1],[30677,38461,1],[41699,35795,1],[28456,38733,1],[31579,37536,1],[21344,39875,1],[12636,22685,1],[24274,39875,1],[16887,38978,1],[27080,36475,1],[45407,38787,1],[24619,36666,1],[24339,35877,1],[18326,38243,1],[14927,26602,1],[12135,39821,1],[8331,37754,1],[33525,37618,1],[2903,37291,1],[7852,38162,1],[7507,38107,1],[13441,40038,1],[6753,37754,1],[19288,39522,1],[6960,39331,1],[5745,38488,1],[6100,37046,1],[28920,38026,1],[27250,39930,1],[13059,39386,1],[4375,36285,1],[8409,38542,1],[34808,37182,3],[16045,38760,1],[15451,39739,1],[28147,35768,1],[16063,36176,1],[736,34218,1],[713,19666,1],[2438,36230,1],[938,18115,1],[18662,36638,1],[15944,37237,1],[5345,36584,1],[938,22848,1],[860,28941,1],[23911,36666,1],[15341,35986,1],[29573,39386,1],[8496,37101,1],[350,20672,1],[3514,22766,1],[58668,39195,1],[64961,39032,1],[63880,37155,1],[65743,38080,1],[50062,21651,1],[61502,38651,1],[71134,27581,1],[58379,39331,1],[53084,38706,1],[65366,39086,1],[67404,37645,1],[63567,38923,1],[66401,37699,1],[67464,38053,1],[55899,38434,1],[67303,37726,1],[71700,17870,1],[62049,36611,1],[71875,17789,1],[65996,18387,1],[42453,9629,1],[72459,13301,1],[71852,17272,1],[71677,15994,1],[43088,6936,1],[71337,16973,1],[71268,12974,1],[71134,15640,1],[71305,17653,1],[64216,7317,1],[71976,18795,1],[45434,38842,1],[56585,39114,1],[59423,39685,1],[55048,38869,1],[60182,37346,1],[34270,898,3],[29141,39549,1],[61465,38814,1],[59082,39032,1],[40991,37835,1],[56782,38461,1],[59257,38678,1],[57799,36421,1],[64129,2339,1],[60582,18306,1],[64975,18333,1],[71217,18360,1],[63751,18360,1],[64207,16429,1],[67270,18360,1],[57164,8867,1],[67588,18414,1],[50043,13328,3],[64451,18306,1],[50862,38896,1],[54510,37155,1],[17034,9656,1],[37269,38107,1],[49938,37373,1],[53020,39386,1],[50904,37346,1],[49105,36910,1],[51414,18414,1],[55918,18387,1],[21997,15966,1],[64101,15885,1],[56736,18333,1],[55315,18414,1],[56120,14035,1],[57183,13437,1],[28166,18306,1],[57127,18006,1],[50039,28669,1],[43705,38651,1],[47904,36856,1],[46957,37672,1],[44583,37971,3],[45701,37400,1],[41083,37264,1],[42835,18414,1],[48700,18360,1],[48328,18306,1],[50140,17979,1],[20787,37917,3],[43217,18306,1],[43958,18306,1],[51336,36258,1],[28952,36747,1],[37564,36394,1],[36749,36910,1],[35977,21298,1],[41589,18414,1],[36092,19258,1],[35038,18414,1],[44675,36829,1],[33608,36693,1],[34449,37046,1],[31363,18387,1],[35839,18333,1],[42647,18306,1],[33171,38706,3],[41832,18414,1],[24863,38216,1],[26363,37482,1],[26284,36856,1],[47550,36638,1],[21914,18550,1],[22029,18170,1],[19872,36720,1],[21413,38243,1],[35526,38026,1],[21620,38189,1],[23018,38678,1],[26514,37618,1],[14886,17898,1],[42030,18360,1],[21970,29947,1],[16091,18387,1],[14964,15042,1],[16367,14008,1],[34307,37971,1],[16859,39358,1],[17006,37318,1],[9724,37835,1],[13736,37046,1],[16670,37808,1],[12204,37210,1],[14623,38923,1],[11725,37101,1],[13046,39277,1],[11045,37454,1],[14748,18333,1],[14959,20645,1],[16657,18306,1],[14886,20699,1],[14467,18414,1],[6592,13954,1],[14991,32477,1],[14913,18333,1],[14950,31389,1],[10897,18414,1],[7852,17354,1],[12894,18414,1],[25622,39984,1],[46731,36421,1],[9172,39250,1],[17448,39386,1],[7447,38651,1],[21629,40093,1],[5502,36638,1],[5607,38950,1],[4835,37536,1],[8487,39440,1],[6679,36502,1],[21988,3101,1],[4333,38542,1],[4467,37373,1],[21339,39712,1],[35834,45179,1],[469,16918,1],[649,11696,1],[828,10635,1],[676,16782,1],[856,17680,1],[8887,37944,1],[12935,40120,1],[570,18496,1],[7967,26955,1],[29146,5195,1],[12176,39821,1],[662,10118,1],[846,17734,1],[14416,37318,1],[768,13872,1],[635,17027,1],[63839,38379,1],[67298,38706,1],[65633,38814,1],[62698,38597,1],[69607,37019,1],[71309,35197,1],[69607,27037,1],[67694,38189,1],[68269,27037,1],[70394,37726,1],[65702,38597,1],[65016,38624,1],[61171,37509,1],[65453,37672,1],[66185,38461,1],[72064,11370,1],[71507,12893,1],[69718,14035,1],[72064,11288,1],[71691,11043,1],[71185,14797,1],[71631,15014,1],[71134,14280,1],[71286,11098,1],[71769,14498,1],[71461,13355,1],[71640,14661,1],[71341,13274,1],[72008,12430,1],[71456,10336,1],[52550,37754,1],[58448,38298,1],[58885,37781,1],[61640,37672,1],[60398,38162,1],[54160,39032,1],[58222,38325,1],[56019,38162,1],[59952,37482,1],[56060,37454,1],[61778,13926,1],[57091,30246,1],[68600,14008,1],[71981,12947,1],[31556,38434,1],[71286,12322,1],[71765,12131,1],[72211,13491,1],[72128,13709,1],[64101,13709,1],[39749,39358,1],[64216,12594,1],[58167,14035,1],[50462,38243,1],[49275,38488,1],[54009,27037,1],[51350,36856,1],[50062,33810,1],[52371,14008,1],[66829,13954,1],[53084,462,1],[57072,13165,1],[57946,462,1],[52550,13926,1],[50154,11397,1],[44128,37944,1],[48088,36910,1],[45614,37074,1],[32973,218,1],[45149,14035,1],[47914,13926,1],[43079,14634,1],[39445,37563,1],[35084,37373,1],[42651,435,1],[22029,15178,1],[38212,13954,1],[35871,36394,1],[29937,14035,1],[25429,14035,1],[27683,38189,1],[29012,39059,1],[26984,37536,1],[24619,14035,1],[50039,13573,1],[26597,14035,1],[43102,12974,1],[36878,490,1],[22029,32803,1],[20861,36802,1],[21914,17000,3],[21914,34054,1],[21399,36366,1],[23018,37454,1],[23455,37101,1],[14955,13600,1],[21914,10826,1],[20774,13954,1],[14932,15205,1],[15815,9602,1],[11555,38706,1],[12535,38270,1],[9945,37971,1],[14380,39059,1],[14127,38733,1],[12825,36938,1],[26533,39549,1],[13708,38542,1],[14573,37917,1],[13538,39603,1],[11321,37482,1],[10529,870,1],[7884,9928,1],[6941,707,1],[14978,26248,1],[7967,12702,1],[14904,10227,1],[16601,734,1],[21933,29784,1],[7852,8786,1],[10557,22685,1],[7733,14008,1],[28143,35904,1],[7953,2448,1],[3639,37482,1],[4191,36693,1],[4016,37971,1],[7769,37808,1],[6675,39386,1],[5106,38026,1],[13308,39875,1],[4899,38515,1],[5336,39358,1],[4319,38624,1],[5502,37781,1],[4430,36502,1],[5442,38488,1],[3846,36584,1],[3869,13926,1],[6463,14035,1],[796,14470,1],[253,11886,1],[731,11995,1],[350,14987,1],[11928,18306,1],[718,13274,1],[1803,14008,1],[529,14824,1],[777,15422,1],[64133,29866,1],[66590,38461,1],[59542,38515,1],[65536,37536,1],[71185,29730,1],[68563,37590,1],[33769,39114,3],[66176,39413,1],[68673,27091,1],[65706,38542,1],[63434,39440,1],[32881,39603,1],[70550,36366,1],[71300,25976,1],[59460,38733,1],[63972,37944,1],[65679,38978,1],[71654,7426,1],[71263,7426,1],[71318,7942,1],[71521,8867,1],[71139,13573,1],[14913,19883,1],[72229,9112,1],[71516,7562,1],[72243,12430,1],[71631,4651,1],[71185,10336,1],[71815,9166,1],[71369,10064,1],[71355,9275,1],[71709,9085,1],[71236,9738,1],[59179,37019,1],[57357,37101,1],[50775,38706,1],[55692,37971,1],[62100,36557,1],[61672,37237,1],[61304,36693,1],[59699,38189,1],[49413,35850,1],[56359,38515,1],[57201,38270,1],[58273,37971,1],[56502,38107,1],[58181,9629,1],[59492,870,1],[64216,3291,1],[72105,13682,1],[61663,9656,1],[64161,9792,1],[72284,9738,1],[64014,9656,1],[58645,9602,1],[61364,163,1],[64216,10771,1],[65987,9683,1],[48778,38325,1],[53590,37427,1],[53374,36394,1],[53866,36965,1],[50030,39059,1],[53691,37373,1],[52325,37182,1],[49174,517,1],[55131,9656,1],[57169,6718,1],[42242,40773,1],[50140,8296,1],[40383,39114,1],[48291,37754,1],[41060,37427,1],[45209,36938,1],[46892,38298,1],[36165,39059,1],[45894,37536,1],[46175,762,1],[42081,381,1],[32973,38570,1],[38714,38080,1],[38801,37237,1],[50039,11397,1],[41515,9602,1],[36731,9683,1],[38116,9629,1],[23823,326,1],[31128,37264,1],[35089,35931,1],[28552,37971,1],[32619,9683,1],[31073,36829,1],[27117,37155,1],[26524,36448,1],[28842,37210,1],[24136,626,1],[26064,762,1],[23534,9574,1],[22982,37536,1],[63641,36802,1],[22977,37808,1],[21634,38107,1],[67602,36883,1],[34620,37808,1],[23906,36883,1],[14895,3890,1],[22848,843,1],[20079,435,1],[19734,9574,1],[21666,626,1],[15001,9955,1],[24357,39658,1],[64354,36394,1],[11440,37019,1],[13285,37645,1],[26703,39168,1],[13345,31498,1],[17986,37590,1],[16247,36720,1],[63715,36938,1],[12130,37890,1],[11960,36992,1],[17903,37618,1],[7921,5358,1],[10281,5304,1],[235,10064,1],[12126,381,1],[47656,326,1],[17636,544,1],[7963,9547,1],[14476,9574,1],[9835,9683,1],[7834,9629,1],[9370,9629,1],[3395,36394,1],[20502,39658,1],[7963,29702,1],[7135,37128,1],[3110,37645,1],[6081,37155,1],[7135,36502,1],[9614,37074,1],[6316,37699,1],[7654,39250,1],[5345,38869,1],[6072,37754,1],[7139,39114,1],[9356,39549,1],[66176,36176,1],[851,9765,1],[777,10472,1],[67565,37101,1],[561,6773,1],[1076,898,1],[593,9738,1],[745,4597,1],[842,9520,1],[492,5794,1],[24615,680,1],[4577,626,1],[731,12648,1],[41285,47274,1],[59151,39522,1],[63351,37400,1],[66718,37264,1],[71134,31878,1],[52339,39440,1],[67312,38814,1],[70762,37536,1],[71199,30899,1],[71364,30682,1],[64441,36502,1],[65610,38270,1],[57992,39195,1],[67721,37754,1],[31321,39386,1],[59708,39413,1],[53516,39358,1],[64087,38624,1],[62850,38733,1],[71493,8786,1],[67307,36856,1],[71682,5386,1],[65918,571,1],[71392,3917,1],[60131,218,1],[71622,3128,1],[71783,4080,1],[72018,5957,1],[71696,3699,1],[68890,843,1],[72284,11370,1],[66718,5250,1],[72169,8187,1],[67004,37128,1],[71742,11750,1],[71622,7670,1],[64368,245,1],[66194,517,1],[57031,37019,1],[55140,37101,1],[55706,37019,1],[57141,37618,1],[62583,37509,1],[62026,37128,1],[53530,38597,1],[52422,38515,1],[53429,38461,1],[54252,38053,1],[59736,37971,1],[31087,38651,1],[55651,37726,1],[49188,38706,1],[66341,36149,1],[50540,39549,1],[57836,38488,1],[57114,2693,1],[57606,218,1],[56529,163,1],[71134,9493,1],[58457,163,1],[67086,5304,1],[63259,816,1],[64101,8459,1],[63130,571,1],[56681,517,1],[64179,8813,1],[63199,734,1],[58093,952,1],[45365,598,1],[50894,37563,1],[50039,31226,1],[50080,33755,1],[54919,38434,1],[53332,37210,1],[69603,36149,1],[54202,36774,1],[54128,36883,1],[70403,36122,1],[29826,37781,1],[53254,14008,1],[52960,9629,1],[50899,36856,1],[51847,218,1],[51548,408,1],[56571,163,1],[36800,490,1],[54975,462,1],[69161,36366,1],[51345,571,1],[49202,408,1],[50494,517,1],[49675,707,1],[48098,544,1],[43010,35088,1],[26666,38570,1],[44804,37482,1],[39459,38434,1],[45466,38352,1],[46524,38406,1],[69147,36258,1],[35774,36693,1],[27904,39766,1],[48719,870,1],[44643,381,1],[46488,898,1],[45894,762,1],[35572,38624,1],[41142,9574,1],[40066,9574,1],[39675,9602,1],[36529,38053,1],[36059,2475,1],[43093,1904,1],[39772,408,1],[40889,898,1],[68719,36339,1],[34077,37781,1],[33120,40202,1],[68425,31498,1],[35664,31470,1],[22167,734,1],[30825,816,1],[31906,870,1],[26721,843,1],[37945,190,1],[24619,37128,1],[23934,9602,1],[29771,36040,1],[26427,36258,1],[25737,9629,1],[24587,37862,1],[25079,381,1],[26896,5304,1],[26133,408,1],[24835,898,1],[24840,40365,1],[20258,38760,1],[26064,37210,1],[27922,38597,1],[25949,37618,1],[66148,36720,1],[21422,37672,1],[19821,36666,1],[66640,31498,1],[22673,36910,1],[34081,218,1],[20962,870,1],[37053,218,1],[20682,762,1],[21551,5250,1],[19384,598,1],[40333,218,1],[25866,408,1],[18165,898,1],[14978,4570,1],[13648,37346,1],[10332,38162,1],[15773,36203,1],[9550,35931,1],[17457,37019,1],[19352,36856,1],[23929,39168,1],[66884,36530,1],[9476,37400,1],[14702,37400,1],[62762,36747,1],[14090,37890,1],[13906,38515,1],[15732,190,1],[12871,870,1],[32651,571,1],[45328,326,1],[14978,626,1],[34629,190,1],[14177,354,1],[12701,5195,1],[15001,7480,1],[16601,517,1],[11932,245,1],[11978,272,1],[11206,5222,1],[11109,870,1],[4959,37998,1],[6794,31416,1],[8837,38488,1],[3478,38243,1],[2783,36312,1],[57054,36611,1],[8570,38053,1],[9908,39195,1],[61401,36856,1],[7493,37427,1],[5437,38216,1],[10396,39168,1],[15852,39930,1],[25829,39712,1],[7650,36122,1],[8556,39821,1],[4462,37318,1],[5653,37182,1],[773,5467,1],[906,4950,1],[718,6882,1],[672,4814,1],[455,9357,1],[7926,6528,1],[61281,37101,1],[12296,218,1],[7967,1224,1],[6339,272,1],[791,2530,1],[6155,952,1],[888,6310,1],[4885,5195,1],[437,5712,1],[368,7398,1],[60154,37862,1],[61037,37210,1],[64414,38842,1],[61507,38162,1],[69616,37835,1],[56677,37400,1],[49951,22739,1],[63830,39059,1],[68719,38542,1],[71562,35550,1],[71309,32314,1],[71341,32939,1],[65214,38542,1],[60071,36992,1],[71369,24942,1],[37637,39222,1],[69253,38080,1],[61304,38542,1],[60081,39712,1],[63273,37182,1],[62776,163,1],[66369,734,1],[71263,12104,1],[58070,218,1],[64230,870,1],[69773,490,1],[71783,7072,1],[69087,762,1],[69340,653,1],[58843,36584,1],[70559,816,1],[71576,1006,1],[68471,408,1],[71930,653,1],[64800,490,1],[64865,734,1],[59478,35850,1],[71673,1741,1],[68687,789,1],[66985,218,1],[67924,272,1],[66562,381,1],[66410,218,1],[50862,38216,1],[59059,5222,1],[52302,38298,1],[53346,38434,1],[64101,5902,1],[63383,37346,1],[63770,5222,1],[56373,38896,1],[51897,38107,1],[59349,31443,1],[55490,37781,1],[60991,27037,1],[54901,38896,1],[54248,38080,1],[55614,36747,1],[56930,38270,1],[55412,35958,1],[56281,38597,1],[55982,517,1],[56332,816,1],[58507,707,1],[61631,734,1],[62298,707,1],[61755,354,1],[58061,598,1],[61277,544,1],[56281,190,1],[57868,734,1],[58457,952,1],[64685,22712,1],[48714,37237,1],[48719,36856,1],[62459,35795,1],[56005,37672,1],[48622,38270,1],[46170,38352,1],[47536,38379,1],[54620,5222,1],[46083,37835,1],[60200,36530,1],[48111,37862,1],[50457,38869,1],[60246,35795,1],[48521,37726,1],[50126,6419,1],[52334,163,1],[55398,517,1],[48346,245,1],[54565,163,1],[53020,163,1],[53424,462,1],[53972,898,1],[50963,218,1],[50480,462,1],[45494,218,1],[37476,38406,1],[37508,38162,1],[48590,5277,1],[60918,35931,1],[42320,38760,1],[50039,12866,1],[47426,5277,1],[31777,39630,1],[43590,5304,1],[43861,38134,1],[59556,36339,1],[44546,245,1],[45282,326,1],[47095,843,1],[46538,299,1],[47302,462,1],[47003,490,1],[46612,435,1],[46373,843,1],[44073,163,1],[35958,37046,1],[35374,38352,1],[41308,5195,1],[56736,22739,1],[35572,5304,1],[38359,37699,1],[60357,31389,1],[38111,299,1],[37789,408,1],[41129,734,1],[40204,490,1],[39891,626,1],[29744,163,1],[58742,36230,1],[30949,5277,1],[35383,31443,1],[29104,37101,1],[43120,7398,1],[32738,5195,1],[33543,36475,1],[40273,190,1],[30043,762,1],[33842,354,1],[32577,598,1],[25015,37645,1],[44523,37182,1],[51929,35822,1],[24099,38978,1],[26859,5195,1],[54344,36285,1],[26087,5222,1],[25673,36666,1],[25820,5277,1],[23115,5222,1],[25420,517,1],[27384,218,1],[54349,36394,1],[26455,680,1],[26386,190,1],[26004,680,1],[22411,38107,1],[23478,38842,1],[22545,39168,1],[20695,31389,1],[29578,39576,1],[20424,5304,1],[28773,39576,1],[19348,5195,1],[20539,38869,1],[52822,36230,1],[18952,37699,1],[17912,5277,1],[50030,22766,1],[17498,571,1],[16951,571,1],[20166,734,1],[19665,626,1],[20387,299,1],[20677,653,1],[52366,36448,1],[19384,762,1],[23777,39222,1],[20392,39059,1],[10299,5250,1],[23354,39195,1],[17793,37346,1],[19435,39794,1],[26786,39576,1],[20102,36122,1],[65826,22712,1],[15645,37618,1],[16624,37482,1],[51474,35986,1],[18303,37781,1],[17411,39032,1],[55297,31470,1],[12682,38352,1],[15056,38080,1],[31252,163,1],[11012,245,1],[10456,299,1],[9729,571,1],[48751,36176,1],[15254,598,1],[18428,272,1],[16238,408,1],[16040,490,1],[15479,816,1],[39114,163,1],[14237,571,1],[13754,734,1],[13772,490,1],[50089,35659,1],[11771,490,1],[10230,653,1],[3510,37346,1],[24168,39549,1],[3197,37128,1],[48185,35958,1],[14370,37944,1],[17935,39005,1],[21022,39304,1],[21786,39032,1],[6923,5222,1],[8869,37645,1],[46506,36747,1],[7093,37400,1],[7020,37182,1],[15580,38760,1],[11403,39902,1],[5906,38515,1],[9241,39630,1],[4678,37672,1],[5488,39331,1],[12544,38842,1],[46782,35904,1],[3146,789,1],[2024,435,1],[64451,22766,1],[6509,544,1],[9264,598,1],[38668,35877,1],[5686,653,1],[5451,898,1],[5529,734,1],[5005,843,1],[4784,626,1],[4632,843,1],[44850,36475,1],[7967,680,1],[3694,843,1],[1822,707,1],[34270,44336,1],[38723,18387,1],[29049,18115,1],[29334,14035,1],[35770,9602,1],[33930,14008,3],[67073,35795,1],[49087,9574,1],[34311,9683,1],[49698,898,1],[32991,38461,1],[56069,38134,1],[43571,35986,1],[57072,9955,1],[36064,11451,1],[29026,11533,1],[36059,20427,1],[50480,762,1],[28989,6283,1],[28948,33266,1],[17673,18333,1],[17572,9656,1],[24486,9683,1],[31386,18306,1],[33355,14035,1],[46294,9683,1],[66185,9574,1],[32476,13981,1],[37830,9656,1],[33419,22685,1],[28948,11587,1],[906,11342,1],[21997,11206,1],[45062,9683,1],[34252,13926,1],[46570,18360,1],[60173,9683,1],[45977,9683,1],[31413,35931,1],[32954,22685,1],[29895,27037,1],[45218,18333,1],[16491,9656,1],[23423,18414,1],[37835,36040,1],[32126,14008,1],[28948,7779,1],[43051,24997,1],[10286,18306,1],[16698,9574,1],[40857,13926,1],[24233,37019,1],[34334,36965,1],[35264,9574,1],[43010,32477,1],[56194,35795,1],[42325,14008,1],[56378,14035,1],[71134,14770,1],[7852,10499,1],[14886,28016,1],[28948,10690,1],[35977,11723,1],[49616,18306,1],[21970,20182,1],[50094,16048,1],[34785,18414,1],[14886,17136,1],[45678,18360,1],[20636,22685,1],[30760,36366,1],[69419,31416,1],[69354,22739,1],[25387,36802,1],[66350,14008,1],[69000,5304,1],[68167,5195,1],[11463,18414,1],[23759,18387,1],[46722,18414,1],[64216,29050,1],[66355,22685,1],[69465,22658,1],[68825,18387,1],[64216,30083,1],[67533,31416,1],[67399,22739,1],[65716,18360,1],[68471,14035,1],[59584,35850,1],[59257,27064,1],[62560,27118,1],[62243,27118,1],[25314,36203,1],[61267,31443,1],[57771,27118,1],[28640,35877,1],[60232,22685,1],[59805,35768,1],[52330,31416,1],[51824,31498,1],[56115,22658,1],[55076,27091,1],[54873,27037,1],[54018,22739,1],[53696,18414,1],[53535,27118,1],[53038,27064,1],[51626,18414,1],[28492,36285,1],[68936,22712,1],[68131,18414,1],[67537,27091,1],[70224,9683,1],[59533,35795,1],[59041,22712,1],[60016,22712,1],[63172,9574,1],[57183,3291,1],[25599,36149,1],[58926,5304,1],[54786,5195,1],[26192,36230,1],[65269,31498,1],[50126,33565,1],[54220,31416,1],[51101,31470,1],[48203,31443,1],[44726,31443,1],[42334,36094,1],[39197,35768,1],[41446,31498,1],[38898,35904,1],[36832,35768,1],[32936,31443,1],[26284,35986,1],[25548,31498,1],[19890,31498,1],[17871,31498,1],[13906,31498,1],[5451,36638,1],[5092,31470,1],[66295,31470,1],[68186,27118,1],[66636,27118,1],[66383,22739,1],[62427,27091,1],[61392,31498,1],[25397,36094,1],[52362,35795,1],[50126,34381,1],[52638,35795,1],[51851,35768,1],[55228,31416,1],[54170,31389,1],[50154,32858,1],[48912,31498,1],[47237,31443,1],[45397,35795,1],[50080,33456,1],[47398,27091,1],[46603,31389,1],[43010,33973,1],[43010,34082,1],[41713,31443,1],[39385,31498,1],[43010,29376,1],[40807,31498,1],[39992,31498,1],[38668,31416,1],[36018,34870,1],[33235,31416,1],[29587,31389,1],[35977,32667,1],[34725,31498,1],[33847,35822,1],[32048,31416,1],[28207,36040,1],[25930,31498,1],[23695,27091,1],[17636,37264,1],[19568,35822,1],[18014,36312,1],[20005,27118,1],[26882,35768,1],[12024,31443,1],[10355,36040,1],[14886,34109,1],[12139,35768,1],[3809,31498,1],[7852,28914,1],[6619,27064,1],[64101,34925,1],[65794,35795,1],[66916,31470,1],[67937,22658,1],[65499,27037,1],[59708,36258,1],[58811,31389,1],[62528,31416,1],[59487,31443,1],[60743,31470,1],[59883,31498,1],[62588,31470,1],[59869,35850,1],[52491,27064,1],[55370,35850,1],[53236,31389,1],[50154,34435,1],[53397,35768,1],[29642,36339,1],[54229,31443,1],[53199,27091,1],[44804,35795,1],[50039,28805,1],[47398,35904,1],[25829,35986,1],[45995,31389,1],[48921,22658,1],[46892,27037,1],[37605,35850,1],[40103,31498,1],[41124,31389,1],[37844,31470,1],[37559,35768,1],[38727,27037,1],[27660,36013,1],[31418,36666,1],[29058,29512,1],[33428,31416,1],[33069,31416,1],[31965,27064,1],[35977,24779,1],[24072,35822,1],[28989,33891,1],[27664,35795,1],[19315,37182,1],[25065,35795,1],[28989,29131,1],[17572,27091,1],[21914,33674,1],[19637,31389,1],[32559,36611,1],[18340,31470,1],[16463,31416,1],[10391,37182,1],[14886,33483,1],[12802,35795,1],[12190,27091,1],[11201,31416,1],[8869,31470,1],[14886,28614,1],[17218,36611,1],[12204,27037,1],[11569,31470,1],[1900,27064,1],[6247,36502,1],[6854,31416,1],[19049,36856,1],[4209,31470,1],[3441,22712,1],[3445,35850,1],[5336,35768,1],[4554,31443,1],[66613,35850,1],[66226,22766,1],[69244,31389,1],[68531,22739,1],[65840,22739,1],[67505,36448,1],[67017,31470,1],[23074,36666,1],[59381,35986,1],[57123,29539,1],[64101,33701,1],[62114,31498,1],[61410,35795,1],[58498,35768,1],[22443,36067,1],[59860,31470,1],[62532,18414,1],[21142,36829,1],[52270,22766,1],[50154,33946,1],[35820,36448,1],[53516,36203,1],[53783,37128,1],[53204,35768,1],[52978,31416,1],[54910,18414,1],[45246,35795,1],[49027,31443,1],[48130,27064,1],[48176,31389,1],[44431,27037,1],[46639,22712,1],[45830,31498,1],[38323,27064,1],[35977,34218,1],[41474,27037,1],[40945,35850,1],[40535,22766,1],[38231,27091,1],[39413,35768,1],[37232,31389,1],[38553,22739,1],[31551,31498,1],[59763,22685,1],[30811,35795,1],[34689,31470,1],[20792,36394,1],[32945,35877,1],[30903,31470,1],[31216,31470,1],[34408,18387,1],[24132,31416,1],[27683,27037,1],[27172,27064,1],[27007,27064,1],[26050,22712,1],[19444,36747,1],[25208,27091,1],[24546,18414,1],[17314,35822,1],[20465,35795,1],[20176,31498,1],[20820,35768,1],[19200,22766,1],[21956,33918,1],[18492,27064,1],[34960,37318,1],[10364,36856,1],[9931,22766,1],[18317,36720,1],[13312,27118,1],[12949,27091,1],[11942,27091,1],[11348,27064,1],[10557,27118,1],[9481,18360,1],[3422,35768,1],[2383,31470,1],[2746,35795,1],[18271,36829,1],[5193,31470,1],[4637,27118,1],[4122,35768,1],[1739,31389,1],[6592,22712,1],[5962,31389,1],[21786,36339,1],[68190,14035,1],[67735,14035,1],[55568,14035,1],[43120,29757,1],[44997,27118,1],[50039,24616,1],[48107,18360,1],[47072,35795,1],[47196,18387,1],[43916,31389,1],[46561,27118,1],[46009,27037,1],[45706,27064,1],[44781,13981,1],[38433,18414,1],[37297,22766,1],[41322,18387,1],[41142,31443,1],[38410,27118,1],[36855,36258,1],[36092,33782,1],[39427,35904,1],[35977,34490,1],[37771,22658,1],[37987,14035,1],[31657,22766,1],[31082,22685,1],[31147,35850,1],[33111,31416,1],[34187,27064,1],[33189,22739,1],[32821,22766,1],[16942,36149,1],[32186,31443,1],[30171,27091,1],[21077,36149,1],[27154,14035,1],[25254,22766,1],[26938,31470,1],[23506,31470,1],[28948,30246,1],[27384,22766,1],[27016,37618,1],[25843,27091,1],[26974,27118,1],[25001,27064,1],[24205,14035,1],[17655,22739,1],[17149,27064,1],[26064,36230,1],[20309,22658,1],[19835,27091,1],[21703,35768,1],[18791,31498,1],[19601,31443,1],[19453,27064,1],[16597,14035,1],[10322,35795,1],[9973,22739,1],[13202,18414,1],[12926,35768,1],[13657,31416,1],[12116,22766,1],[11827,22658,1],[12204,37645,1],[11072,35850,1],[9867,14035,1],[3390,18387,1],[3096,31443,1],[6357,22766,1],[6983,27064,1],[5870,31416,1],[17416,36557,1],[4683,36475,1],[4398,31389,1],[3786,22739,1],[2355,18387,1],[3211,13981,1],[46492,37590,1],[53171,27037,1],[54510,14008,1],[53737,22739,1],[52702,31389,1],[51759,5195,1],[55333,9683,1],[45480,35931,1],[45246,22685,1],[47431,31389,1],[46975,18306,1],[45485,27118,1],[45710,5304,1],[47835,5277,1],[22650,36421,1],[37113,31443,1],[38125,18414,1],[35080,36366,1],[37301,27064,1],[37660,18414,1],[38700,35768,1],[40623,22766,1],[36092,33701,1],[38893,27037,1],[39813,14035,1],[38493,27091,1],[39312,14035,1],[37159,27064,1],[37320,9683,1],[39302,9574,1],[21316,36339,1],[30664,31470,1],[30935,18306,1],[30848,22739,1],[33874,22685,1],[35977,29838,1],[33313,14035,1],[19182,36285,1],[32816,27037,1],[32402,14035,1],[19283,37590,1],[29058,28587,1]];
+
+      // =========================================================================
+      // 2. EXACT OPENROAD GEOMETRY (1 unit = 1000 µm = 1 mm)
+      // =========================================================================
+      const DIE_W = 7.300, DIE_H = 5.000;
+      const PKG_W = 10.000, PKG_H = 10.000, PKG_Z = 0.850;
+      const DAP_W = 7.900, DAP_H = 5.600;
+      const MACRO_W = 0.6831, MACRO_H = 0.41654;
+      const MACRO_X0 = 0.100, MACRO_Y0 = 0.100, GRID_COLS = 10, GRID_ROWS = 8;
+      let channelUm = 20;
+      let PITCH_X = MACRO_W + channelUm / 1000, PITCH_Y = MACRO_H + channelUm / 1000;
+
+      const toWX = (mmX) => mmX - DIE_W * 0.5;
+      const toWZ = (mmY) => -(mmY - DIE_H * 0.5);
+
+      const macroNames = [];
+      for (let i = 0; i < 64; i++) macroNames.push({ name: `sram_inst.g_bank[${i}].u_macro`, kind: 'SRAM', bank: i, base: '0x2000_0000' });
+      for (let i = 0; i < 16; i++) macroNames.push({ name: `tcm_inst.u_tcm.g_bank[${i}].u_macro`, kind: 'TCM', bank: i, base: '0x0001_0000' });
+      macroNames.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+
+      const macros = macroNames.map((m, idx) => {
+        const col = idx % GRID_COLS, row = Math.floor(idx / GRID_COLS);
+        const x0 = MACRO_X0 + col * PITCH_X, y0 = MACRO_Y0 + row * PITCH_Y;
+        return { ...m, idx, col, row, x0, y0, cx: toWX(x0 + MACRO_W * 0.5), cz: toWZ(y0 + MACRO_H * 0.5), w: MACRO_W, h: MACRO_H };
+      });
+
+      const logicBlocks = [
+        { id: 'bootrom', title: 'Boot ROM Zone (16 KiB Std-Cell Logic)', badge: '0x0000_0000', desc: '16 KiB Boot ROM synthesized into standard-cell logic (~4,096 words).', meta: { Address: '0x0000_0000', Ports: '2R 0W', Status: 'Preload-free boot PASS' }, x0: 0.15, y0: 3.62, w: 1.70, h: 1.28, color: [0.64, 0.44, 0.94] },
+        { id: 'core',    title: 'RV32IM Core + Kogge-Stone Zone', badge: '50 MHz · 20 ns', desc: '5-state multi-cycle RV32IM CPU, regfile, iterative S_DIV, and Kogge-Stone add32.', meta: { ISA: 'RV32IM (M-mode)', Synth_WNS: '+1.8265 ns', Cone: 'ir -> rf -> divneg' }, x0: 1.95, y0: 3.62, w: 2.05, h: 1.28, color: [0.22, 0.58, 0.96] },
+        { id: 'fabric',  title: 'AXI4-Lite 1×6 + CLINT/PLIC Zone', badge: '1M×6S · 8 IRQ', desc: 'req/gnt bridge, AXI4-Lite interconnect, APB bridge, and CLINT/PLIC.', meta: { INTC: '0x8000_0000', APB: '0x5000_0000', Nets: '155,535 total' }, x0: 4.10, y0: 3.62, w: 1.50, h: 1.28, color: [0.95, 0.62, 0.18] },
+        { id: 'periph',  title: '9 APB Peripherals + QSPI + JTAG', badge: 'GPIO/UART/I2C/SPI/PWM', desc: 'GPIO, UART, I2C, SPI, PWM, Timer, Watchdog, I2S, QSPI Flash, Power Mgr, JTAG.', meta: { QSPI: '0x4000_0000', I2C: '100 kHz std', WDOG: '16-cycle pulse' }, x0: 5.70, y0: 3.62, w: 1.45, h: 1.28, color: [0.16, 0.80, 0.68] }
+      ];
+
+      const qfnSignalMap = [
+        'VDD_CORE (1.0V)', 'VSS_GND', 'clk (50MHz)', 'reset_n', 'jtag_tck', 'jtag_tms', 'jtag_tdi', 'jtag_tdo',
+        'jtag_trst_n', 'wdog_reset_n_out', 'core_clk_en_o', 'wake_req', 'wake_ack', 'uart_tx', 'uart_rx', 'VDD_IO (1.8V)',
+        'VSS_GND', 'qspi_sck', 'qspi_cs_n', 'qspi_io[0]', 'qspi_io[1]', 'qspi_io[2]', 'qspi_io[3]', 'spi_sck',
+        'spi_mosi', 'spi_miso', 'spi_cs_n', 'i2c_scl', 'i2c_sda', 'i2s_bclk', 'i2s_lrclk', 'VDD_PERIPH (3.3V)',
+        'VSS_GND', 'i2s_dout', 'i2s_din', 'pwm_out[0]', 'pwm_out[1]', 'pwm_out[2]', 'pwm_out[3]', 'gpio[0]',
+        'gpio[1]', 'gpio[2]', 'gpio[3]', 'gpio[4]', 'gpio[5]', 'gpio[6]', 'gpio[7]', 'VDD_IO (1.8V)',
+        'VSS_GND', 'gpio[8]', 'gpio[9]', 'gpio[10]', 'gpio[11]', 'gpio[12]', 'gpio[13]', 'gpio[14]',
+        'gpio[15]', 'VDD_CORE (1.0V)', 'VSS_GND', 'NC / Spare IO', 'NC / Spare IO', 'NC / Spare IO', 'NC / Spare IO', 'VDD_PERIPH (3.3V)'
+      ];
+
+      // =========================================================================
+      // 3. LAYERS & VIEW STATE
+      // =========================================================================
+      const layers = [
+        { id: 'pkg',    name: 'QFN-64 Epoxy Mold Cap (Projected)',  color: '#4b5563', visible: true,  explodeMul: 2.35 },
+        { id: 'wires',  name: '64 Gold Bond Wires (Projected)',      color: '#fbbf24', visible: true,  explodeMul: 1.95 },
+        { id: 'cts',    name: 'Clock Tree (CTS: 4 Roots, 17-Level)', color: '#22d3ee', visible: true,  explodeMul: 1.65 },
+        { id: 'met5',   name: 'met5 (H) Power Grid + 2,440 via4',    color: '#f59e0b', visible: true,  explodeMul: 1.45 },
+        { id: 'met4',   name: 'met4 (V) Bus Trunks & PG Rails',      color: '#ec4899', visible: true,  explodeMul: 1.20 },
+        { id: 'met3',   name: 'met3 (H) Horizontal Signal & Clock',  color: '#a3e635', visible: true,  explodeMul: 0.95 },
+        { id: 'met2',   name: 'met2 (V) Macro-Column Signal Buses',  color: '#22c55e', visible: true,  explodeMul: 0.70 },
+        { id: 'met1',   name: 'met1 (H) + li1 Local & Cell Rails',   color: '#ef4444', visible: true,  explodeMul: 0.45 },
+        { id: 'inst',   name: '150,795 Real Std-Cell Instances',     color: '#3b82f6', visible: true,  explodeMul: 0.25 },
+        { id: 'macros', name: '80 SRAM/TCM Macros (10×8 Grid)',      color: '#14b8a6', visible: true,  explodeMul: 0.15 },
+        { id: 'die',    name: 'Silicon Die (nwell/pwell) + I/O Ring',color: '#334155', visible: true,  explodeMul: -0.20 },
+        { id: 'leads',  name: 'QFN-64 Copper Leadframe + DAP',       color: '#d97706', visible: true,  explodeMul: -0.75 },
+      ];
+
+      let activeNetMode = 'all';
+      let pkgMode = 'cutaway';
+      let explodeAmt = 0.0;
+      let showCongestion = false;
+      let showLabels = true;
+      let showCellKind = [true, true, true, true];
+      let selectedItem = null;
+      let hoveredItem = null;
+      let focusedMacroIdx = 0;
+
+      // =========================================================================
+      // 4. WEBGL ENGINE
+      // =========================================================================
+      const canvas = document.getElementById('glCanvas');
+      const gl = canvas.getContext('webgl', { antialias: true, alpha: true }) || canvas.getContext('experimental-webgl');
+
+      const vsSource = `
+        attribute vec3 aPos; attribute vec3 aNorm; attribute vec4 aCol;
+        uniform mat4 uMVP; uniform mat4 uModel;
+        varying vec3 vNorm; varying vec3 vWorld; varying vec4 vCol;
+        void main() {
+          vec4 wp = uModel * vec4(aPos, 1.0);
+          vWorld = wp.xyz; vNorm = mat3(uModel) * aNorm; vCol = aCol;
+          gl_Position = uMVP * vec4(aPos, 1.0);
+        }
+      `;
+      const fsSource = `
+        precision mediump float;
+        varying vec3 vNorm; varying vec3 vWorld; varying vec4 vCol;
+        uniform vec3 uCamPos; uniform float uHighlight; uniform float uAlphaMul;
+        void main() {
+          vec3 N = normalize(vNorm);
+          vec3 V = normalize(uCamPos - vWorld);
+          vec3 L1 = normalize(vec3(0.55, 0.88, 0.42));
+          vec3 L2 = normalize(vec3(-0.62, 0.42, -0.58));
+          float diff1 = max(dot(N, L1), 0.0);
+          float diff2 = max(dot(N, L2), 0.0) * 0.42;
+          float hemi = 0.5 + 0.5 * N.y;
+          vec3 H1 = normalize(L1 + V);
+          float spec = pow(max(dot(N, H1), 0.0), 34.0) * 0.34;
+          vec3 ambient = mix(vec3(0.22, 0.24, 0.30), vec3(0.42, 0.46, 0.52), hemi);
+          vec3 col = vCol.rgb * (ambient + diff1 * 0.78 + diff2) + vec3(spec);
+          if (uHighlight > 0.5) col = mix(col, vec3(1.0, 0.94, 0.32), 0.48);
+          gl_FragColor = vec4(col, vCol.a * uAlphaMul);
+        }
+      `;
+      function compileShader(t, src) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const loc = {
+        aPos: gl.getAttribLocation(prog, 'aPos'), aNorm: gl.getAttribLocation(prog, 'aNorm'), aCol: gl.getAttribLocation(prog, 'aCol'),
+        uMVP: gl.getUniformLocation(prog, 'uMVP'), uModel: gl.getUniformLocation(prog, 'uModel'),
+        uCamPos: gl.getUniformLocation(prog, 'uCamPos'), uHighlight: gl.getUniformLocation(prog, 'uHighlight'), uAlphaMul: gl.getUniformLocation(prog, 'uAlphaMul'),
+      };
+
+      const mat4 = {
+        translate: (x, y, z) => [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1],
+        mul: (a, b) => {
+          const out = new Array(16);
+          for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+            out[c*4+r] = a[r]*b[c*4] + a[4+r]*b[c*4+1] + a[8+r]*b[c*4+2] + a[12+r]*b[c*4+3];
+          return out;
+        },
+        perspective: (fov, aspect, near, far) => {
+          const f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+          return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];
+        },
+        lookAt: (eye, target, up) => {
+          let zx = eye[0]-target[0], zy = eye[1]-target[1], zz = eye[2]-target[2];
+          let len = Math.hypot(zx, zy, zz) || 1; zx/=len; zy/=len; zz/=len;
+          let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+          len = Math.hypot(xx, xy, xz) || 1; xx/=len; xy/=len; xz/=len;
+          let yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+          return [xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0, -(xx*eye[0]+xy*eye[1]+xz*eye[2]), -(yx*eye[0]+yy*eye[1]+yz*eye[2]), -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1];
+        }
+      };
+
+      class MeshBuilder {
+        constructor() { this.pos = []; this.norm = []; this.col = []; this.idx = []; }
+        addBox(cx, cy, cz, sx, sy, sz, rgba) {
+          const hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+          const [r, g, b, a = 1] = rgba;
+          const faces = [
+            { n: [0, 1, 0], v: [[-hx,hy,-hz], [-hx,hy,hz], [hx,hy,hz], [hx,hy,-hz]] },
+            { n: [0,-1, 0], v: [[-hx,-hy,hz], [-hx,-hy,-hz], [hx,-hy,-hz], [hx,-hy,hz]] },
+            { n: [0, 0, 1], v: [[-hx,-hy,hz], [hx,-hy,hz], [hx,hy,hz], [-hx,hy,hz]] },
+            { n: [0, 0,-1], v: [[hx,-hy,-hz], [-hx,-hy,-hz], [-hx,hy,-hz], [hx,hy,-hz]] },
+            { n: [1, 0, 0], v: [[hx,-hy,hz], [hx,-hy,-hz], [hx,hy,-hz], [hx,hy,hz]] },
+            { n: [-1,0, 0], v: [[-hx,-hy,-hz], [-hx,-hy,hz], [-hx,hy,hz], [-hx,hy,-hz]] },
+          ];
+          for (const f of faces) {
+            const base = this.pos.length / 3;
+            for (const p of f.v) { this.pos.push(cx+p[0], cy+p[1], cz+p[2]); this.norm.push(f.n[0], f.n[1], f.n[2]); this.col.push(r, g, b, a); }
+            this.idx.push(base, base+1, base+2, base, base+2, base+3);
+          }
+        }
+        addQuadTube(p0, p1, radius, rgba) {
+          const dx = p1[0]-p0[0], dy = p1[1]-p0[1], dz = p1[2]-p0[2];
+          const len = Math.hypot(dx, dy, dz) || 1;
+          const dir = [dx/len, dy/len, dz/len];
+          const up = Math.abs(dir[1]) < 0.9 ? [0,1,0] : [1,0,0];
+          let ux = up[1]*dir[2] - up[2]*dir[1], uy = up[2]*dir[0] - up[0]*dir[2], uz = up[0]*dir[1] - up[1]*dir[0];
+          const ul = Math.hypot(ux, uy, uz) || 1; ux/=ul; uy/=ul; uz/=ul;
+          const vx = dir[1]*uz - dir[2]*uy, vy = dir[2]*ux - dir[0]*uz, vz = dir[0]*uy - dir[1]*ux;
+          const ring = (p) => [[p[0]+ux*radius,p[1]+uy*radius,p[2]+uz*radius],[p[0]+vx*radius,p[1]+vy*radius,p[2]+vz*radius],[p[0]-ux*radius,p[1]-uy*radius,p[2]-uz*radius],[p[0]-vx*radius,p[1]-vy*radius,p[2]-vz*radius]];
+          const r0 = ring(p0), r1 = ring(p1), norms = [[ux,uy,uz],[vx,vy,vz],[-ux,-uy,-uz],[-vx,-vy,-vz]], [r,g,b,a=1] = rgba;
+          for (let i = 0; i < 4; i++) {
+            const j = (i + 1) % 4, n = [norms[i][0]+norms[j][0], norms[i][1]+norms[j][1], norms[i][2]+norms[j][2]], nl = Math.hypot(n[0],n[1],n[2]) || 1;
+            const base = this.pos.length / 3;
+            for (const pt of [r0[i], r0[j], r1[j], r1[i]]) { this.pos.push(pt[0], pt[1], pt[2]); this.norm.push(n[0]/nl, n[1]/nl, n[2]/nl); this.col.push(r, g, b, a); }
+            this.idx.push(base, base+1, base+2, base, base+2, base+3);
+          }
+        }
+        upload() {
+          const mkBuf = (t, data, T) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, new T(data), gl.STATIC_DRAW); return b; };
+          return { pos: mkBuf(gl.ARRAY_BUFFER, this.pos, Float32Array), norm: mkBuf(gl.ARRAY_BUFFER, this.norm, Float32Array), col: mkBuf(gl.ARRAY_BUFFER, this.col, Float32Array), idx: mkBuf(gl.ELEMENT_ARRAY_BUFFER, this.idx, Uint16Array), count: this.idx.length };
+        }
+      }
+      class MultiMesh {
+        constructor() { this.chunks = [new MeshBuilder()]; }
+        cur(v = 24) { let c = this.chunks[this.chunks.length - 1]; if ((c.pos.length / 3) + v > 60000) { c = new MeshBuilder(); this.chunks.push(c); } return c; }
+        addBox(cx, cy, cz, sx, sy, sz, rgba) { this.cur(24).addBox(cx, cy, cz, sx, sy, sz, rgba); }
+        addQuadTube(p0, p1, r, rgba) { this.cur(16).addQuadTube(p0, p1, r, rgba); }
+        upload() { return this.chunks.filter(c => c.idx.length > 0).map(c => c.upload()); }
+      }
+
+      // =========================================================================
+      // 5. BUILD GEOMETRY (DIE + 80 MACROS + 3,520 REAL STD-CELL INSTANCES + METALS)
+      // =========================================================================
+      const pickables = [];
+      function makeSingleBoxMesh(cx, cy, cz, sx, sy, sz, rgba) { const m = new MultiMesh(); m.addBox(cx, cy, cz, sx, sy, sz, rgba); return m.upload(); }
+
+      // Die Substrate + I/O Ring
+      const dieMesh = new MultiMesh();
+      dieMesh.addBox(0, 0.055, 0, DIE_W, 0.11, DIE_H, [0.16, 0.20, 0.27, 1.0]);
+      dieMesh.addBox(0, 0.114, 0, DIE_W - 0.02, 0.008, DIE_H - 0.02, [0.11, 0.16, 0.24, 1.0]);
+      const diePadCoords = [];
+      const padMargin = 0.07;
+      for (let side = 0; side < 4; side++) {
+        for (let k = 0; k < 16; k++) {
+          const pinNum = side * 16 + k + 1, t = (k + 0.5) / 16;
+          let px, pz, pw, ph;
+          if (side === 0) { px = -DIE_W*0.5 + padMargin; pz = -DIE_H*0.5 + 0.26 + t*(DIE_H - 0.52); pw = 0.085; ph = 0.055; }
+          else if (side === 1) { px = -DIE_W*0.5 + 0.35 + t*(DIE_W - 0.70); pz = DIE_H*0.5 - padMargin; pw = 0.065; ph = 0.085; }
+          else if (side === 2) { px = DIE_W*0.5 - padMargin; pz = DIE_H*0.5 - 0.26 - t*(DIE_H - 0.52); pw = 0.085; ph = 0.055; }
+          else { px = DIE_W*0.5 - 0.35 - t*(DIE_W - 0.70); pz = -DIE_H*0.5 + padMargin; pw = 0.065; ph = 0.085; }
+          const sig = qfnSignalMap[pinNum - 1];
+          const col = sig.startsWith('VDD') ? [0.96, 0.45, 0.20, 1] : sig.startsWith('VSS') ? [0.32, 0.66, 0.96, 1] : [0.90, 0.76, 0.32, 1];
+          dieMesh.addBox(px, 0.128, pz, pw, 0.018, ph, col);
+          diePadCoords.push({ pinNum, sig, px, pz, side });
+        }
+      }
+      const gpuDie = dieMesh.upload();
+
+      // 80 Macros (local-origin meshes translated dynamically by macro.cx/cz for live channel spacing!)
+      const macroPickables = [];
+      macros.forEach((m) => {
+        const isTCM = m.kind === 'TCM';
+        const baseCol = isTCM ? [0.14, 0.74, 0.65, 1.0] : [0.88, 0.42, 0.58, 1.0];
+        const subCol  = isTCM ? [0.10, 0.56, 0.49, 1.0] : [0.72, 0.30, 0.46, 1.0];
+        const mm = new MultiMesh();
+        mm.addBox(0, 0.145, 0, m.w, 0.044, m.h, baseCol);
+        mm.addBox(-m.w * 0.22, 0.170, 0, m.w * 0.36, 0.005, m.h * 0.80, subCol);
+        mm.addBox( m.w * 0.22, 0.170, 0, m.w * 0.36, 0.005, m.h * 0.80, subCol);
+        // Subtle perimeter vccd1/vssd1 met4 strip hint on every macro
+        mm.addBox(-m.w * 0.5 + 0.004, 0.171, 0, 0.004, 0.004, m.h * 0.94, [0.96, 0.76, 0.22, 0.85]);
+        mm.addBox( m.w * 0.5 - 0.004, 0.171, 0, 0.004, 0.004, m.h * 0.94, [0.96, 0.76, 0.22, 0.85]);
+        const mesh = mm.upload();
+        const item = {
+          id: `macro_${m.idx}`, type: 'macro', layerId: 'macros', macroRef: m,
+          title: m.name, badge: `${m.kind} 2 KiB`,
+          desc: `${m.kind} bank #${m.bank} — sky130_sram_2kbyte_1rw1r_32x512_8 (512×32-bit, 1RW+1R) at row ${m.row}, col ${m.col}. Internal met1–met4 OBS blockage; 123 perimeter signal pins + vccd1/vssd1 rails.`,
+          meta: {
+            'Origin': `(${(m.x0*1000).toFixed(0)}, ${(m.y0*1000).toFixed(0)}) µm`,
+            'Size': '683.1 × 416.54 µm',
+            'Channel Gap': `${channelUm} µm (${Math.floor(channelUm/0.46)} met2 / ${Math.floor(channelUm/0.92)} met4 tracks)`,
+            'Base Addr': m.base,
+            'Clock Pins': 'clk0 & clk1 (CTS)'
+          },
+          bounds: [m.cx - m.w*0.5, 0.123, m.cz - m.h*0.5, m.cx + m.w*0.5, 0.172, m.cz + m.h*0.5],
+          focus: [m.cx, 0.16, m.cz], mesh,
+        };
+        pickables.push(item);
+        macroPickables.push(item);
+      });
+
+      // Dynamic Channel Corridor Mesh between 10x8 macros (20 um measured baseline -> 60 um exploration)
+      function buildChannelMesh(chUm) {
+        const mm = new MultiMesh();
+        const chMm = chUm / 1000;
+        const px = MACRO_W + chMm, py = MACRO_H + chMm;
+        const totalW = (GRID_COLS - 1) * px + MACRO_W;
+        const totalH = (GRID_ROWS - 1) * py + MACRO_H;
+        const floorCol = [0.16, 0.78, 0.62, 0.22];
+        const laneColM2 = [0.22, 0.88, 0.56, 0.45];
+        const laneColM4 = [0.94, 0.36, 0.72, 0.48];
+        // 9 Vertical X-channel corridors (between columns)
+        for (let c = 0; c < GRID_COLS - 1; c++) {
+          const gapCx = toWX(MACRO_X0 + (c + 1) * px - chMm * 0.5);
+          const spanCz = toWZ(MACRO_Y0 + totalH * 0.5);
+          mm.addBox(gapCx, 0.129, spanCz, chMm, 0.002, totalH, floorCol);
+          // met2 & met4 parallel routing track guide strips inside each channel
+          const subOffsets = [-0.28, 0.0, 0.28];
+          subOffsets.forEach((f, si) => {
+            mm.addBox(gapCx + f * chMm, 0.133, spanCz, Math.max(0.0022, chMm * 0.09), 0.002, totalH, si === 1 ? laneColM4 : laneColM2);
+          });
+        }
+        // 7 Horizontal Y-channel corridors (between rows)
+        for (let r = 0; r < GRID_ROWS - 1; r++) {
+          const gapCz = toWZ(MACRO_Y0 + (r + 1) * py - chMm * 0.5);
+          const spanCx = toWX(MACRO_X0 + totalW * 0.5);
+          mm.addBox(spanCx, 0.129, gapCz, totalW, 0.002, chMm, floorCol);
+          mm.addBox(spanCx, 0.132, gapCz, totalW, 0.002, Math.max(0.0022, chMm * 0.12), [0.55, 0.88, 0.24, 0.42]);
+        }
+        // Bright caliper marker at bottom gap between bank[0] (col 0) and bank[1] (col 1)
+        const c0GapX = toWX(MACRO_X0 + px - chMm * 0.5);
+        const c0GapZ = toWZ(MACRO_Y0 + MACRO_H * 0.5);
+        mm.addBox(c0GapX, 0.137, c0GapZ, chMm, 0.003, 0.012, [0.18, 0.92, 0.96, 0.95]);
+        mm.addBox(c0GapX - chMm * 0.5, 0.141, c0GapZ, 0.003, 0.012, 0.040, [0.18, 0.92, 0.96, 0.95]);
+        mm.addBox(c0GapX + chMm * 0.5, 0.141, c0GapZ, 0.003, 0.012, 0.040, [0.18, 0.92, 0.96, 0.95]);
+        return mm.upload();
+      }
+      let gpuChannels = buildChannelMesh(channelUm);
+
+      // Detailed Macro Pin-Level 3D Geometry (local coordinates for sky130_sram_2kbyte_1rw1r_32x512_8)
+      function buildMacroPinDetail(chUm) {
+        const mm = new MultiMesh();
+        const chMm = chUm / 1000;
+        const lxToX = (lx) => lx - MACRO_W * 0.5;
+        const lyToZ = (ly) => -(ly - MACRO_H * 0.5);
+
+        // 1. Internal met1-met4 OBS blockage canopy + 6 um perimeter keepout halo
+        mm.addBox(0, 0.176, 0, MACRO_W - 0.012, 0.006, MACRO_H - 0.012, [0.16, 0.19, 0.28, 0.62]);
+        for (let i = -5; i <= 5; i++) {
+          mm.addBox(0, 0.180, i * 0.034, MACRO_W - 0.022, 0.002, 0.007, [0.35, 0.42, 0.58, 0.72]);
+        }
+
+        // 2. Left & Right vccd1 (VDD) / vssd1 (VSS) met4 rails + M4M5_PR vias (via4)
+        const rails = [
+          { lx: 0.00223, col: [0.14, 0.85, 0.95, 0.98] }, // left vssd1
+          { lx: 0.00563, col: [0.96, 0.76, 0.18, 0.98] }, // left vccd1
+          { lx: 0.67747, col: [0.96, 0.76, 0.18, 0.98] }, // right vccd1
+          { lx: 0.68087, col: [0.14, 0.85, 0.95, 0.98] }, // right vssd1
+        ];
+        rails.forEach((r) => {
+          const wx = lxToX(r.lx);
+          mm.addBox(wx, 0.179, 0, 0.0028, 0.008, MACRO_H * 0.96, r.col);
+          for (let v = 0; v < 12; v++) {
+            const vz = lyToZ(0.020 + v * 0.034);
+            mm.addBox(wx, 0.186, vz, 0.0036, 0.005, 0.0036, [1.0, 0.92, 0.45, 0.98]);
+          }
+        });
+
+        // Helper for perimeter pins + short channel escape stubs
+        const escapeStub = Math.min(chMm * 0.42, 0.014);
+        const addPin = (lx, ly, edge, col, pw = 0.0038, ph = 0.014) => {
+          const px = lxToX(lx), pz = lyToZ(ly);
+          const sx = (edge === 'L' || edge === 'R') ? 0.0065 : pw;
+          const sz = (edge === 'B' || edge === 'T') ? 0.0065 : pw;
+          mm.addBox(px, 0.175 + ph * 0.5, pz, sx, ph, sz, col);
+          // Outward met2/met3 escape stub into surrounding channel
+          const stubCol = [col[0], col[1], col[2], 0.72];
+          if (edge === 'B') mm.addBox(px, 0.178, pz + escapeStub * 0.5 + 0.003, 0.0022, 0.003, escapeStub, stubCol);
+          if (edge === 'T') mm.addBox(px, 0.178, pz - escapeStub * 0.5 - 0.003, 0.0022, 0.003, escapeStub, stubCol);
+          if (edge === 'L') mm.addBox(px - escapeStub * 0.5 - 0.003, 0.178, pz, escapeStub, 0.003, 0.0022, stubCol);
+          if (edge === 'R') mm.addBox(px + escapeStub * 0.5 + 0.003, 0.178, pz, escapeStub, 0.003, 0.0022, stubCol);
+        };
+
+        const cAddr = [0.22, 0.72, 0.98, 1.0];
+        const cWmsk = [0.68, 0.42, 0.98, 1.0];
+        const cDin  = [0.16, 0.88, 0.52, 1.0];
+        const cDout = [0.98, 0.58, 0.18, 1.0];
+        const cCtrl = [0.96, 0.28, 0.68, 1.0];
+        const cClk  = [0.10, 0.96, 1.00, 1.0];
+
+        // Bottom edge (ly = 0.00053): addr0[0..1], wmask0[0..3], din0[0..31], dout0[0..31], addr1[7..8]
+        addPin(0.08043, 0.00053, 'B', cAddr, 0.0036, 0.018);
+        addPin(0.08587, 0.00053, 'B', cAddr, 0.0036, 0.018);
+        [0.09131, 0.09811, 0.10287, 0.10899].forEach(lx => addPin(lx, 0.00053, 'B', cWmsk, 0.0036, 0.018));
+        for (let b = 0; b < 32; b++) addPin(0.11579 + b * ((0.29599 - 0.11579) / 31), 0.00053, 'B', cDin, 0.0034, 0.016);
+        for (let b = 0; b < 32; b++) addPin(0.32000 + b * ((0.55000 - 0.32000) / 31), 0.00053, 'B', cDout, 0.0034, 0.016);
+        addPin(0.61627, 0.00053, 'B', cAddr, 0.0036, 0.018);
+        addPin(0.61695, 0.00053, 'B', cAddr, 0.0036, 0.018);
+
+        // Left edge (lx = 0.00053): csb0, clk0, web0, addr0[2..8]
+        addPin(0.00053, 0.04031, 'L', cCtrl, 0.0044, 0.020);
+        addPin(0.00053, 0.04167, 'L', cClk,  0.0052, 0.026);
+        addPin(0.00053, 0.04983, 'L', cCtrl, 0.0044, 0.020);
+        for (let b = 0; b < 7; b++) addPin(0.00053, 0.14095 + b * ((0.18447 - 0.14095) / 6), 'L', cAddr, 0.0038, 0.018);
+
+        // Right edge (lx = 0.68257): addr1[2..6], csb1
+        for (let b = 0; b < 5; b++) addPin(0.68257, 0.06819 + b * ((0.09675 - 0.06819) / 4), 'R', cAddr, 0.0038, 0.018);
+        addPin(0.68257, 0.39595, 'R', cCtrl, 0.0044, 0.020);
+
+        // Top edge (ly = 0.41601): dout1[0..31], addr1[0..1], clk1
+        for (let b = 0; b < 32; b++) addPin(0.12000 + b * ((0.52000 - 0.12000) / 31), 0.41601, 'T', cDout, 0.0034, 0.016);
+        addPin(0.59247, 0.41601, 'T', cAddr, 0.0038, 0.018);
+        addPin(0.59859, 0.41601, 'T', cAddr, 0.0038, 0.018);
+        addPin(0.65435, 0.41601, 'T', cClk,  0.0052, 0.026);
+
+        // 3. Adjacent Channel Gap Bridge Caliper (showing exact chUm gap to next macro)
+        const rightEdge = MACRO_W * 0.5;
+        mm.addBox(rightEdge + chMm * 0.5, 0.172, 0, chMm, 0.003, 0.014, [0.18, 0.92, 0.96, 0.92]);
+        const topEdge = -MACRO_H * 0.5;
+        mm.addBox(0, 0.172, topEdge - chMm * 0.5, 0.014, 0.003, chMm, [0.18, 0.92, 0.96, 0.92]);
+
+        return mm.upload();
+      }
+      let gpuMacroPinDetail = buildMacroPinDetail(channelUm);
+
+      function updateMacroLayout(chUm) {
+        channelUm = chUm;
+        PITCH_X = MACRO_W + chUm / 1000;
+        PITCH_Y = MACRO_H + chUm / 1000;
+        const covPct = ((MACRO_W * MACRO_H) / (PITCH_X * PITCH_Y)) * 100;
+        const met2Tracks = Math.floor(chUm / 0.46);
+        const met4Tracks = Math.floor(chUm / 0.92);
+
+        macroPickables.forEach((item) => {
+          const m = item.macroRef;
+          m.x0 = MACRO_X0 + m.col * PITCH_X;
+          m.y0 = MACRO_Y0 + m.row * PITCH_Y;
+          m.cx = toWX(m.x0 + MACRO_W * 0.5);
+          m.cz = toWZ(m.y0 + MACRO_H * 0.5);
+          item.bounds = [m.cx - m.w * 0.5, 0.123, m.cz - m.h * 0.5, m.cx + m.w * 0.5, 0.172, m.cz + m.h * 0.5];
+          item.focus = [m.cx, 0.16, m.cz];
+          item.meta['Origin'] = `(${(m.x0 * 1000).toFixed(0)}, ${(m.y0 * 1000).toFixed(0)}) µm`;
+          item.meta['Channel Gap'] = `${chUm} µm (${met2Tracks} met2 / ${met4Tracks} met4 tracks)`;
+        });
+
+        gpuChannels = buildChannelMesh(chUm);
+        gpuMacroPinDetail = buildMacroPinDetail(chUm);
+
+        const chValEl = document.getElementById('channelVal');
+        const chReadEl = document.getElementById('channelReadout');
+        if (chValEl) chValEl.textContent = `${chUm} µm`;
+        if (chReadEl) chReadEl.textContent = `Pitch ${(PITCH_X * 1000).toFixed(1)}×${(PITCH_Y * 1000).toFixed(1)} µm · Cov ${covPct.toFixed(1)}% · ${met2Tracks} met2 / ${met4Tracks} met4 tracks`;
+        if (selectedItem && selectedItem.type === 'macro') updateInspector(selectedItem);
+      }
+
+      // Floorplan Subsystem Pads (low subtle plinths beneath the real 150,795 standard-cell cloud!)
+      logicBlocks.forEach((b) => {
+        const cx = toWX(b.x0 + b.w * 0.5), cz = toWZ(b.y0 + b.h * 0.5);
+        const mesh = makeSingleBoxMesh(cx, 0.124, cz, b.w, 0.008, b.h, [b.color[0]*0.6, b.color[1]*0.6, b.color[2]*0.6, 0.45]);
+        pickables.push({
+          id: `logic_${b.id}`, type: 'logic', layerId: 'inst',
+          title: b.title, badge: b.badge, desc: b.desc, meta: b.meta,
+          bounds: [cx - b.w*0.5, 0.120, cz - b.h*0.5, cx + b.w*0.5, 0.18, cz + b.h*0.5],
+          focus: [cx, 0.16, cz], mesh,
+        });
+      });
+
+      // REAL STANDARD-CELL INSTANCES: 4 separate GPU meshes (0=Logic, 1=Buf, 2=Flops, 3=ClkBuf)
+      const cellMeshes = [new MultiMesh(), new MultiMesh(), new MultiMesh(), new MultiMesh()];
+      const cellPalette = [
+        [0.24, 0.56, 0.98, 0.96], // 0: Logic gates (Blue)
+        [0.98, 0.48, 0.14, 0.92], // 1: Resizer buffers (Amber/Orange)
+        [0.72, 0.36, 0.98, 0.98], // 2: Flip-flops dfxtp (Violet)
+        [0.14, 0.90, 0.98, 1.00], // 3: CTS clkbuf (Bright Cyan)
+      ];
+      const cellSizes = [
+        [0.036, 0.034, 0.028], // Logic gates
+        [0.026, 0.026, 0.022], // Buffers
+        [0.044, 0.048, 0.034], // Flops (slightly taller so sequential registers stand out)
+        [0.038, 0.042, 0.030], // Clkbufs
+      ];
+      CELL_DATA.forEach(([x100, y100, k]) => {
+        const wx = toWX(x100 / 10000);
+        const wz = toWZ(y100 / 10000);
+        const [sx, sy, sz] = cellSizes[k];
+        cellMeshes[k].addBox(wx, 0.128 + sy * 0.5, wz, sx, sy, sz, cellPalette[k]);
+      });
+      const gpuCellsByKind = cellMeshes.map(m => m.upload());
+
+      // --- CTS 3D CLOCK TREE ---
+      const ctsMesh = new MultiMesh();
+      const ctsRootCol = [1.0, 0.92, 0.22, 1.0], ctsSpineCol = [0.12, 0.88, 1.0, 1.0], ctsBranchCol = [0.22, 0.72, 0.98, 0.96], ctsBufCol = [0.98, 0.55, 0.15, 1.0], ctsLeafCol = [0.40, 0.96, 0.88, 0.95];
+      const clkPin = diePadCoords[2];
+      const rootHub = [toWX(3.62), 0.275, toWZ(4.32)];
+      ctsMesh.addQuadTube([clkPin.px, 0.145, clkPin.pz], [clkPin.px, 0.275, clkPin.pz], 0.020, ctsRootCol);
+      ctsMesh.addQuadTube([clkPin.px, 0.275, clkPin.pz], rootHub, 0.024, ctsRootCol);
+      const roots = [
+        { name: 'clk (Core & Macros)', pos: [toWX(2.90), 0.275, toWZ(4.32)], desc: 'Primary 50 MHz system clock root.' },
+        { name: 'clk_regs (Control Regs)', pos: [toWX(3.95), 0.275, toWZ(4.32)], desc: 'Clock root feeding CSR & control registers.' },
+        { name: 'apb_bridge.clk (APB Bus)', pos: [toWX(5.10), 0.275, toWZ(4.32)], desc: 'Clock root for AXI-to-APB bridge.' },
+        { name: 'apb_bridge.clk_regs (Periphs)', pos: [toWX(6.20), 0.275, toWZ(4.32)], desc: 'Clock root for APB peripheral banks.' },
+      ];
+      roots.forEach((rt, i) => {
+        ctsMesh.addQuadTube(rootHub, rt.pos, 0.022, ctsRootCol);
+        const m = makeSingleBoxMesh(rt.pos[0], rt.pos[1], rt.pos[2], 0.22, 0.075, 0.22, ctsRootCol);
+        pickables.push({
+          id: `cts_root_${i}`, type: 'cts', layerId: 'cts', title: `CTS Root: ${rt.name}`, badge: 'clkbuf_8 · 50 MHz',
+          desc: rt.desc + ' 17-level TritonCTS tree across met3–met5.',
+          meta: { 'Total Sinks': '3,514 flops + 160 macro', 'Clock Buffers': '7,651–8,053 clkbuf', 'Delay / Skew': '5.01–7.19 ns / 2.10 ns', 'Metals': 'met3 – met5' },
+          bounds: [rt.pos[0]-0.14, rt.pos[1]-0.05, rt.pos[2]-0.14, rt.pos[0]+0.14, rt.pos[1]+0.05, rt.pos[2]+0.14],
+          focus: rt.pos, mesh: m,
+        });
+      });
+      [1.03, 2.05, 2.94, 4.10, 5.20, 6.36].forEach((lx) => {
+        const subHub = [toWX(lx), 0.262, toWZ(4.02)];
+        ctsMesh.addQuadTube([toWX(lx), 0.275, toWZ(4.32)], subHub, 0.014, ctsSpineCol);
+        ctsMesh.addBox(subHub[0], subHub[1], subHub[2], 0.12, 0.04, 0.12, ctsBufCol);
+        for (const dz of [-0.26, 0.26]) {
+          const leaf = [subHub[0], 0.200, subHub[2] + dz];
+          ctsMesh.addQuadTube(subHub, [leaf[0], 0.262, leaf[2]], 0.010, ctsBranchCol);
+          ctsMesh.addQuadTube([leaf[0], 0.262, leaf[2]], leaf, 0.008, ctsLeafCol);
+        }
+      });
+      const spineTop = [toWX(3.62), 0.275, toWZ(4.32)], spineMid = [toWX(3.62), 0.275, toWZ(1.90)];
+      ctsMesh.addQuadTube(spineTop, spineMid, 0.024, ctsSpineCol);
+      ctsMesh.addBox(spineMid[0], spineMid[1], spineMid[2], 0.18, 0.06, 0.18, ctsBufCol);
+      for (let pair = 0; pair < 5; pair++) {
+        const colLeft = pair * 2, px = toWX(MACRO_X0 + colLeft * PITCH_X + PITCH_X - 0.01);
+        const trunkNode = [px, 0.268, toWZ(1.90)];
+        ctsMesh.addQuadTube(spineMid, trunkNode, 0.018, ctsSpineCol);
+        ctsMesh.addBox(trunkNode[0], trunkNode[1], trunkNode[2], 0.13, 0.048, 0.13, ctsBufCol);
+        ctsMesh.addQuadTube([px, 0.258, toWZ(MACRO_Y0 + 7*PITCH_Y + MACRO_H*0.5)], [px, 0.258, toWZ(MACRO_Y0 + MACRO_H*0.5)], 0.014, ctsBranchCol);
+        for (let r = 0; r < GRID_ROWS; r++) {
+          const ry = toWZ(MACRO_Y0 + r * PITCH_Y + MACRO_H * 0.5), rowHub = [px, 0.258, ry];
+          ctsMesh.addBox(rowHub[0], rowHub[1], rowHub[2], 0.075, 0.032, 0.075, ctsBufCol);
+          [colLeft, colLeft + 1].forEach((c) => {
+            const m = macros[r * GRID_COLS + c];
+            ctsMesh.addQuadTube(rowHub, [m.cx, 0.258, m.cz], 0.009, ctsBranchCol);
+            ctsMesh.addQuadTube([m.cx - 0.11, 0.258, m.cz], [m.cx - 0.11, 0.172, m.cz], 0.007, ctsLeafCol);
+            ctsMesh.addQuadTube([m.cx + 0.11, 0.258, m.cz], [m.cx + 0.11, 0.172, m.cz], 0.007, ctsLeafCol);
+            ctsMesh.addQuadTube([m.cx - 0.11, 0.258, m.cz], [m.cx + 0.11, 0.258, m.cz], 0.008, ctsBranchCol);
+            ctsMesh.addBox(m.cx - 0.11, 0.175, m.cz, 0.036, 0.018, 0.036, ctsLeafCol);
+            ctsMesh.addBox(m.cx + 0.11, 0.175, m.cz, 0.036, 0.018, 0.036, ctsLeafCol);
+          });
+        }
+      }
+      const gpuCts = ctsMesh.upload();
+
+      // --- METAL LAYERS (met1..met5) ---
+      const met1Mesh = new MultiMesh();
+      for (let i = 0; i < 20; i++) {
+        const y = 3.68 + (i / 19) * 1.20, isPG = i % 3 === 0;
+        met1Mesh.addBox(0, 0.205, toWZ(y), 7.00, 0.006, isPG ? 0.018 : 0.012, isPG ? [0.98, 0.72, 0.18, 0.88] : [0.94, 0.32, 0.30, 0.85]);
+      }
+      for (let r = 0; r < GRID_ROWS; r++) met1Mesh.addBox(toWX(3.60), 0.205, toWZ(MACRO_Y0 + r*PITCH_Y + MACRO_H*0.5), 6.90, 0.005, 0.010, [0.94, 0.32, 0.30, 0.65]);
+      const gpuMet1 = met1Mesh.upload();
+
+      const met2Mesh = new MultiMesh();
+      for (let c = 0; c < GRID_COLS; c++) {
+        const x = toWX(MACRO_X0 + c * PITCH_X + MACRO_W * 0.36);
+        met2Mesh.addBox(x, 0.222, toWZ(2.48), 0.018, 0.007, 4.65, [0.16, 0.84, 0.45, 0.90]);
+        met2Mesh.addBox(x + 0.15, 0.222, toWZ(2.48), 0.014, 0.007, 4.65, [0.16, 0.84, 0.45, 0.75]);
+      }
+      const gpuMet2 = met2Mesh.upload();
+
+      const met3Mesh = new MultiMesh();
+      for (let r = 0; r <= GRID_ROWS; r++) met3Mesh.addBox(toWX(3.60), 0.238, toWZ(MACRO_Y0 + r*PITCH_Y - 0.01), 6.98, 0.007, 0.018, [0.64, 0.90, 0.24, 0.88]);
+      const gpuMet3 = met3Mesh.upload();
+
+      const met4Mesh = new MultiMesh();
+      for (let c = 0; c < GRID_COLS; c++) met4Mesh.addBox(toWX(MACRO_X0 + c*PITCH_X + MACRO_W*0.65), 0.254, toWZ(2.48), 0.018, 0.008, 4.65, [0.92, 0.30, 0.56, 0.84]);
+      met4Mesh.addBox(-DIE_W*0.5 + 0.05, 0.256, 0, 0.036, 0.014, DIE_H - 0.12, [0.98, 0.72, 0.16, 0.95]);
+      met4Mesh.addBox( DIE_W*0.5 - 0.05, 0.256, 0, 0.036, 0.014, DIE_H - 0.12, [0.22, 0.76, 0.98, 0.95]);
+      met4Mesh.addBox(0, 0.256, -DIE_H*0.5 + 0.05, DIE_W - 0.12, 0.014, 0.036, [0.98, 0.72, 0.16, 0.95]);
+      met4Mesh.addBox(0, 0.256,  DIE_H*0.5 - 0.05, DIE_W - 0.12, 0.014, 0.036, [0.22, 0.76, 0.98, 0.95]);
+      for (let c = 0; c < GRID_COLS; c++) {
+        const mx = toWX(MACRO_X0 + c * PITCH_X);
+        for (let r = 0; r < GRID_ROWS; r++) {
+          const my = MACRO_Y0 + r * PITCH_Y + MACRO_H * 0.5;
+          met4Mesh.addBox(mx + 0.015, 0.246, toWZ(my), 0.012, 0.010, MACRO_H * 0.96, [0.98, 0.72, 0.16, 0.95]);
+          met4Mesh.addBox(mx + MACRO_W - 0.015, 0.246, toWZ(my), 0.012, 0.010, MACRO_H * 0.96, [0.22, 0.76, 0.98, 0.95]);
+        }
+      }
+      const gpuMet4 = met4Mesh.upload();
+
+      const met5Mesh = new MultiMesh();
+      for (let s = 0; s < 24; s++) {
+        const sy = 0.16 + (s / 23) * (DIE_H - 0.32);
+        met5Mesh.addBox(0, 0.282, toWZ(sy), DIE_W - 0.10, 0.014, 0.028, s % 2 === 0 ? [0.98, 0.74, 0.14, 0.94] : [0.20, 0.76, 0.98, 0.94]);
+      }
+      for (let c = 0; c < GRID_COLS; c++) {
+        const mx = toWX(MACRO_X0 + c * PITCH_X);
+        for (let r = 0; r < GRID_ROWS; r++) {
+          const my = MACRO_Y0 + r * PITCH_Y + MACRO_H * 0.5;
+          met5Mesh.addBox(mx + 0.015, 0.265, toWZ(my), 0.020, 0.036, 0.020, [1.0, 0.88, 0.28, 1.0]);
+          met5Mesh.addBox(mx + MACRO_W - 0.015, 0.265, toWZ(my), 0.020, 0.036, 0.020, [0.35, 0.88, 1.0, 1.0]);
+        }
+      }
+      const gpuMet5 = met5Mesh.upload();
+
+      // Congestion Overlay
+      const congMesh = new MultiMesh();
+      [[7.0,3.1,1.0],[0.1,1.8,0.98],[3.1,1.3,0.87],[0.2,3.1,0.84],[3.5,1.3,0.76],[3.6,0.7,0.75],[3.7,1.3,0.71],[3.5,1.1,0.68],[2.9,1.6,0.67],[3.0,1.5,0.67],[0.3,3.1,0.64],[3.0,3.1,0.64],[4.1,1.1,0.62],[3.4,3.2,0.60],[2.8,1.3,0.60]].forEach(([bx,by,w]) => {
+        congMesh.addBox(toWX(bx), 0.25, toWZ(by), 0.34, 0.045, 0.34, [1.0, 0.25*(1-w), 0.1, 0.58]);
+      });
+      const gpuCong = congMesh.upload();
+
+      // QFN-64 Leadframe + Gold Bond Wires + Mold Cap
+      const leadsMesh = new MultiMesh();
+      leadsMesh.addBox(0, -0.04, 0, DAP_W, 0.08, DAP_H, [0.76, 0.49, 0.25, 1.0]);
+      [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sz]) => leadsMesh.addBox(sx*(DAP_W*0.5+0.38), -0.04, sz*(DAP_H*0.5+0.75), 0.95, 0.06, 0.20, [0.74, 0.48, 0.24, 1.0]));
+      const qfnLeadTargets = [];
+      for (let side = 0; side < 4; side++) {
+        for (let k = 0; k < 16; k++) {
+          const pinNum = side * 16 + k + 1, offset = (k - 7.5) * 0.50;
+          let lx, lz, lw, lh, wx, wz;
+          if (side === 0) { lx = -PKG_W*0.5 + 0.45; lz = offset; lw = 0.90; lh = 0.25; wx = lx + 0.35; wz = lz; }
+          else if (side === 1) { lx = offset; lz = PKG_H*0.5 - 0.45; lw = 0.25; lh = 0.90; wx = lx; wz = lz - 0.35; }
+          else if (side === 2) { lx = PKG_W*0.5 - 0.45; lz = -offset; lw = 0.90; lh = 0.25; wx = lx - 0.35; wz = lz; }
+          else { lx = -offset; lz = -PKG_H*0.5 + 0.45; lw = 0.25; lh = 0.90; wx = lx; wz = lz + 0.35; }
+          const sig = qfnSignalMap[pinNum - 1];
+          const col = sig.startsWith('VDD') ? [0.92, 0.48, 0.25, 1] : sig.startsWith('VSS') ? [0.55, 0.68, 0.85, 1] : [0.84, 0.56, 0.28, 1];
+          const mesh = makeSingleBoxMesh(lx, -0.02, lz, lw, 0.14, lh, col);
+          qfnLeadTargets.push({ pinNum, sig, wx, wz, lx, lz });
+          pickables.push({
+            id: `pin_${pinNum}`, type: 'pin', layerId: 'leads', title: `QFN-64 Pin ${pinNum}: ${sig}`, badge: 'Projected Pad/Pin',
+            desc: `Projected QFN-64 lead #${pinNum} (${sig}) wire-bonded to the 7.30 × 5.00 mm die.`,
+            meta: { 'Signal': sig, 'Package': 'QFN-64 (0.5 mm)', 'Lead Pos': `(${lx.toFixed(2)}, ${lz.toFixed(2)}) mm`, 'Status': 'Projected completion' },
+            bounds: [lx - lw*0.5, -0.10, lz - lh*0.5, lx + lw*0.5, 0.06, lz + lh*0.5], focus: [lx, 0.02, lz], mesh,
+          });
+        }
+      }
+      const gpuLeads = leadsMesh.upload();
+
+      const wiresMesh = new MultiMesh();
+      for (let i = 0; i < 64; i++) {
+        const p = diePadCoords[i], l = qfnLeadTargets[i];
+        const p0 = [p.px, 0.135, p.pz], p1 = [l.wx, 0.05, l.wz];
+        let prev = p0;
+        for (let s = 1; s <= 6; s++) {
+          const t = s / 6, pt = [p0[0]+(p1[0]-p0[0])*t, p0[1]+(p1[1]-p0[1])*t + Math.sin(t*Math.PI)*0.24, p0[2]+(p1[2]-p0[2])*t];
+          wiresMesh.addQuadTube(prev, pt, 0.015, [0.98, 0.80, 0.24, 1]); prev = pt;
+        }
+      }
+      const gpuWires = wiresMesh.upload();
+
+      function buildPkgMesh(mode) {
+        const m = new MultiMesh(); if (mode === 'off') return [];
+        const alpha = mode === 'glass' ? 0.25 : 0.96, emc = [0.14, 0.15, 0.19, alpha];
+        if (mode === 'solid' || mode === 'glass') {
+          m.addBox(0, PKG_Z*0.42, 0, PKG_W-0.12, PKG_Z, PKG_H-0.12, emc);
+          m.addBox(-PKG_W*0.5+0.9, PKG_Z*0.93, -PKG_H*0.5+0.9, 0.45, 0.03, 0.45, [0.90, 0.92, 0.96, alpha]);
+        } else {
+          m.addBox(0, PKG_Z*0.36, -PKG_H*0.5+0.65, PKG_W-0.20, PKG_Z*0.72, 1.15, emc);
+          m.addBox(-PKG_W*0.5+0.42, PKG_Z*0.36, 0, 0.70, PKG_Z*0.72, PKG_H-0.20, emc);
+          m.addBox(-PKG_W*0.5+0.42, PKG_Z*0.73, -PKG_H*0.5+0.65, 0.38, 0.03, 0.38, [0.92, 0.94, 0.98, 1.0]);
+        }
+        return m.upload();
+      }
+      let gpuPkg = buildPkgMesh(pkgMode);
+
+      // =========================================================================
+      // 6. PROJECTED 3D LABELS
+      // =========================================================================
+      const labelDefs = [
+        { mode: ['all','inst'], text: 'Boot ROM (16 KiB)', sub: 'Std-cell logic', world: () => [toWX(1.00), 0.22 + layerOffset('inst'), toWZ(4.28)] },
+        { mode: ['all','inst'], text: 'RV32IM Core + Kogge-Stone', sub: '50 MHz · 20 ns', world: () => [toWX(2.97), 0.22 + layerOffset('inst'), toWZ(4.28)] },
+        { mode: ['all','inst'], text: 'AXI4-Lite + CLINT/PLIC', sub: '1M×6S · 8-src IRQ', world: () => [toWX(4.85), 0.22 + layerOffset('inst'), toWZ(4.28)] },
+        { mode: ['all','inst'], text: '9 APB Periphs + QSPI + JTAG', sub: '92,660 upper cells', world: () => [toWX(6.42), 0.22 + layerOffset('inst'), toWZ(4.28)] },
+        { mode: ['all','inst'], text: 'Channel Buffers (47,307 cells)', sub: 'In 20 µm macro gaps', world: () => [toWX(3.60), 0.20 + layerOffset('inst'), toWZ(2.27)] },
+        { mode: ['all'], text: 'Main SRAM (64 × 2 KiB)', sub: '128 KiB @ 0x2000_0000', world: () => [toWX(2.8), 0.20 + layerOffset('macros'), toWZ(1.20)] },
+        { mode: ['all'], text: 'TCM (16 × 2 KiB)', sub: '32 KiB @ 0x0001_0000', world: () => [toWX(5.8), 0.20 + layerOffset('macros'), toWZ(3.25)] },
+        { mode: ['cts'], text: '4 Clock Roots (clkbuf_8)', sub: 'clk / clk_regs / apb_bridge.clk*', world: () => [toWX(4.20), 0.34 + layerOffset('cts'), toWZ(4.32)] },
+        { mode: ['cts'], text: 'Pin 3: sys_clk (50 MHz · 20 ns)', sub: 'Input pad', world: () => [clkPin.px, 0.32 + layerOffset('cts'), clkPin.pz] },
+        { mode: ['cts'], text: '17-Lvl H-Tree (met3–met5)', sub: '8,053 clkbufs (R-36)', world: () => [toWX(3.62), 0.34 + layerOffset('cts'), toWZ(1.90)] },
+        { mode: ['cts'], text: '160 Macro Clock Sinks (clk0/1)', sub: '+ 3,514 flop CLK pins', world: () => [toWX(1.50), 0.26 + layerOffset('cts'), toWZ(1.00)] },
+        { mode: ['pdn'], text: 'met5 Horizontal VDD/VSS Grid', sub: '27.2 µm stripe pitch', world: () => [toWX(3.65), 0.34 + layerOffset('met5'), toWZ(3.90)] },
+        { mode: ['pdn'], text: '2,440 M4M5_PR Vias (via4)', sub: '80/80 macros · 0 shorts', world: () => [toWX(2.80), 0.32 + layerOffset('met5'), toWZ(1.45)] },
+        { mode: ['pdn'], text: 'met4 Core Ring + vccd1/vssd1', sub: 'Perimeter & macro rails', world: () => [toWX(6.20), 0.30 + layerOffset('met4'), toWZ(2.10)] },
+        { mode: ['sig'], text: 'met1 (H) + li1 Local Cells', sub: 'Std-cell intra-block', world: () => [toWX(2.20), 0.27 + layerOffset('met1'), toWZ(4.30)] },
+        { mode: ['sig'], text: 'met2 (V) & met4 (V) Buses', sub: 'GRT-0116 congestion corridor', world: () => [toWX(3.62), 0.30 + layerOffset('met4'), toWZ(2.20)] },
+        { mode: ['sig'], text: 'met3 (H) Channel Trunks', sub: '155,535 total nets', world: () => [toWX(5.40), 0.28 + layerOffset('met3'), toWZ(3.15)] },
+        { mode: ['macropin'], text: () => `${macros[focusedMacroIdx].name} (OBS)`, sub: 'met1–met4 blockage · 123 pins', world: () => [macros[focusedMacroIdx].cx, 0.23 + layerOffset('macros'), macros[focusedMacroIdx].cz] },
+        { mode: ['macropin'], text: 'din0[31:0] + addr0[1:0] + wmask0[3:0]', sub: 'Bottom edge · ly = 0.53 µm', world: () => [macros[focusedMacroIdx].cx - 0.14, 0.22 + layerOffset('macros'), macros[focusedMacroIdx].cz + MACRO_H * 0.52] },
+        { mode: ['macropin'], text: 'dout0[31:0] + addr1[8:7]', sub: 'Bottom edge output bus', world: () => [macros[focusedMacroIdx].cx + 0.14, 0.22 + layerOffset('macros'), macros[focusedMacroIdx].cz + MACRO_H * 0.52] },
+        { mode: ['macropin'], text: 'csb0 · clk0 · web0 · addr0[8:2]', sub: 'Left edge · lx = 0.53 µm', world: () => [macros[focusedMacroIdx].cx - MACRO_W * 0.53, 0.22 + layerOffset('macros'), macros[focusedMacroIdx].cz + 0.05] },
+        { mode: ['macropin'], text: 'dout1[31:0] · addr1[1:0] · clk1', sub: 'Top edge · ly = 416.0 µm', world: () => [macros[focusedMacroIdx].cx + 0.08, 0.22 + layerOffset('macros'), macros[focusedMacroIdx].cz - MACRO_H * 0.53] },
+        { mode: ['macropin'], text: 'addr1[6:2] · csb1', sub: 'Right edge · lx = 682.6 µm', world: () => [macros[focusedMacroIdx].cx + MACRO_W * 0.53, 0.22 + layerOffset('macros'), macros[focusedMacroIdx].cz - 0.04] },
+        { mode: ['macropin'], text: () => `Channel Gap: ${channelUm} µm`, sub: () => `${Math.floor(channelUm/0.46)} met2 / ${Math.floor(channelUm/0.92)} met4 tracks`, world: () => [macros[focusedMacroIdx].cx + MACRO_W * 0.5 + (channelUm / 1000) * 0.5, 0.21 + layerOffset('macros'), macros[focusedMacroIdx].cz] },
+      ];
+      const labelsLayer = document.getElementById('labelsLayer');
+      const labelEls = labelDefs.map(d => {
+        const el = document.createElement('div');
+        el.className = 'chip-label px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]/92 text-[11px] leading-tight shadow-sm';
+        el.innerHTML = `<div class="lbl-t font-semibold text-[var(--foreground)]"></div><div class="lbl-s font-mono text-[10px] text-[var(--muted-foreground)]"></div>`;
+        el.querySelector('.lbl-t').textContent = typeof d.text === 'function' ? d.text() : d.text;
+        el.querySelector('.lbl-s').textContent = typeof d.sub === 'function' ? d.sub() : d.sub;
+        labelsLayer.appendChild(el);
+        return el;
+      });
+
+      // =========================================================================
+      // 7. NETWORK & INSTANCE ISOLATION MODES
+      // =========================================================================
+      const netDescriptions = {
+        all: { title: 'Full Projected Chip — Real 150,795 Std Cells + 80 Macros + QFN-64', sub: 'Orange/Blue/Violet/Cyan micro-blocks = real OpenROAD standard-cell instances across upper band (92.7k), macro channels (47.3k), and bottom strip (10.8k).', dot: 'var(--primary)' },
+        inst: { title: 'Standard-Cell Instances Isolated — 150,795 Placed Cells (RUN-0036)', sub: 'Blue = 35,193 logic gates · Violet = 3,514 flip-flops · Orange = 104,035 resizer buffers · Cyan = 8,053 CTS clock buffers (sampled 3,520 real coordinates).', dot: '#3b82f6' },
+        cts: { title: 'Clock Tree (CTS) Isolated — met3–met5 · 4 Roots · 17 Levels', sub: 'sys_clk (50 MHz, 20 ns) from Pin 3 → 4 roots → buffered 17-level tree → 3,514 flop CLK + 160 macro clk0/clk1 pins.', dot: '#22d3ee' },
+        pdn: { title: 'Power Network (PDN) Isolated — met5 + met4 + 2,440 via4 + met1', sub: 'Gold = VDD (vccd1), Cyan = VSS (vssd1). 80/80 macros powered with 0 shorts.', dot: '#f59e0b' },
+        sig: { title: 'Signal Routing Isolated — met1–met5 (+ li1) · 155,535 Nets', sub: 'Red = met1 (H) · Green = met2 (V) · Lime = met3 (H) · Pink = met4 (V) trunks.', dot: '#22c55e' },
+        macropin: { title: 'Macro Pin-Detail Zoom — sky130_sram_2kbyte_1rw1r_32x512_8 (123 Signal Pins + PG)', sub: 'Inspecting real LEF pin edges (din0/dout0/dout1/addr0/addr1/wmask0/csb/web/clk0/clk1), met4 vccd1/vssd1 + via4 rails, OBS canopy & channel spacing.', dot: '#f43f5e' },
+      };
+
+      function setNetworkMode(mode) {
+        activeNetMode = mode;
+        document.querySelectorAll('.net-btn').forEach(b => {
+          const active = b.dataset.net === mode;
+          b.classList.toggle('bg-[var(--primary)]', active);
+          b.classList.toggle('text-[var(--primary-foreground)]', active);
+        });
+        const info = netDescriptions[mode];
+        document.getElementById('netTitle').textContent = info.title;
+        document.getElementById('netSub').textContent = info.sub;
+        document.getElementById('netDot').style.background = info.dot;
+
+        if (mode === 'all') {
+          setAllLayers(true); setPkgMode('cutaway'); setExplode(0);
+        } else if (mode === 'inst') {
+          setAllLayers(false); setLayerVis('die', true); setLayerVis('macros', true); setLayerVis('inst', true);
+          setPkgMode('off'); setExplode(10);
+          cam.tYaw = -0.30; cam.tPitch = 0.80; cam.tDist = 9.4; cam.tTarget = [0, 0.22, 0];
+        } else if (mode === 'cts') {
+          setAllLayers(false); setLayerVis('die', true); setLayerVis('macros', true); setLayerVis('inst', true); setLayerVis('cts', true);
+          setPkgMode('off'); setExplode(18);
+          cam.tYaw = -0.35; cam.tPitch = 0.78; cam.tDist = 9.8; cam.tTarget = [0, 0.25, 0];
+        } else if (mode === 'pdn') {
+          setAllLayers(false); setLayerVis('die', true); setLayerVis('macros', true); setLayerVis('met1', true); setLayerVis('met4', true); setLayerVis('met5', true);
+          setPkgMode('off'); setExplode(28);
+          cam.tYaw = -0.40; cam.tPitch = 0.72; cam.tDist = 10.2; cam.tTarget = [0, 0.30, 0];
+        } else if (mode === 'sig') {
+          setAllLayers(false); setLayerVis('die', true); setLayerVis('macros', true); setLayerVis('inst', true);
+          setLayerVis('met1', true); setLayerVis('met2', true); setLayerVis('met3', true); setLayerVis('met4', true);
+          setPkgMode('off'); setExplode(36);
+          cam.tYaw = -0.45; cam.tPitch = 0.68; cam.tDist = 10.5; cam.tTarget = [0, 0.35, 0];
+        } else if (mode === 'macropin') {
+          const mac = macros[focusedMacroIdx] || macros[0];
+          const item = macroPickables[focusedMacroIdx] || macroPickables[0];
+          selectedItem = item;
+          updateInspector(item);
+          setAllLayers(false); setLayerVis('die', true); setLayerVis('macros', true); setLayerVis('inst', true);
+          setPkgMode('off'); setExplode(0);
+          cam.tYaw = -0.24; cam.tPitch = 0.92; cam.tDist = 1.45; cam.tTarget = [mac.cx, 0.16, mac.cz];
+        }
+        renderLayerUI();
+      }
+      window._setNet = setNetworkMode;
+      document.querySelectorAll('.net-btn').forEach(b => b.addEventListener('click', () => setNetworkMode(b.dataset.net)));
+
+      // =========================================================================
+      // 8. CAMERA, TABS & UI BINDINGS
+      // =========================================================================
+      const cam = { yaw: -0.42, pitch: 0.66, dist: 12.6, target: [0, 0.16, 0], tYaw: -0.42, tPitch: 0.66, tDist: 12.6, tTarget: [0, 0.16, 0] };
+      function applyPreset(name) {
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.classList.toggle('border-[var(--primary)]', b.dataset.preset === name);
+          b.classList.toggle('bg-[var(--primary)]/10', b.dataset.preset === name);
+        });
+        if (name === 'cutaway') { cam.tYaw = -0.42; cam.tPitch = 0.66; cam.tDist = 12.6; cam.tTarget = [0, 0.16, 0]; setExplode(0); if (activeNetMode === 'all') setPkgMode('cutaway'); }
+        else if (name === 'exploded') { cam.tYaw = -0.68; cam.tPitch = 0.42; cam.tDist = 15.8; cam.tTarget = [0, 1.05, 0]; setExplode(75); }
+        else if (name === 'top') { cam.tYaw = 0.0; cam.tPitch = 1.54; cam.tDist = 9.6; cam.tTarget = [0, 0.18, 0]; setExplode(0); }
+      }
+      const explodeSlider = document.getElementById('explodeSlider'), explodeVal = document.getElementById('explodeVal');
+      function setExplode(pct) { explodeSlider.value = pct; explodeVal.textContent = `${pct}%`; explodeAmt = (pct / 100) * 1.9; }
+      explodeSlider.addEventListener('input', (e) => setExplode(+e.target.value));
+      const channelSlider = document.getElementById('channelSlider');
+      if (channelSlider) {
+        channelSlider.addEventListener('input', (e) => {
+          updateMacroLayout(+e.target.value);
+          if (activeNetMode === 'macropin') {
+            const mac = macros[focusedMacroIdx] || macros[0];
+            cam.tTarget = [mac.cx, 0.16, mac.cz];
+          }
+        });
+      }
+      const zoomMacroPinsBtn = document.getElementById('zoomMacroPinsBtn');
+      if (zoomMacroPinsBtn) {
+        zoomMacroPinsBtn.addEventListener('click', () => {
+          if (selectedItem && selectedItem.type === 'macro') focusedMacroIdx = selectedItem.macroRef.idx;
+          setNetworkMode('macropin');
+        });
+      }
+      function setPkgMode(mode) {
+        pkgMode = mode; gpuPkg = buildPkgMesh(mode);
+        document.querySelectorAll('.pkg-btn').forEach(b => { b.classList.toggle('border-[var(--primary)]', b.dataset.pkg === mode); b.classList.toggle('bg-[var(--primary)]/10', b.dataset.pkg === mode); });
+      }
+      document.querySelectorAll('.pkg-btn').forEach(b => b.addEventListener('click', () => setPkgMode(b.dataset.pkg)));
+
+      const layerListEl = document.getElementById('layerList');
+      function renderLayerUI() {
+        layerListEl.innerHTML = '';
+        layers.forEach((L) => {
+          const row = document.createElement('label');
+          row.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)]';
+          row.innerHTML = `<span class="flex items-center gap-2 min-w-0"><span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${L.color}"></span><span class="truncate">${L.name}</span></span><input type="checkbox" ${L.visible ? 'checked' : ''} class="accent-[var(--primary)]" />`;
+          row.querySelector('input').addEventListener('change', (ev) => { L.visible = ev.target.checked; });
+          layerListEl.appendChild(row);
+        });
+      }
+      function setLayerVis(id, v) { const l = layers.find(x => x.id === id); if (l) l.visible = v; }
+      function setAllLayers(v) { layers.forEach(l => l.visible = v); }
+      document.getElementById('showAllLayers').addEventListener('click', () => { setAllLayers(true); renderLayerUI(); });
+      document.getElementById('congestionToggle').addEventListener('change', (e) => { showCongestion = e.target.checked; });
+      document.getElementById('labelsToggle').addEventListener('change', (e) => { showLabels = e.target.checked; });
+      document.getElementById('resetCamBtn').addEventListener('click', () => setNetworkMode('all'));
+      document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+
+      document.getElementById('chkLogic').addEventListener('change', (e) => showCellKind[0] = e.target.checked);
+      document.getElementById('chkBuf').addEventListener('change', (e) => showCellKind[1] = e.target.checked);
+      document.getElementById('chkFlop').addEventListener('change', (e) => showCellKind[2] = e.target.checked);
+      document.getElementById('chkClkbuf').addEventListener('change', (e) => showCellKind[3] = e.target.checked);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.toggle('border-[var(--primary)]', b.dataset.tab === t);
+            b.classList.toggle('bg-[var(--primary)]/10', b.dataset.tab === t);
+            b.classList.toggle('border-[var(--border)]', b.dataset.tab !== t);
+          });
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${t}`));
+        });
+      });
+
+      const sidebar = document.getElementById('sidebar');
+      document.getElementById('toggleSidebarBtn').addEventListener('click', () => sidebar.classList.toggle('hidden'));
+      document.getElementById('closeSidebarBtn').addEventListener('click', () => sidebar.classList.add('hidden'));
+
+      function updateInspector(item) {
+        if (!item) return;
+        document.getElementById('selName').textContent = item.title;
+        document.getElementById('selBadge').textContent = item.badge;
+        document.getElementById('selDesc').textContent = item.desc;
+        document.getElementById('selMeta').innerHTML = Object.entries(item.meta)
+          .map(([k, v]) => `<div class="text-[var(--muted-foreground)]">${k}</div><div class="truncate">${v}</div>`).join('');
+      }
+
+      const subEl = document.getElementById('subsystemList');
+      pickables.filter(p => p.type === 'logic' || p.type === 'cts').concat(pickables.find(p => p.id === 'macro_0'), pickables.find(p => p.id === 'macro_64')).filter(Boolean).forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'w-full text-left px-2 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] flex justify-between items-center gap-2';
+        b.innerHTML = `<span class="truncate font-medium">${item.title}</span><span class="font-mono text-[var(--muted-foreground)] shrink-0">${item.badge}</span>`;
+        b.addEventListener('click', () => { selectedItem = item; updateInspector(item); cam.tTarget = [...item.focus]; cam.tDist = 6.2; cam.tPitch = 0.72; });
+        subEl.appendChild(b);
+      });
+      const pinEl = document.getElementById('pinList');
+      pickables.filter(p => p.type === 'pin').forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.className = 'text-left px-1.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] truncate';
+        b.textContent = `${idx + 1}. ${qfnSignalMap[idx]}`;
+        b.addEventListener('click', () => { selectedItem = p; updateInspector(p); cam.tTarget = [...p.focus]; cam.tDist = 5.5; });
+        pinEl.appendChild(b);
+      });
+
+      // =========================================================================
+      // 9. POINTER ORBIT, PAN, ZOOM & RAY-PICKING
+      // =========================================================================
+      let dragging = false, panning = false, dragDist = 0, lastX = 0, lastY = 0;
+      function getEye() {
+        const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+        return [cam.target[0] + cam.dist*cp*sy, cam.target[1] + cam.dist*sp, cam.target[2] + cam.dist*cp*cy];
+      }
+      function pickAt(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / rect.width) * 2 - 1, ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
+        const eye = getEye();
+        let fx = cam.target[0]-eye[0], fy = cam.target[1]-eye[1], fz = cam.target[2]-eye[2];
+        const fl = Math.hypot(fx,fy,fz)||1; fx/=fl; fy/=fl; fz/=fl;
+        let rx = -fz, ry = 0, rz = fx; const rl = Math.hypot(rx,rz)||1; rx/=rl; rz/=rl;
+        const ux = ry*fz - rz*fy, uy = rz*fx - rx*fz, uz = rx*fy - ry*fx;
+        const aspect = rect.width / Math.max(1, rect.height), th = Math.tan((42 * Math.PI / 180) * 0.5);
+        const dx = fx + rx*nx*aspect*th + ux*ny*th, dy = fy + ry*nx*aspect*th + uy*ny*th, dz = fz + rz*nx*aspect*th + uz*ny*th;
+        const dl = Math.hypot(dx,dy,dz)||1, ray = [dx/dl, dy/dl, dz/dl];
+        let bestT = Infinity, best = null;
+        for (const p of pickables) {
+          const L = layers.find(x => x.id === p.layerId); if (L && !L.visible) continue;
+          const yOff = L ? explodeAmt * L.explodeMul : 0, b = p.bounds;
+          const bMin = [b[0], b[1]+yOff, b[2]], bMax = [b[3], b[4]+yOff, b[5]];
+          let tmin = -Infinity, tmax = Infinity;
+          for (let a = 0; a < 3; a++) {
+            const inv = 1 / (ray[a] || 1e-9); let t0 = (bMin[a]-eye[a])*inv, t1 = (bMax[a]-eye[a])*inv;
+            if (t0 > t1) { const t = t0; t0 = t1; t1 = t; }
+            tmin = Math.max(tmin, t0); tmax = Math.min(tmax, t1); if (tmax < tmin) break;
+          }
+          if (tmax >= tmin && tmin > 0 && tmin < bestT) { bestT = tmin; best = p; }
+        }
+        return best;
+      }
+      canvas.addEventListener('contextmenu', e => e.preventDefault());
+      canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); dragging = true; panning = e.button === 2 || e.shiftKey; dragDist = 0; lastX = e.clientX; lastY = e.clientY; });
+      canvas.addEventListener('pointermove', (e) => {
+        if (dragging) {
+          const dx = e.clientX - lastX, dy = e.clientY - lastY; dragDist += Math.hypot(dx, dy); lastX = e.clientX; lastY = e.clientY;
+          if (panning) {
+            const s = cam.dist * 0.0014, cy = Math.cos(cam.tYaw), sy = Math.sin(cam.tYaw);
+            cam.tTarget[0] -= (dx*cy + dy*sy*Math.sin(cam.tPitch))*s; cam.tTarget[2] -= (-dx*sy + dy*cy*Math.sin(cam.tPitch))*s; cam.tTarget[1] += dy*Math.cos(cam.tPitch)*s;
+          } else { cam.tYaw -= dx * 0.007; cam.tPitch = Math.max(-0.2, Math.min(1.55, cam.tPitch + dy * 0.007)); }
+          document.getElementById('hoverTip').classList.add('hidden');
+        } else {
+          const hit = pickAt(e.clientX, e.clientY); hoveredItem = hit;
+          const tip = document.getElementById('hoverTip');
+          if (hit) {
+            canvas.style.cursor = 'pointer'; document.getElementById('hoverTitle').textContent = hit.title; document.getElementById('hoverSub').textContent = hit.badge;
+            const rect = canvas.getBoundingClientRect(); tip.style.left = `${Math.min(rect.width-210, e.clientX-rect.left+12)}px`; tip.style.top = `${Math.max(8, e.clientY-rect.top-38)}px`; tip.classList.remove('hidden');
+          } else { canvas.style.cursor = 'grab'; tip.classList.add('hidden'); }
+        }
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        if (dragging && dragDist < 5 && !panning) {
+          const hit = pickAt(e.clientX, e.clientY);
+          if (hit) {
+            selectedItem = hit;
+            if (hit.type === 'macro' && hit.macroRef) focusedMacroIdx = hit.macroRef.idx;
+            updateInspector(hit);
+          }
+        }
+        dragging = false;
+      });
+      canvas.addEventListener('wheel', (e) => { e.preventDefault(); cam.tDist = Math.max(0.55, Math.min(28.0, cam.tDist * (1 + e.deltaY * 0.001))); }, { passive: false });
+
+      // =========================================================================
+      // 10. RENDER LOOP
+      // =========================================================================
+      function syncBg() { const l = document.documentElement.classList.contains('light'); gl.clearColor(l?0.93:0.06, l?0.95:0.08, l?0.97:0.11, 1.0); }
+      window.addEventListener('themechange', syncBg); syncBg();
+
+      function drawMeshList(chunks, modelMat, vpMat, highlight, alphaMul = 1.0) {
+        if (!chunks || !chunks.length) return;
+        const mvp = mat4.mul(vpMat, modelMat);
+        gl.uniformMatrix4fv(loc.uMVP, false, new Float32Array(mvp));
+        gl.uniformMatrix4fv(loc.uModel, false, new Float32Array(modelMat));
+        gl.uniform1f(loc.uHighlight, highlight ? 1.0 : 0.0);
+        gl.uniform1f(loc.uAlphaMul, alphaMul);
+        for (const c of chunks) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, c.pos); gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, c.norm); gl.enableVertexAttribArray(loc.aNorm); gl.vertexAttribPointer(loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+          gl.bindBuffer(gl.ARRAY_BUFFER, c.col); gl.enableVertexAttribArray(loc.aCol); gl.vertexAttribPointer(loc.aCol, 4, gl.FLOAT, false, 0, 0);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, c.idx); gl.drawElements(gl.TRIANGLES, c.count, gl.UNSIGNED_SHORT, 0);
+        }
+      }
+
+      const layerOffset = (id) => { const L = layers.find(x => x.id === id); return (L && L.visible) ? explodeAmt * L.explodeMul : 0; };
+      const isVis = (id) => { const L = layers.find(x => x.id === id); return L ? L.visible : true; };
+
+      function projectLabels(vp) {
+        if (!showLabels) { labelsLayer.style.display = 'none'; return; }
+        labelsLayer.style.display = 'block';
+        const cw = canvas.clientWidth, ch = canvas.clientHeight;
+        labelDefs.forEach((d, idx) => {
+          const el = labelEls[idx];
+          if (!d.mode.includes(activeNetMode)) { el.style.opacity = '0'; return; }
+          if (typeof d.text === 'function') el.querySelector('.lbl-t').textContent = d.text();
+          if (typeof d.sub === 'function') el.querySelector('.lbl-s').textContent = d.sub();
+          const [wx, wy, wz] = d.world();
+          const cx = vp[0]*wx + vp[4]*wy + vp[8]*wz + vp[12], cy = vp[1]*wx + vp[5]*wy + vp[9]*wz + vp[13], cw_ = vp[3]*wx + vp[7]*wy + vp[11]*wz + vp[15];
+          if (cw_ <= 0.1) { el.style.opacity = '0'; return; }
+          const sx = (cx / cw_ * 0.5 + 0.5) * cw, sy = (-cy / cw_ * 0.5 + 0.5) * ch;
+          el.style.left = `${sx}px`; el.style.top = `${sy}px`;
+          el.style.opacity = (sx > 40 && sx < cw - 40 && sy > 55 && sy < ch - 65) ? '1' : '0';
+        });
+      }
+
+      function frame() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        gl.viewport(0, 0, w, h);
+
+        if (document.getElementById('autoOrbit').checked && !dragging) cam.tYaw += 0.0045;
+        cam.yaw += (cam.tYaw - cam.yaw) * 0.14; cam.pitch += (cam.tPitch - cam.pitch) * 0.14; cam.dist += (cam.tDist - cam.dist) * 0.14;
+        for (let i = 0; i < 3; i++) cam.target[i] += (cam.tTarget[i] - cam.target[i]) * 0.14;
+
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+        const eye = getEye();
+        const proj = mat4.perspective(42 * Math.PI / 180, w / Math.max(1, h), 0.1, 80);
+        const view = mat4.lookAt(eye, cam.target, [0, 1, 0]);
+        const vp = mat4.mul(proj, view);
+        gl.uniform3fv(loc.uCamPos, new Float32Array(eye));
+
+        const netIso = activeNetMode === 'cts' || activeNetMode === 'pdn' || activeNetMode === 'sig';
+        const macroAlpha = netIso ? 0.24 : activeNetMode === 'inst' ? 0.30 : 1.0;
+        const cellAlpha  = netIso ? 0.28 : 1.0;
+
+        if (isVis('leads')) {
+          const mLeads = mat4.translate(0, layerOffset('leads'), 0);
+          drawMeshList(gpuLeads, mLeads, vp, false, 1.0);
+          for (const p of pickables) if (p.type === 'pin') drawMeshList(p.mesh, mLeads, vp, p === selectedItem || p === hoveredItem, 1.0);
+        }
+        if (isVis('die')) drawMeshList(gpuDie, mat4.translate(0, layerOffset('die'), 0), vp, false, netIso ? 0.55 : 1.0);
+
+        if (isVis('macros')) {
+          const macY = layerOffset('macros');
+          gl.depthMask(macroAlpha > 0.9);
+          for (const p of macroPickables) {
+            const m = p.macroRef;
+            const mMac = mat4.translate(m.cx, macY, m.cz);
+            drawMeshList(p.mesh, mMac, vp, p === selectedItem || p === hoveredItem, macroAlpha);
+          }
+          drawMeshList(gpuChannels, mat4.translate(0, macY, 0), vp, false, netIso ? 0.35 : 0.95);
+          if (activeNetMode === 'macropin' || cam.dist < 3.2) {
+            const fMac = macros[focusedMacroIdx] || macros[0];
+            drawMeshList(gpuMacroPinDetail, mat4.translate(fMac.cx, macY, fMac.cz), vp, false, 1.0);
+          }
+          gl.depthMask(true);
+        }
+
+        if (isVis('inst')) {
+          const mInst = mat4.translate(0, layerOffset('inst'), 0);
+          // Subtle floorplan zone plinths beneath the real standard-cell instances
+          gl.depthMask(false);
+          for (const p of pickables) if (p.type === 'logic') drawMeshList(p.mesh, mInst, vp, p === selectedItem || p === hoveredItem, netIso ? 0.18 : 0.45);
+          gl.depthMask(true);
+          // Render 3,520 real sampled OpenROAD standard-cell instances!
+          for (let k = 0; k < 4; k++) {
+            if (showCellKind[k]) drawMeshList(gpuCellsByKind[k], mInst, vp, false, cellAlpha);
+          }
+        }
+
+        if (isVis('met1')) drawMeshList(gpuMet1, mat4.translate(0, layerOffset('met1'), 0), vp, false, 1.0);
+        if (isVis('met2')) drawMeshList(gpuMet2, mat4.translate(0, layerOffset('met2'), 0), vp, false, 1.0);
+        if (isVis('met3')) {
+          const m3 = mat4.translate(0, layerOffset('met3'), 0);
+          drawMeshList(gpuMet3, m3, vp, false, 1.0);
+          if (showCongestion) drawMeshList(gpuCong, m3, vp, false, 1.0);
+        }
+        if (isVis('met4')) drawMeshList(gpuMet4, mat4.translate(0, layerOffset('met4'), 0), vp, false, 1.0);
+        if (isVis('met5')) drawMeshList(gpuMet5, mat4.translate(0, layerOffset('met5'), 0), vp, false, 1.0);
+        if (isVis('cts')) {
+          const mCts = mat4.translate(0, layerOffset('cts'), 0);
+          drawMeshList(gpuCts, mCts, vp, false, 1.0);
+          for (const p of pickables) if (p.type === 'cts') drawMeshList(p.mesh, mCts, vp, p === selectedItem || p === hoveredItem, 1.0);
+        }
+        if (isVis('wires')) drawMeshList(gpuWires, mat4.translate(0, layerOffset('wires'), 0), vp, false, 1.0);
+        if (isVis('pkg') && gpuPkg.length) {
+          gl.depthMask(pkgMode !== 'glass');
+          drawMeshList(gpuPkg, mat4.translate(0, layerOffset('pkg'), 0), vp, false, 1.0);
+          gl.depthMask(true);
+        }
+
+        projectLabels(vp);
+        requestAnimationFrame(frame);
+      }
+
+      setNetworkMode('all');
+      applyPreset('cutaway');
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

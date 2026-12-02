@@ -1314,3 +1314,19 @@ overflow before detailed route or extraction.
   placement-only intervention is rejected and preserved as evidence.
 - **Evidence:** `research/runs/RUN-0037-phase8-2026-12-01/` (README, RESULTS,
   manifest, commands, logs, audit); `reports/PHASE8_CONGESTION_RECOVERY_2026-12-01.md`.
+
+
+## W-2026-12-02T0523Z-01 — Publish interactive 3D WebGL SoC viewer (docs/GitHub Pages)
+
+- **Agent:** `Agent: opencode (model: iceman-free)`
+- **Start:** 2026-12-02 10:53 IST (2026-12-02T05:23Z)
+- **End:** 2026-12-02 10:58 IST (2026-12-02T05:28Z)
+- **Objective:** Package the generated `has_soc_3d_chip_viewer.html` as a standalone GitHub Pages artifact in-repo and expose a live README link.
+- **Actions:**
+  - Copied `C:\Users\91846\.gemini\antigravity\brain\088355f3-1604-4a83-a2b6-eb88fdad7cd5\has_soc_3d_chip_viewer.html` to `docs/figures/chip-3d-viewer/index.html`.
+  - Replaced Antigravity Tailwind script with `https://cdn.tailwindcss.com`.
+  - Added default `:root` dark-theme CSS variables for standalone rendering outside Antigravity.
+  - Added README live viewer link under top badges: `https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/`.
+  - Updated coordination files: `WORK_LOG.md`, `AGENT_HANDOFF.md`, `DAILY/2026-12-02.md`.
+- **Verification:** Confirmed CDN/root-var replacements in `docs/figures/chip-3d-viewer/index.html`; confirmed README link insertion; staged only intended files; pre-existing dirty/untracked WIP left unstaged.
+- **Outcome:** Viewer artifact and README link prepared for push to `git@github.com:RAMA-L7/Home-Automation-SoC.git`. GitHub Pages requires one-time enablement in repo settings (`main`, `/ (root)`).

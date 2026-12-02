@@ -7,6 +7,8 @@
 [![functional gate](https://img.shields.io/badge/functional%20gate-PASS-brightgreen)](#-verification-and-formal-testing-capabilities)
 [![ASIC readiness](https://img.shields.io/badge/ASIC%20readiness-BLOCKED-red)](#-known-limitations-and-unresolved-engineering-blockers)
 
+- **Interactive 3D Physical Chip Viewer:** [Launch Live 3D WebGL SoC Viewer](https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/) (`QFN-64 + 80 Macros + 150,795 Std Cells + Macro Pin Zoom`)
+
 ***
 
 ## 📋 Project Overview
