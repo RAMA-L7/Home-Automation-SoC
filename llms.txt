@@ -1,0 +1,14 @@
+# Home-Automation-SoC
+
+> Low-power residential RISC-V RV32IM SoC in SystemVerilog targeting Sky130A.
+
+- **Repository:** https://github.com/RAMA-L7/Home-Automation-SoC
+- **Live 3D WebGL Die Viewer:** https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/
+- **Author Portfolio:** https://rama-l7.github.io/portfolio/
+
+## Architecture & Verified Scope
+
+- **Core & Memory:** RISC-V RV32IM core, 16 KiB Boot ROM, 32 KiB Tightly Coupled Memory (16 x 2 KiB macros), 128 KiB Main SRAM (64 x 2 KiB macros; 80 Sky130 SRAM macros total).
+- **Interconnect & Peripherals:** AXI4-Lite split channels, CLINT/PLIC, QSPI, JTAG, 9 APB peripherals, preload-free firmware boot.
+- **Key Directories:** `rtl/`, `architecture/`, `asic/`, `firmware/`, `sim/`, `constraints/`, `lint/`, `docs/`.
+- **Evidence:** 31/31 simulation pass, +1.8265 ns 50 MHz synthesis WNS, 150,875 instances mapped in Sky130A 5-metal floorplan.
